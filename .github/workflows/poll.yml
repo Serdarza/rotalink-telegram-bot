@@ -51,4 +51,4 @@ jobs:
 
       - name: Durumu kaydet
         if: always() && steps.check.outputs.count != '0'
-        run: bash scripts/commit.sh "bot: mesajlar işlendi"
+        run: bash scripts/commit.sh 'bot - mesajlar işlendi'

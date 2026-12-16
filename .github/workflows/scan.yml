@@ -33,4 +33,4 @@ jobs:
         run: python bot/scan.py
       - name: Durumu kaydet
         if: always()
-        run: bash scripts/commit.sh "bot: günlük tarama"
+        run: bash scripts/commit.sh 'bot - günlük tarama'
