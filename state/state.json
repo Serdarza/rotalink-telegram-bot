@@ -1919,6 +1919,7 @@
   "hatali": {},
   "gun": "",
   "bugun": 0,
-  "gunluk": 30
+  "gunluk": 30,
+  "ekstra": []
  }
 }
