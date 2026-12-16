@@ -4,6 +4,7 @@ Kullanım (GitHub Actions, selftest.yml): python scripts/selftest.py [--uret]
 --uret: bir rakip kartından gerçek içerik üretimi de dener (Gemini + çizim).
 """
 import copy
+import json
 import sys
 import traceback
 from pathlib import Path
@@ -26,12 +27,23 @@ def fake_tg(method, data=None, files=None, timeout=60):
     return {"message_id": 1} if method != "getUpdates" else []
 
 
-def fake_file(path, caption, kind="photo", buttons=None):
+def fake_file(path, caption, kind="photo", buttons=None):  # noqa: E302
     OUT.append(("file:" + kind, f"{Path(path).name} {Path(path).stat().st_size // 1024} KB", bool(buttons)))
     return {"message_id": 1}
 
 
 import analysis, cards, extras, insights, poll, queue_pub, scan, studio  # noqa: E402,E401
+import ai  # noqa: E402
+
+for _n in ("make_spec", "make_carousel_spec"):
+    def _wrap(f):
+        def g(*a, **k):
+            spec = f(*a, **k)
+            print("ÜRETİLEN SPEC:", json.dumps({k2: spec.get(k2) for k2 in ("ust", "hook", "alt", "kartlar", "slaytlar")},
+                                               ensure_ascii=False))
+            return spec
+        return g
+    setattr(poll, _n, _wrap(getattr(ai, _n)))
 
 for m in (common, analysis, cards, extras, insights, poll, queue_pub, scan, studio):
     for name, fn in (("send", fake_send), ("tg", fake_tg), ("send_file", fake_file)):
@@ -71,6 +83,10 @@ if card_id:
         for data in [d for d in sys.argv if d.startswith("--cb=")]:
             cb = data[5:].replace("ID", card_id)
             run(f"callback {cb}", lambda st, c=cb: poll.handle_callback(st, {"id": "x", "data": c}))
+
+for arg in [a for a in sys.argv if a.startswith("--text=")]:
+    txt = arg[7:]
+    run(f"metin: {txt[:50]}", lambda st, x=txt: poll.handle_text(st, x, None))
 
 print("\n================ SONUÇ ================")
 for label, status, out in results:

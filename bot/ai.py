@@ -135,26 +135,6 @@ def ideas_from_posts(posts):
 
 
 # ---------------- Rotalink verisi ----------------
-def rotalink_context(request_text):
-    """İstekte geçen il(ler)in tesislerini Rotalink veritabanından getirir."""
-    try:
-        data = requests.get(ROTALINK_DATA, timeout=60).json()["tesisler"]
-    except Exception:
-        return ""
-    low = request_text.replace("İ", "i").replace("I", "ı").lower()
-    iller = {t.get("il", "") for t in data}
-    found = [il for il in iller if il and il.replace("İ", "i").replace("I", "ı").lower() in low]
-    rows = []
-    for t in data:
-        if t.get("il") in found:
-            rows.append({k: t.get(k) for k in ("il", "isim", "fiyat_sivil", "fiyat_kamu_personeli",
-                                                "fiyat_kurum_personeli", "kaynak", "gecerlilik")})
-            tar = t.get("tarife") or {}
-            rows[-1]["notlar"] = (tar.get("notlar") or [])[:3]
-            rows[-1]["giris"] = tar.get("giris_saati")
-    return json.dumps(rows[:60], ensure_ascii=False) if rows else ""
-
-
 SPEC_RULES = """Sadece şu JSON'u döndür:
 {
  "tur": "gorsel" veya "reels",
@@ -175,7 +155,7 @@ Kurallar:
 - Fiyat yazarsan KİME ait olduğunu belirt (ör. "SİVİL 1.600 TL'DEN"). Varsayılan olarak SİVİL fiyatı kullan; öğretmen
   ya da kamu fiyatını genel fiyat gibi gösterme. Kendin bölme/çarpma yapıp "kişi başı" fiyat türetme; veride ne
   yazıyorsa onu yaz. Emin değilsen fiyat yerine fiyatsız bir karşıtlık kullan.
-- Rakam uydurma. Önce verilen Rotalink verisini kullan, yoksa resmi kaynaklarda ara; bulunamayanı yazma.
+- Rakam uydurma. Tesis, fiyat, telefon, adres için YALNIZCA verilen Rotalink tesis listesini kullan.
 - İnternet araman yoksa YALNIZCA verilen Rotalink verisini ve istekteki rakip açıklamasını kullan. Bunlarda olmayan
   telefon, fiyat, saat, mesafe gibi bilgileri ASLA uydurma; görsele koyma, "emin_olunmayan"a yaz.
 - Kişi/hedef gösterme yok; yanıltıcı ifade yok.
@@ -185,17 +165,54 @@ Kurallar:
   "📌 Kaydet, gezmeyi seven arkadaşını etiketle!", son satırda TAM 5 kısa tek kelimelik popüler hashtag, #keşfet dahil."""
 
 
+def generate_with_facilities(system, request_text, user, previous, max_tokens):
+    """Rotalink tesis listesini ekler, cevabı üretir; listede olmayan/kapalı tesis yazılırsa reddedip yeniden ister."""
+    import tesisler
+    probe = request_text + " " + json.dumps(previous or {}, ensure_ascii=False)
+    try:
+        ctx, iller = tesisler.context(probe)
+        if not iller:  # istekte il adı yok → hangi illerle ilgili olduğunu yapay zekâya sor
+            raw = llm("Sadece JSON dizi döndür: isteğin ilgili olduğu Türkiye il adları (en fazla 6), ör. [\"Erzurum\"]. "
+                      "Genel bir istekse en uygun 3-6 ili seç.", request_text, max_tokens=300)
+            iller = [i for i in json.loads(re.search(r"\[.*\]", raw, re.S).group(0)) if isinstance(i, str)][:6]
+            ctx, iller = tesisler.context(probe, iller)
+    except Exception as e:
+        print("tesis verisi alınamadı:", e)
+        ctx, iller = "", []
+    system += "\n" + tesisler.RULE
+    if ctx:
+        user += (f"\nRotalink tesis listesi ({', '.join(iller)}; yalnızca AÇIK tesisler; fiyatlar resmi 2026 tarifesi). "
+                 f"Tesis adı, adres, telefon ve fiyatı SADECE buradan al:\n{ctx}\n")
+    else:
+        user += "\nRotalink tesis listesi: BOŞ. Bu yüzden hiçbir tesis adı yazma.\n"
+    found, bad = [], []
+    for attempt in range(3):
+        extra = ""
+        if bad:
+            extra = ("\n\nÖNCEKİ CEVABIN REDDEDİLDİ: şu tesisler Rotalink listesinde yok ya da kapalı/yıkık: "
+                     + ", ".join(bad) + ". Bunları hiçbir yerde kullanma; yalnızca listedeki tesisleri kullan.")
+        spec = parse_json(llm(system, user + extra, web=True, max_tokens=max_tokens, sources=found))
+        try:
+            bad = tesisler.invalid(spec)
+        except Exception as e:
+            print("tesis kontrolü yapılamadı:", e)
+            bad = []
+        if not bad:
+            break
+        print("Listede olmayan tesis:", bad)
+    else:
+        raise RuntimeError("Yapay zekâ Rotalink verisinde olmayan ya da kapalı tesis yazmakta ısrar etti ("
+                           + ", ".join(bad) + "). İsteği il adıyla tekrar yaz.")
+    return spec, found
+
+
 def make_spec(request_text, kind, previous=None):
     system = BRAND + "\nSen Rotalink'in sosyal medya tasarımcısı ve araştırmacısısın.\n" + SPEC_RULES
-    ctx = rotalink_context(request_text + " " + json.dumps(previous or {}, ensure_ascii=False))
     user = f"İstek: {request_text}\nİstenen tür: {kind}\n"
-    if ctx:
-        user += f"\nRotalink veritabanı (güncel 2026 fiyatlar, öncelikli kaynak):\n{ctx}\n"
     if previous:
         user += ("\nBu önceki tasarımı isteğe göre düzelt, istenmeyen yerleri aynen koru:\n"
                  + json.dumps(previous, ensure_ascii=False))
-    found = []
-    spec = parse_json(llm(system, user, web=True, max_tokens=8000, sources=found))
+    spec, found = generate_with_facilities(system, request_text, user, previous, 8000)
     spec["tur"] = kind
     spec["gonderi_metni"] = fix_hashtags(spec.get("gonderi_metni", ""))
     if found and not spec.get("kaynaklar"):
@@ -255,15 +272,11 @@ Kurallar:
 
 def make_carousel_spec(request_text, n, previous=None):
     system = BRAND + "\nSen Rotalink'in sosyal medya tasarımcısı ve araştırmacısısın.\n" + carousel_rules(n)
-    ctx = rotalink_context(request_text + " " + json.dumps(previous or {}, ensure_ascii=False))
     user = f"İstek: {request_text}\nKaydırmalı gönderi, toplam {n} görsel.\n"
-    if ctx:
-        user += f"\nRotalink veritabanı (güncel 2026 fiyatlar, öncelikli kaynak):\n{ctx}\n"
     if previous:
         user += ("\nBu önceki tasarımı isteğe göre düzelt, istenmeyen yerleri aynen koru:\n"
                  + json.dumps(previous, ensure_ascii=False))
-    found = []
-    spec = parse_json(llm(system, user, web=True, max_tokens=9000, sources=found))
+    spec, found = generate_with_facilities(system, request_text, user, previous, 9000)
     k = max(n - 2, 1)
     spec["slaytlar"] = (spec.get("slaytlar") or [])[:k]
     if not spec["slaytlar"]:

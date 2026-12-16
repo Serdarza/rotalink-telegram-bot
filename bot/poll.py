@@ -10,6 +10,7 @@ import extras
 import insights
 import queue_pub
 import studio
+import tesisler
 from ai import make_carousel_spec, make_spec
 from common import (AI_KEY, MEDIA_DIR, ROOT, TG_CHAT_ID, load_state, publish, publish_carousel, raw_url, save_state,
     send_album,
@@ -149,11 +150,35 @@ def produce_carousel(st, request_text, n, previous=None, prev_id=None):
 COUNT_RE = re.compile(r"\b(\d{1,2})\s*(?:görsel|gorsel|resim|slayt|sayfa|fotoğraf|foto)", re.I)
 
 
+def closed_cmd(st, m):
+    """«kapalı: Kayseri Öğretmenevi» → bu tesis içeriklerde asla kullanılmaz. «açık: …» geri alır."""
+    lst = st.setdefault("kapali", [])
+    if m:
+        name = m.group(2).strip()
+        if m.group(1).lower() in ("açık", "acik"):
+            lst[:] = [x for x in lst if x.lower() != name.lower()]
+            msg = f"✅ «{name}» tekrar kullanılabilir."
+        elif name.lower() not in [x.lower() for x in lst]:
+            lst.append(name)
+            msg = f"🚫 «{name}» kapalı olarak işaretlendi; içeriklerde artık kullanılmayacak."
+        else:
+            msg = f"«{name}» zaten kapalı listesinde."
+    else:
+        msg = "🚫 Kapalı/yıkık tesisler:"
+    tesisler.EXTRA_CLOSED = list(lst)
+    tesisler._cache.clear()
+    return send(msg + "\n" + ("\n".join("• " + x for x in lst) or "(liste boş)")
+                + "\n\nEklemek: «kapalı: Tesis Adı» · Çıkarmak: «açık: Tesis Adı»")
+
+
 def handle_text(st, text, reply_to_id):
     t = text.strip()
     low = t.lower()
     waiting = st.pop("await", None)
     cmd = next((k for k, v in B.items() if v.lower() == low), None) or LEGACY.get(low)
+    m = re.match(r"^(kapal[ıi]|kapandı|yıkıldı|açık|acik)\s*[:：]\s*(.+)$", t, re.I)
+    if m or low in ("kapalılar", "kapalilar", "kapalı", "kapali"):
+        return closed_cmd(st, m)
     if cmd == "yardim":
         return menu(HELP)
     if cmd == "liste":
@@ -191,6 +216,7 @@ def handle_text(st, text, reply_to_id):
                     "• «5 görsel …» yazarsan kaydırmalı gönderi (3-10 görsel)\n"
                     "• «reels …» yazarsan 10 sn Reels\n"
                     "• ikisi de yoksa tek görsel\n"
+                    "Tesisler yalnızca Rotalink verisinden alınır. Kapanan bir tesisi «kapalı: Tesis Adı» yazarak bildir.\n"
                     "Örn: «5 görsel Kızılcahamam öğretmenevi» · «reels İzmir'de denize yakın öğretmenevi»")
     if cmd == "fiyat":
         send("💰 Rotalink fiyat verisini kontrol ediyorum…")
@@ -349,6 +375,7 @@ def checkpoint(msg):
 
 def main():
     st = load_state()
+    tesisler.EXTRA_CLOSED = st.setdefault("kapali", ["Kayseri Öğretmenevi"])
     # Önce saati gelen paylaşımlar (dosyaları önceki çalıştırmada repoya yüklenmiş olur)
     try:
         queue_pub.publish_due(st)
