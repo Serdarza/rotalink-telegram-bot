@@ -11,7 +11,7 @@ import insights
 import queue_pub
 import studio
 from ai import make_spec
-from common import (ANTHROPIC_KEY, MEDIA_DIR, ROOT, TG_CHAT_ID, load_state, publish, raw_url, save_state,
+from common import (AI_KEY, MEDIA_DIR, ROOT, TG_CHAT_ID, load_state, publish, raw_url, save_state,
                     send, send_file, tg)
 from render import png_to_jpg, png_to_reels, render_png
 from scan import scan
@@ -47,8 +47,8 @@ HELP = """🤖 ROTALINK BÜYÜME ASİSTANI
 📊 Performansım — son 48 saat: izlenme, erişim, kaydetme, paylaşım + en iyi saatler (her sabah)
 
 ⚡ İŞİNİ KOLAYLAŞTIR
-✍️ Kartın altındaki "Rotalink için üret" ya da ✍️ İçerik iste — Claude araştırır, görseli hazırlar, önizleme gelir (≤1 saat)
-✏️ Önizlemeye yanıt yazarsan Claude düzeltir · ✅ Şimdi / ⭐ En iyi saatte paylaş
+✍️ Kartın altındaki "Rotalink için üret" ya da ✍️ İçerik iste — yapay zekâ araştırır, görseli hazırlar, önizleme 1-3 dk'da gelir
+✏️ Önizlemeye yanıt yazarsan düzeltir · ✅ Paylaş ile rotalink_tr'de yayınlanır
 💰 Fiyat değişiklikleri — Rotalink verisinde tarifesi değişen tesisler = içerik fırsatı (her sabah)
 ⏰ Özel günler — tatil/bayram öncesi 30-14-5 gün kala hatırlatma
 
@@ -66,8 +66,31 @@ def caption_of(spec):
     return spec.get("gonderi_metni", "")
 
 
+def ensure_render_tools():
+    """Görsel çizimi için tarayıcı/ffmpeg/fontları sadece ilk üretimde kurar (normal butonlar hızlı kalsın)."""
+    try:
+        import playwright  # noqa: F401
+        if subprocess.run(["which", "ffmpeg"], capture_output=True).returncode == 0 or os.name == "nt":
+            return
+    except ImportError:
+        pass
+    send("🧰 İlk üretim: çizim araçları kuruluyor (1-2 dk)…")
+    subprocess.run(["bash", str(ROOT / "scripts" / "setup.sh")], cwd=ROOT, check=True)
+    import importlib
+    importlib.invalidate_caches()
+
+
+def card_request(card):
+    cap = (card.get("caption") or "")[:1800]
+    return (f"Rakip gönderisi (@{card.get('sayfa')}, ❤️ {card.get('like_count')}):\n{cap}\n\n"
+            "Bu gönderinin konusunu Rotalink için ÖZGÜN bir içeriğe çevir. Rakibin metnini ve tasarımını kopyalama; "
+            "aynı konuyu Rotalink verisi ve kendi kurgunla anlat. Gönderi reklam/özel işletme ise aynı il veya "
+            "bölgedeki uygun KAMU tesisleriyle benzer bir içerik kur.")
+
+
 def produce(st, request_text, kind, previous=None, prev_id=None):
     send(f"⏳ Hazırlıyorum ({'Reels' if kind == 'reels' else 'görsel'})… 1-3 dk.")
+    ensure_render_tools()
     spec = make_spec(request_text, kind, previous)
     did = str(st.get("next_draft", 1))
     st["next_draft"] = int(did) + 1
@@ -141,7 +164,7 @@ def handle_text(st, text, reply_to_id):
         return extras.reminders(st, manual=True)
     if waiting and waiting.startswith("caption:"):
         return queue_pub.set_caption(st, waiting.split(":", 1)[1], t)
-    if waiting == "istek" and not ANTHROPIC_KEY:
+    if waiting == "istek" and not AI_KEY:
         kind = "reels" if re.search(r"\breels\b", low) else "gorsel"
         return studio.create(st, kind, text=t)
     if waiting == "ekle":
@@ -161,7 +184,7 @@ def handle_text(st, text, reply_to_id):
             st["pages"].remove(u)
         return send(f"✅ Tamam. Takip listesi: {', '.join('@' + p for p in st['pages']) or 'boş'}")
 
-    if not ANTHROPIC_KEY:
+    if not AI_KEY:
         for did, d in st["drafts"].items():
             if reply_to_id and d.get("msg_id") == reply_to_id and d["status"] == "taslak":
                 return studio.create(st, d["kind"], text=t, revise_of=did)
@@ -190,7 +213,13 @@ def handle_callback(st, cb):
     if action == "gen":
         return studio.ask_kind(st, did)
     if action in ("gi", "gr"):
-        return studio.create(st, "reels" if action == "gr" else "gorsel", mid=did)
+        kind = "reels" if action == "gr" else "gorsel"
+        if AI_KEY:
+            card = (st.get("cards") or {}).get(did)
+            if not card:
+                return send("Bu kartın bilgisi bulunamadı (çok eski olabilir). 🔎 ile listeyi yenile.")
+            return produce(st, card_request(card), kind)
+        return studio.create(st, kind, mid=did)
     if action == "rq":
         return studio.cancel(st, did)
     if action.startswith("q"):
@@ -278,7 +307,10 @@ def main():
     save_state(st)
 
     started = last = time.time()
-    process(st, get_updates(st, 0))
+    first = get_updates(st, 0)
+    if first:
+        process(st, first)
+        checkpoint("bot - mesajlar işlendi")
     while True:
         now = time.time()
         if now - last >= IDLE_SECONDS or now - started >= MAX_SECONDS:

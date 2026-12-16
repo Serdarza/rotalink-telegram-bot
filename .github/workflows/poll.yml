@@ -40,10 +40,8 @@ jobs:
 
       - name: Kurulum
         if: steps.check.outputs.count != '0'
-        env:
-          HAS_AI: ${{ secrets.ANTHROPIC_API_KEY != '' }}
-        run: |
-          if [ "$HAS_AI" = "true" ]; then bash scripts/setup.sh; else pip install requests pillow; fi
+        # Hafif kurulum; görsel çizim araçları sadece içerik üretilirken kurulur (bot/poll.py ensure_render_tools)
+        run: pip install requests pillow
 
       - name: Mesajları işle
         if: steps.check.outputs.count != '0'
@@ -53,6 +51,8 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           ROTALINK_APP_LINK: ${{ vars.ROTALINK_APP_LINK }}
         run: python bot/poll.py
 

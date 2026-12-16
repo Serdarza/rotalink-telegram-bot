@@ -5,7 +5,7 @@ import analysis
 
 from ai import ideas_from_posts
 from cards import comment_keyword, is_ad, send_card
-from common import ANTHROPIC_KEY, discover, fmt_n, load_state, parse_ts, save_state, send
+from common import AI_KEY, discover, fmt_n, load_state, parse_ts, save_state, send
 
 
 def scan(st, n=10):
@@ -51,7 +51,7 @@ def scan(st, n=10):
     send("\n".join(summary))
     for i, p in enumerate(shown, 1):
         send_card(p, rank=i, st=st)
-    if not ANTHROPIC_KEY:
+    if not AI_KEY:
         if errors:
             send("⚠️ Okunamayan sayfalar (kişisel hesap veya kullanıcı adı hatalı olabilir):\n" + "\n".join(errors))
         return

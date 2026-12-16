@@ -17,7 +17,10 @@ IG_USER_ID = os.environ.get("IG_USER_ID", "")
 GRAPH_VERSION = os.environ.get("GRAPH_VERSION", "v25.0")
 ANTHROPIC_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 ANTHROPIC_MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5")
-APP_LINK = os.environ.get("ROTALINK_APP_LINK", "https://rotalink.tr")
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL") or "gemini-flash-latest"
+AI_KEY = GEMINI_KEY or ANTHROPIC_KEY  # içerik üretimi için herhangi biri yeterli (önce Gemini)
+APP_LINK = os.environ.get("ROTALINK_APP_LINK") or "https://rotalink.tr"
 REPO = os.environ.get("GITHUB_REPOSITORY", "Serdarza/rotalink-telegram-bot")
 BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
 

@@ -62,3 +62,10 @@ Telegram'da bekleyen mesaj varsa `poll.yml` hemen, 10 dakikada bir `poll.yml`, h
 - Medya `media/` klasörüne yazılır (Instagram buradan okur), paylaşım/iptal sonrası silinir. Repo bu yüzden
   **public** olmalı; şifreler yalnızca GitHub Secrets'tadır.
 - Müzik API ile eklenemez; Reels sessiz yüklenir, istersen paylaşımdan sonra uygulamadan müzik ekleyebilirsin.
+
+
+## İçerik üretimi: Gemini (ücretsiz)
+1. https://aistudio.google.com/apikey → **Create API key** → anahtarı kopyala.
+2. GitHub → Settings → Secrets and variables → Actions → **New repository secret**: `GEMINI_API_KEY`.
+3. Telegram'da kartın altındaki ✍️ **Rotalink için üret** ya da ✍️ **İçerik iste** → önizleme 1-3 dk'da gelir → ✅ Paylaş.
+Model varsayılanı `gemini-flash-latest`; değiştirmek için Variables'a `GEMINI_MODEL` ekle. Reels = aynı görsel, 10 sn sabit video.

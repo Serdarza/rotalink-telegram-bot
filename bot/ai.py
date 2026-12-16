@@ -1,10 +1,11 @@
-"""Claude API: fikir önerisi ve içerik (görsel planı + gönderi metni) üretimi."""
+"""Yapay zekâ: fikir önerisi ve içerik (görsel planı + gönderi metni) üretimi.
+GEMINI_API_KEY varsa Gemini (ücretsiz katman, Google Arama ile), yoksa Claude API kullanılır."""
 import json
 import re
 
 import requests
 
-from common import ANTHROPIC_KEY, ANTHROPIC_MODEL
+from common import ANTHROPIC_KEY, ANTHROPIC_MODEL, GEMINI_KEY, GEMINI_MODEL
 
 ROTALINK_DATA = "https://raw.githubusercontent.com/Serdarza/rotalink-data/main/fiyatlar.json"
 
@@ -28,7 +29,75 @@ def claude(system, user, web=False, max_tokens=4000):
     return "".join(b.get("text", "") for b in js.get("content", []) if b.get("type") == "text")
 
 
+GEMINI = "https://generativelanguage.googleapis.com/v1beta"
+_gemini_model = None
+
+
+def _pick_gemini_model():
+    """GEMINI_MODEL çalışmazsa hesapta açık olan en uygun Flash modelini bulur."""
+    r = requests.get(f"{GEMINI}/models", headers={"x-goog-api-key": GEMINI_KEY}, timeout=60).json()
+    names = [m["name"].split("/", 1)[1] for m in r.get("models", [])
+             if "generateContent" in m.get("supportedGenerationMethods", [])]
+    for pref in ("flash-latest", "flash"):
+        cands = [n for n in names if pref in n and "lite" not in n and "image" not in n and "tts" not in n
+                 and "live" not in n and "audio" not in n]
+        if cands:
+            return sorted(cands)[-1]
+    if names:
+        return names[0]
+    raise RuntimeError("Gemini anahtarıyla kullanılabilen model bulunamadı: " + str(r.get("error", ""))[:200])
+
+
+def gemini(system, user, web=False, max_tokens=8000, _sources=None):
+    global _gemini_model
+    model = _gemini_model or GEMINI_MODEL
+    body = {"systemInstruction": {"parts": [{"text": system}]},
+            "contents": [{"role": "user", "parts": [{"text": user}]}],
+            "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.7}}
+    if web:
+        body["tools"] = [{"google_search": {}}]
+    for attempt in range(4):
+        r = requests.post(f"{GEMINI}/models/{model}:generateContent", json=body, timeout=600,
+                          headers={"x-goog-api-key": GEMINI_KEY, "content-type": "application/json"})
+        js = r.json()
+        err = js.get("error")
+        if not err:
+            break
+        msg = err.get("message", str(err))
+        if r.status_code == 404 and attempt == 0:  # model adı bu hesapta yok → uygun olanı bul
+            model = _gemini_model = _pick_gemini_model()
+            continue
+        if web and ("search" in msg.lower() or "grounding" in msg.lower() or "tool" in msg.lower()):
+            body.pop("tools", None)  # arama kotası/desteği yoksa aramasız dene
+            web = False
+            continue
+        if r.status_code == 429 and attempt < 3:
+            import time
+            time.sleep(20 * (attempt + 1))
+            continue
+        if r.status_code == 429:
+            raise RuntimeError("Gemini ücretsiz kotası doldu, biraz sonra tekrar dene. (" + msg[:120] + ")")
+        raise RuntimeError("Gemini: " + msg[:300])
+    cand = (js.get("candidates") or [{}])[0]
+    text = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []) if not p.get("thought"))
+    if _sources is not None:
+        for ch in (cand.get("groundingMetadata") or {}).get("groundingChunks", []):
+            w = ch.get("web") or {}
+            if w.get("uri"):
+                _sources.append(w.get("title") or w["uri"])
+    if not text:
+        raise RuntimeError("Gemini boş cevap döndü (" + str(cand.get("finishReason")) + ")")
+    return text
+
+
+def llm(system, user, web=False, max_tokens=6000, sources=None):
+    if GEMINI_KEY:
+        return gemini(system, user, web=web, max_tokens=max_tokens, _sources=sources)
+    return claude(system, user, web=web, max_tokens=max_tokens)
+
+
 def parse_json(text):
+    text = re.sub(r"```(?:json)?", "", text)
     m = re.search(r"\{.*\}|\[.*\]", text, re.S)
     if not m:
         raise ValueError("Yapay zekâ JSON döndürmedi")
@@ -43,7 +112,7 @@ def ideas_from_posts(posts):
             + "\n\nBunlardan Rotalink'e uyarlanabilecek 5 içerik fikri çıkar. Kopyalama yok, formatı/konuyu uyarla. "
               "Sadece JSON dizi döndür: [{\"baslik\": \"..\", \"neden\": \"hangi gönderi neden tuttu, 1 cümle\", "
               "\"tur\": \"gorsel\" veya \"reels\", \"uret_metni\": \"bu fikri üretmek için bota yazılacak tek cümle\"}]")
-    return parse_json(claude(system, user))
+    return parse_json(llm(system, user))
 
 
 # ---------------- Rotalink verisi ----------------
@@ -101,6 +170,9 @@ def make_spec(request_text, kind, previous=None):
     if previous:
         user += ("\nBu önceki tasarımı isteğe göre düzelt, istenmeyen yerleri aynen koru:\n"
                  + json.dumps(previous, ensure_ascii=False))
-    spec = parse_json(claude(system, user, web=True, max_tokens=6000))
+    found = []
+    spec = parse_json(llm(system, user, web=True, max_tokens=8000, sources=found))
     spec["tur"] = kind
+    if found and not spec.get("kaynaklar"):
+        spec["kaynaklar"] = list(dict.fromkeys(found))[:6]
     return spec
