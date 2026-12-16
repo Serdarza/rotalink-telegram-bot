@@ -1,5 +1,5 @@
 {
- "offset": 97206285,
+ "offset": 97206286,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -294,9 +294,65 @@
    "file": "media/d5.jpg",
    "msg_id": 126,
    "status": "taslak"
+  },
+  "6": {
+   "kind": "carousel",
+   "n": 5,
+   "request": "Rakip gönderisi (@kamusosyaltesislerirehberi, ❤️ 90):\nKayseri’de tarihi dokusuyla öne çıkan bir kamu misafirhanesi: Erciyes Üniversitesi Talas Konukevi 🏛️✨\n\n1888 yılında inşa edilen ve 2022 yılında tamamen yenilenen tesis, yılın 365 günü tüm kamu kurum personellerine konaklama hizmeti sunuyor.\n\n📌 Öne Çıkan Özellikler:\n\nKonum: Talas’ta; Erciyes Üniversitesi kampüsüne 7 dk, şehir merkezine 17 dk mesafede (toplu taşıma imkanı mevcut).\n\nKapasite: Yenilenen I. Blokta 15 oda (2 süit, 13 standart) ve 32 kişi kapasite.\n\nOlanaklar: TV, mini bar, çelik kasa, ücretsiz Wi-Fi, 24 saat sıcak su, çocuk oyun parkı, 20 araçlık otopark ve 24 saat güvenlik.\n\nKahvaltı: Tesis bünyesindeki Talas Restoran’da hizmet veriliyor.\n\n📍 Adres: Yukarı Talas Mah., Atatürk Blv. No:291, Talas/Kayseri\n📞 İletişim: 0 352 437 01 87\n\nKayseri’ye yolu düşecek arkadaşlarına göndermeyi ve lazım olur diye kaydetmeyi unutma! 💾✈️\n\nNot: Reklam değildir, bilgilendirme maksadıyla paylaşılmıştır.\n#kayseri #erciyesüniversitesi #kamusosyaltesislerirehberi ##talas\n\nBu gönderinin konusunu Rotalink için ÖZGÜN bir içeriğe çevir. Rakibin metnini ve tasarımını kopyalama; aynı konuyu Rotalink verisi ve kendi kurgunla anlat. Gönderi reklam/özel işletme ise aynı il veya bölgedeki uygun KAMU tesisleriyle benzer bir içerik kur.",
+   "spec": {
+    "ust": "KAYSERİ KAMU TESİSLERİ",
+    "hook": [
+     "TALAS'TA",
+     "KONAKLAMA"
+    ],
+    "alt": "SİVİL 770 TL'DEN BAŞLIYOR",
+    "kapak_not": "Kaydır, detayları incele 👉",
+    "slaytlar": [
+     {
+      "emoji": "🏛️",
+      "baslik": "Erciyes Üni. Talas Konukevi",
+      "metin": "Yukarı Talas'ta hizmet veren tarihi konukevi, tüm kamu personellerine konaklama imkanı sunmaktadır.",
+      "deger": ""
+     },
+     {
+      "emoji": "🏢",
+      "baslik": "Kayseri Polisevi",
+      "metin": "Hisarcık Bulvarı üzerindeki tesis, Melikgazi bölgesinde konforlu bir konaklama alternatifi sunuyor.",
+      "deger": ""
+     },
+     {
+      "emoji": "🏔️",
+      "baslik": "Erciyes Polisevi Kayak Mrk.",
+      "metin": "Erciyes bölgesinde yer alan tesiste kamu personeli ve sivil vatandaşlar için konaklama imkanı mevcuttur.",
+      "deger": ""
+     }
+    ],
+    "dm_kutusu": [
+     "📲 TÜM ODA FİYATLARI İÇİN",
+     "UYGULAMA LİNKİ DM'DE!"
+    ],
+    "gonderi_metni": "🏛️ Kayseri'de konaklayabileceğiniz öne çıkan kamu misafirhanelerini derledik!\n\n1️⃣ Erciyes Üniversitesi Talas Konukevi: Yukarı Talas'ta kamu personeline konaklama imkanı.\n2️⃣ Kayseri Polisevi: Hisarcık Erciyes Bulvarı üzerinde konforlu konaklama adresi.\n3️⃣ Erciyes Polisevi ve Kayak Merkezi: Erciyes bölgesine yakın konumda avantajlı konaklama.\n\n👉 Takip et, yorumlara \"ROTALINK\" yaz, uygulama linkini DM'den gönderelim! 📩\n📌 Kaydet, gezmeyi seven arkadaşını etiketle!\n\n#keşfet #kayseri #tatil #seyahat #gezi",
+    "kaynaklar": [
+     "https://www.kayseri.pol.tr/kurumlar/kayseri.pol.tr/POLİSEVİ/2026/2026_1.jpg"
+    ],
+    "emin_olunmayan": [
+     "Erciyes Üniversitesi Talas Konukevi'nin 1888 inşa yılı, 2022 yenilenme tarihi ve oda/kapasite detayları Rotalink veritabanında doğrulanmamıştır."
+    ],
+    "tur": "carousel"
+   },
+   "file": "media/d6_1.jpg",
+   "files": [
+    "media/d6_1.jpg",
+    "media/d6_2.jpg",
+    "media/d6_3.jpg",
+    "media/d6_4.jpg",
+    "media/d6_5.jpg"
+   ],
+   "msg_id": 142,
+   "status": "taslak"
   }
  },
- "next_draft": 6,
+ "next_draft": 7,
  "history": {
   "2026-12-16": {
    "own": 46268,
@@ -1411,5 +1467,8 @@
     ]
    ]
   }
- }
+ },
+ "kapali": [
+  "Kayseri Öğretmenevi"
+ ]
 }
