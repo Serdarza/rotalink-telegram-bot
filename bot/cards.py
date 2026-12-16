@@ -65,6 +65,10 @@ def send_card(p, rank=None, prefix="", st=None):
     room = 4000 - len(head) - len(link) - 4
     body = cap if len(cap) <= room else cap[:room - 1].rstrip() + "…"
     register(st, p)
-    kb = json.dumps({"inline_keyboard": [[{"text": "✍️ Rotalink için üret", "callback_data": f"gen:{p['id']}"}]]})
+    rows = []
+    if p.get("permalink"):
+        rows.append([{"text": "📲 Instagram'da aç", "url": p["permalink"]}])
+    rows.append([{"text": "✍️ Rotalink için üret", "callback_data": f"gen:{p['id']}"}])
+    kb = json.dumps({"inline_keyboard": rows})
     tg("sendMessage", {"chat_id": TG_CHAT_ID, "text": f"{head}\n\n{body}{link}" if body else head + link,
                        "reply_markup": kb, "disable_web_page_preview": "true"})

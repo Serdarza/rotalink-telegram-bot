@@ -1,6 +1,9 @@
 """Telegram mesajlarını okur: menü butonları, analizler, paylaşım kuyruğu, (API varsa) içerik üretimi."""
 import json
+import os
 import re
+import subprocess
+import time
 import traceback
 
 import extras
@@ -52,7 +55,7 @@ HELP = """🤖 ROTALINK BÜYÜME ASİSTANI
 ⏰ Özel günler — tatil/bayram öncesi 30-14-5 gün kala hatırlatma
 
 📋 ➕ ➖ Takip listesini yönet
-⏱ Bot birkaç dakikada bir kontrol eder; cevap 5-15 dk gecikebilir."""
+⏱ İlk mesaja cevap ~1 dk sürer; sonraki 5 dakika butonlar anında çalışır."""
 
 
 def menu(text):
@@ -216,22 +219,13 @@ def handle_callback(st, cb):
     send(f"✅ Paylaşıldı! {link}\n📩 DM otomasyonu: anahtar kelime ROTALINK")
 
 
-def main():
-    st = load_state()
-    # Önce saati gelen paylaşımlar (dosyaları önceki çalıştırmada repoya yüklenmiş olur)
-    try:
-        queue_pub.publish_due(st)
-    except Exception as e:
-        traceback.print_exc()
-        send(f"⚠️ Kuyruk hatası: {e}")
-    try:
-        studio.import_outbox(st)
-    except Exception as e:
-        traceback.print_exc()
-        send(f"⚠️ Taslak önizleme hatası: {e}")
-    save_state(st)
-    updates = tg("getUpdates", {"offset": st.get("offset", 0), "timeout": 0,
-                                "allowed_updates": '["message","callback_query"]'}) or []
+# Canlı mod: ilk mesajdan sonra bot birkaç dakika açık kalır ve Telegram'ı uzun bekleme
+# (long polling) ile dinler; bu sürede butonlar 1-2 saniyede cevap verir.
+IDLE_SECONDS = int(os.environ.get("LIVE_IDLE_SECONDS", "300"))   # son mesajdan sonra bu kadar bekler
+MAX_SECONDS = int(os.environ.get("LIVE_MAX_SECONDS", "1200"))    # tek çalışmanın üst sınırı
+
+
+def process(st, updates):
     for u in updates:
         st["offset"] = u["update_id"] + 1
         save_state(st)  # bir güncelleme hata verse bile tekrar işlenmesin
@@ -254,6 +248,57 @@ def main():
             traceback.print_exc()
             send(f"⚠️ Hata: {e}")
         save_state(st)
+
+
+def get_updates(st, wait):
+    return tg("getUpdates", {"offset": st.get("offset", 0), "timeout": wait,
+                             "allowed_updates": '["message","callback_query"]'}, timeout=wait + 15) or []
+
+
+def checkpoint(msg):
+    """Durumu repoya yazar; böylece canlı mod sürerken yapılan işler kaybolmaz."""
+    if os.environ.get("GITHUB_ACTIONS"):
+        subprocess.run(["bash", str(ROOT / "scripts" / "commit.sh"), msg], cwd=ROOT)
+
+
+def main():
+    st = load_state()
+    # Önce saati gelen paylaşımlar (dosyaları önceki çalıştırmada repoya yüklenmiş olur)
+    try:
+        queue_pub.publish_due(st)
+    except Exception as e:
+        traceback.print_exc()
+        send(f"⚠️ Kuyruk hatası: {e}")
+    try:
+        studio.import_outbox(st)
+    except Exception as e:
+        traceback.print_exc()
+        send(f"⚠️ Taslak önizleme hatası: {e}")
+    save_state(st)
+
+    started = last = time.time()
+    process(st, get_updates(st, 0))
+    while True:
+        now = time.time()
+        if now - last >= IDLE_SECONDS or now - started >= MAX_SECONDS:
+            break
+        wait = int(min(25, IDLE_SECONDS - (now - last), MAX_SECONDS - (now - started)))
+        if wait < 1:
+            break
+        t0 = time.time()
+        try:
+            updates = get_updates(st, wait)
+        except Exception as e:
+            print("getUpdates hatası:", e)
+            time.sleep(3)
+            continue
+        if not updates and time.time() - t0 < 1:
+            time.sleep(2)  # Telegram hata/çakışma ile hemen döndüyse boşa dönmesin
+        if updates:
+            process(st, updates)
+            last = time.time()
+            checkpoint("bot - mesajlar işlendi")
+
     # eski taslakları sadeleştir
     if len(st["drafts"]) > 40:
         for k in sorted(st["drafts"], key=int)[:-40]:
