@@ -61,7 +61,8 @@ def gemini(system, user, web=False, max_tokens=8000, _sources=None, model=None):
             "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.7}}
     if web:
         body["tools"] = [{"google_search": {}}]
-    yedek = [m for m in ("gemini-flash-latest", "gemini-3.5-flash", "gemini-3-flash-preview",
+    # Ücretsiz katman: her Flash modeli günde ~20 istek, Flash Lite günde ~500 → sırayla dene, en son Lite
+    yedek = [m for m in ("gemini-flash-latest", "gemini-3.6-flash", "gemini-3-flash-preview", "gemini-3.5-flash",
                          "gemini-flash-lite-latest") if m != model]
     for attempt in range(8):
         r = requests.post(f"{GEMINI}/models/{model}:generateContent", json=body, timeout=600,
