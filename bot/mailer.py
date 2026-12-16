@@ -56,7 +56,7 @@ SAAT_BAS, SAAT_BIT = 9, 17
 def _st(st):
     m = st.setdefault("mail", {})
     for k, v in (("aktif", False), ("gonderilen", {}), ("istemeyen", []), ("hatali", {}), ("gun", ""),
-                 ("bugun", 0), ("gunluk", GUNLUK)):
+                 ("bugun", 0), ("gunluk", GUNLUK), ("ekstra", [])):
         m.setdefault(k, v)
     return m
 
@@ -69,6 +69,10 @@ def recipients(st):
     except Exception:
         closed = set()
     out, seen = [], set()
+    for t in _st(st)["ekstra"]:  # senin eklediklerin her zaman önce
+        if t["eposta"] not in seen:
+            seen.add(t["eposta"])
+            out.append((t["eposta"], t.get("isim") or "", ""))
     for t in requests.get(DATA, timeout=90).json():
         mail = (t.get("eposta") or "").strip().lower()
         if not EMAIL_RE.fullmatch(mail) or mail in seen:
@@ -228,6 +232,12 @@ def send_batch(st, max_n=None):
         m["aktif"] = False
         send("📧 Tanıtım maili tüm kurumlara gönderildi; gönderim bitti.\n" + status_text(st))
         return 0
+    return _deliver(st, todo)
+
+
+def _deliver(st, todo, pause=(20, 45)):
+    """todo listesini gönderir; gönderilen sayısını döndürür."""
+    m = _st(st)
     sent = 0
     s = _smtp()
     try:
@@ -235,24 +245,57 @@ def send_batch(st, max_n=None):
             try:
                 s.send_message(build(to, tesis))
                 m["gonderilen"][to] = now_tr().strftime("%Y-%m-%d %H:%M")
-                m["bugun"] += 1
+                m["bugun"] = (m["bugun"] if m["gun"] == now_tr().date().isoformat() else 0) + 1
+                m["gun"] = now_tr().date().isoformat()
                 sent += 1
             except smtplib.SMTPRecipientsRefused as e:
                 m["hatali"][to] = str(e)[:120]
             except smtplib.SMTPDataError as e:
-                if e.smtp_code in (421, 450, 451, 452, 550) and "limit" in str(e).lower():
+                if "limit" in str(e).lower():
                     m["aktif"] = False
                     send(f"⏸ Gmail gönderim sınırına takıldı, gönderim durduruldu: {e}")
                     break
                 m["hatali"][to] = str(e)[:120]
             if i < len(todo) - 1:
-                time.sleep(random.randint(20, 45))  # bot kilitlenmesin diye kısa tutuldu
+                time.sleep(random.randint(*pause))
     finally:
         try:
             s.quit()
         except Exception:
             pass
     return sent
+
+
+def add_manual(st, text):
+    """Yapıştırılan metindeki e-postaları ekler. Satır: «adres» ya da «Kurum Adı - adres»."""
+    m = _st(st)
+    known = {t["eposta"] for t in m["ekstra"]}
+    added, skipped = [], []
+    for line in str(text).splitlines():
+        mails = EMAIL_RE.findall(line)
+        name = EMAIL_RE.sub(" ", line)
+        name = re.sub(r"[<>\[\]()\"';|,:\t]+|\s[-–—]\s|^[-–—\s]+|[-–—\s]+$", " ", name)
+        name = " ".join(name.split())[:80] if len(mails) == 1 else ""
+        for e in mails:
+            e = e.strip(".").lower()
+            if e in known:
+                continue
+            if e in m["gonderilen"] or e in m["istemeyen"]:
+                skipped.append(e)
+                continue
+            known.add(e)
+            m["ekstra"].append({"eposta": e, "isim": name, "eklendi": now_tr().strftime("%Y-%m-%d")})
+            added.append(e)
+    return added, skipped
+
+
+def manual_pending(st):
+    m = _st(st)
+    skip = set(m["gonderilen"]) | set(m["istemeyen"]) | set(m["hatali"])
+    return [(t["eposta"], t.get("isim") or "", "") for t in m["ekstra"] if t["eposta"] not in skip]
+
+
+ANINDA = 20  # bir tıkta en fazla bu kadar «şimdi gönder»
 
 
 def status_text(st):
@@ -265,6 +308,7 @@ def status_text(st):
     son = sorted(m["gonderilen"].items(), key=lambda kv: kv[1])[-3:]
     return (f"📧 KURUMLARA TANITIM MAİLİ · {'▶️ gönderiliyor' if m['aktif'] else '⏸ durduruldu'}\n"
             f"Gönderen: {USER}\n"
+            f"✍️ Senin eklediklerin: {len(m['ekstra'])} (bekleyen {len(manual_pending(st))})\n"
             f"👥 Liste: {total} adres · ✅ gönderildi: {len(m['gonderilen'])} · ⏳ kalan: {kalan}\n"
             f"🙅 İstemeyen: {len(m['istemeyen'])} · ⚠️ Hatalı/geri dönen: {len(m['hatali'])}\n"
             f"📅 Bugün: {m['bugun'] if m['gun'] == now_tr().date().isoformat() else 0}/{m['gunluk']} · "
@@ -277,6 +321,8 @@ def buttons(st):
     m = _st(st)
     return [[{"text": "👁 Önizleme gönder", "callback_data": "mail:prev"},
              {"text": "⏸ Durdur" if m["aktif"] else "✅ Başlat", "callback_data": "mail:stop" if m["aktif"] else "mail:ask"}],
+            [{"text": "➕ Mail adresi ekle", "callback_data": "mail:add"},
+             {"text": "📋 Eklediklerim", "callback_data": "mail:mine"}],
             [{"text": "📊 Durumu yenile", "callback_data": "mail:stat"}]]
 
 
@@ -299,6 +345,58 @@ def handle(st, what):
         m["aktif"] = True
         return send("▶️ Gönderim başladı. İlk mailler bir sonraki saatlik çalışmada (hafta içi 09-17) gider.\n"
                     + status_text(st), buttons=buttons(st))
+    if what == "add":
+        st["await"] = "mailekle"
+        return send("✍️ Mail atmak istediğin adresleri yapıştır (her satıra bir tane).\n"
+                    "İstersen başına kurum adını yaz, mail o adla başlar:\n"
+                    "• info@ornek.gov.tr\n• Van Polisevi - vanpolisevi@egm.gov.tr\n"
+                    "Ad yazmazsan «Sayın Yetkili,» diye başlar.")
+    if what == "now":
+        todo = manual_pending(st)[:ANINDA]
+        if not todo:
+            return send("Eklediğin adreslerin hepsine zaten gönderildi.", buttons=buttons(st))
+        send(f"📤 {len(todo)} adrese gönderiliyor… (adres başına ~15 sn)")
+        n = _deliver(st, todo, pause=(8, 15))
+        kalan = len(manual_pending(st))
+        return send(f"✅ {n} mail gönderildi." + (f" {kalan} adres kaldı, tekrar 🚀 bas." if kalan else ""),
+                    buttons=buttons(st))
+    if what == "mine":
+        lst = m["ekstra"]
+        if not lst:
+            return send("Henüz adres eklemedin. ➕ Mail adresi ekle'ye bas.", buttons=buttons(st))
+        rows, lines = [], []
+        for i, t in enumerate(lst[-30:], len(lst[-30:]) and len(lst) - len(lst[-30:])):
+            e = t["eposta"]
+            durum = ("✅ " + m["gonderilen"][e] if e in m["gonderilen"] else "🙅 istemiyor" if e in m["istemeyen"]
+                     else "⚠️ hatalı" if e in m["hatali"] else "⏳ bekliyor")
+            lines.append(f"{i + 1}. {e}" + (f" ({t['isim']})" if t.get("isim") else "") + f" · {durum}")
+            if e not in m["gonderilen"]:
+                rows.append([{"text": f"❌ {i + 1}. {e}"[:60], "callback_data": f"mail:rm{i}"}])
+        rows.append([{"text": "🚀 Bekleyenlere şimdi gönder", "callback_data": "mail:now"}])
+        return send("📋 SENİN EKLEDİĞİN ADRESLER (son 30)\n" + "\n".join(lines), buttons=rows)
+    if what.startswith("rm") and what[2:].isdigit():
+        i = int(what[2:])
+        if 0 <= i < len(m["ekstra"]):
+            e = m["ekstra"].pop(i)["eposta"]
+            return send(f"🗑 {e} listeden çıkarıldı.", buttons=buttons(st))
+        return send("Bu adres bulunamadı, 📋 Eklediklerim'i yenile.")
     if what == "stop":
         m["aktif"] = False
         return send("⏸ Gönderim durduruldu.\n" + status_text(st), buttons=buttons(st))
+
+
+def on_text(st, text):
+    """«mailekle» beklenirken gelen metin."""
+    added, skipped = add_manual(st, text)
+    if not added and not skipped:
+        st["await"] = "mailekle"
+        return send("⚠️ Metinde e-posta adresi bulamadım. Tekrar yapıştır (ör. info@ornek.gov.tr).")
+    msg = f"✅ {len(added)} adres eklendi." + ("\n" + "\n".join("• " + e for e in added[:20]) if added else "")
+    if len(added) > 20:
+        msg += f"\n… ve {len(added) - 20} adres daha"
+    if skipped:
+        msg += f"\n⏭ {len(skipped)} adrese daha önce gönderilmiş ya da istemiyor: " + ", ".join(skipped[:5])
+    msg += ("\n\n🚀 Şimdi gönder: hemen gider (bir tıkta en fazla %d)\n"
+            "⏳ Ya da beklet: başlatılmış gönderimde sıranın EN BAŞINA alınır." % ANINDA)
+    return send(msg, buttons=[[{"text": "🚀 Şimdi gönder", "callback_data": "mail:now"},
+                               {"text": "📋 Eklediklerim", "callback_data": "mail:mine"}]])

@@ -229,6 +229,9 @@ def handle_text(st, text, reply_to_id):
         return extras.price_changes(manual=True)
     if cmd == "takvim":
         return extras.reminders(st, manual=True)
+    if waiting == "mailekle":
+        import mailer
+        return mailer.on_text(st, t)
     if waiting and waiting.startswith("caption:"):
         return queue_pub.set_caption(st, waiting.split(":", 1)[1], t)
     if waiting == "istek" and not AI_KEY:
