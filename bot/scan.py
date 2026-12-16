@@ -41,7 +41,7 @@ def scan(st):
         konu = " ".join((p["aciklama"] or "").split())[:90]
         lines.append(f"\n{i}) ❤️ {p['begeni']:,} · 💬 {p['yorum'] or 0} · @{p['sayfa']} · {p['tur']}".replace(",", ".")
                      + f"\n📝 {konu}\n🔗 {p['link']}")
-    lines.append("\n👉 Beğendiğini Claude'a at: «bunu Rotalink için hazırla».")
+    lines.append("\n👉 Beğendiğinin linkini Claude'a at: «bunu Rotalink için hazırla».")
     send("\n".join(lines))
     if not ANTHROPIC_KEY:
         if errors:

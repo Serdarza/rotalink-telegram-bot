@@ -1,4 +1,5 @@
 """Telegram mesajlarını okur: komutlar, üretim istekleri, düzeltmeler, Paylaş/İptal butonları."""
+import json
 import re
 import traceback
 
@@ -9,16 +10,26 @@ from render import png_to_jpg, png_to_reels, render_png
 from scan import scan
 
 HELP = """🤖 Rotalink rakip takip botu
-• Her sabah 08:37 rakiplerin son 30 günde en çok beğeni alan gönderilerini atar
-• İçerik üretimi: beğendiğin gönderiyi Claude'a at
-(Aşağıdakiler ANTHROPIC_API_KEY eklenirse çalışır)
-• Herhangi bir şey yaz → görsel hazırlar (ör. «Ankara'da sivilin kalabileceği bir tesis»)
-• Başına «reels» yaz → 10 sn Reels hazırlar
-• «3» / «3 reels» → son fikir listesindeki 3. fikri üretir
-• Önizlemeye YANIT olarak yaz → o tasarımı düzeltir
-• /oneri → sayfaları şimdi tara
-• /sayfalar · /ekle kullaniciadi · /sil kullaniciadi
+🔎 Öneri al → rakiplerin son 30 günde en çok beğeni alan gönderileri
+📋 Takip listesi → takip edilen sayfalar
+➕ Sayfa ekle / ➖ Sayfa sil → listeyi düzenle
+☀️ Her sabah 08:37'de liste kendiliğinden gelir.
+✍️ Beğendiğin gönderinin linkini Claude'a at, Rotalink için özgün halini hazırlasın.
 ⏱ Bot birkaç dakikada bir kontrol eder; cevap 5-15 dk gecikebilir."""
+
+
+BTN_ONERI, BTN_SAYFALAR, BTN_EKLE, BTN_SIL, BTN_YARDIM = (
+    "🔎 Öneri al", "📋 Takip listesi", "➕ Sayfa ekle", "➖ Sayfa sil", "❓ Yardım")
+KEYBOARD = json.dumps({"keyboard": [[{"text": BTN_ONERI}],
+                                    [{"text": BTN_SAYFALAR}, {"text": BTN_EKLE}, {"text": BTN_SIL}],
+                                    [{"text": BTN_YARDIM}]],
+                       "resize_keyboard": True, "is_persistent": True})
+
+
+def menu(text):
+    """Mesajı alttaki sabit butonlarla birlikte gönderir."""
+    return tg("sendMessage", {"chat_id": TG_CHAT_ID, "text": text, "reply_markup": KEYBOARD,
+                              "disable_web_page_preview": "true"})
 
 
 def caption_of(spec):
@@ -56,10 +67,30 @@ def produce(st, request_text, kind, previous=None, prev_id=None):
 def handle_text(st, text, reply_to_id):
     t = text.strip()
     low = t.lower()
-    if low in ("/start", "/yardim", "/help"):
-        return send(HELP)
-    if low == "/sayfalar":
-        return send("📋 Takip edilenler:\n" + ("\n".join("@" + p for p in st["pages"]) or "boş"))
+    waiting = st.pop("await", None)
+    if low in ("/start", "/yardim", "/help", BTN_YARDIM.lower()):
+        return menu(HELP)
+    if low in ("/sayfalar", BTN_SAYFALAR.lower()):
+        return menu("📋 Takip edilenler:\n" + ("\n".join("@" + p for p in st["pages"]) or "boş"))
+    if low == BTN_EKLE.lower():
+        st["await"] = "ekle"
+        return send("✍️ Eklenecek Instagram kullanıcı adını ya da profil linkini yaz:")
+    if low == BTN_SIL.lower():
+        if not st["pages"]:
+            return menu("Takip listesi boş.")
+        rows = [[{"text": f"❌ @{p}", "callback_data": f"rm:{p}"}] for p in st["pages"]]
+        return send("Hangisini çıkarayım?", buttons=rows)
+    if low in ("/oneri", BTN_ONERI.lower()):
+        send("🔎 Sayfaları tarıyorum…")
+        return scan(st)
+    if waiting == "ekle":
+        m = re.search(r"instagram\.com/([\w.]+)", t) or re.match(r"@?([\w.]+)$", t)
+        if not m:
+            return menu("⚠️ Kullanıcı adını anlayamadım. Tekrar ➕ Sayfa ekle'ye bas.")
+        u = m.group(1).lower()
+        if u not in st["pages"]:
+            st["pages"].append(u)
+        return menu(f"✅ @{u} eklendi. Takip listesi: {', '.join('@' + p for p in st['pages'])}")
     m = re.match(r"/(ekle|sil)\s+@?([\w.]+)", low)
     if m:
         u = m.group(2)
@@ -68,13 +99,10 @@ def handle_text(st, text, reply_to_id):
         if m.group(1) == "sil" and u in st["pages"]:
             st["pages"].remove(u)
         return send(f"✅ Tamam. Takip listesi: {', '.join('@' + p for p in st['pages']) or 'boş'}")
-    if low == "/oneri":
-        send("🔎 Sayfaları tarıyorum…")
-        return scan(st)
 
     if not ANTHROPIC_KEY:
-        return send("✍️ İçerik üretimi Claude'da yapılıyor: gönderi linkini veya fikrini Claude sohbetine at.\n"
-                    "Burada: /oneri · /sayfalar · /ekle kullaniciadi · /sil kullaniciadi")
+        return menu("✍️ İçerik üretimi Claude'da yapılıyor: gönderi linkini veya fikrini Claude sohbetine at.\n"
+                    "Aşağıdaki butonları kullanabilirsin.")
 
     # Önizlemeye yanıt = düzeltme
     for did, d in st["drafts"].items():
@@ -95,6 +123,10 @@ def handle_callback(st, cb):
     data = cb.get("data", "")
     tg("answerCallbackQuery", {"callback_query_id": cb["id"]})
     action, did = data.split(":", 1)
+    if action == "rm":
+        if did in st["pages"]:
+            st["pages"].remove(did)
+        return menu(f"🗑 @{did} çıkarıldı. Takip listesi: {', '.join('@' + p for p in st['pages']) or 'boş'}")
     d = st["drafts"].get(did)
     if not d or d["status"] != "taslak":
         return send(f"Taslak #{did} artık geçerli değil.")
