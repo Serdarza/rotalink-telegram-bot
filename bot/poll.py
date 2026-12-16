@@ -15,7 +15,7 @@ from scan import scan
 
 B = {
     "oneri": "🔎 En çok beğenilenler", "viral": "🔥 Viral kontrol",
-    "perf": "📊 Performansım", "sayac": "📩 ROTALINK sayacı",
+    "perf": "📊 Performansım",
     "rapor": "📈 Haftalık rapor", "kuyruk": "🗓 Paylaşım kuyruğu",
     "fiyat": "💰 Fiyat değişiklikleri", "takvim": "⏰ Özel günler",
     "iste": "✍️ İçerik iste", "istekler": "📥 Üretim istekleri",
@@ -26,8 +26,8 @@ LEGACY = {"🔎 öneri al": "oneri", "/oneri": "oneri", "/sayfalar": "liste", "/
           "/yardim": "yardim", "/help": "yardim"}
 KEYBOARD = json.dumps({"keyboard": [
     [{"text": B["oneri"]}, {"text": B["viral"]}],
-    [{"text": B["perf"]}, {"text": B["sayac"]}],
-    [{"text": B["rapor"]}, {"text": B["kuyruk"]}],
+    [{"text": B["perf"]}, {"text": B["rapor"]}],
+    [{"text": B["kuyruk"]}],
     [{"text": B["iste"]}, {"text": B["istekler"]}],
     [{"text": B["fiyat"]}, {"text": B["takvim"]}],
     [{"text": B["liste"]}, {"text": B["ekle"]}, {"text": B["sil"]}],
@@ -42,7 +42,6 @@ HELP = """🤖 ROTALINK BÜYÜME ASİSTANI
 
 📊 KENDİ HESABIN
 📊 Performansım — son 48 saat: izlenme, erişim, kaydetme, paylaşım + en iyi saatler (her sabah)
-📩 ROTALINK sayacı — hangi gönderi kaç kişiye uygulama linki gönderdi
 
 ⚡ İŞİNİ KOLAYLAŞTIR
 ✍️ Kartın altındaki "Rotalink için üret" ya da ✍️ İçerik iste — Claude araştırır, görseli hazırlar, önizleme gelir (≤1 saat)
@@ -120,9 +119,6 @@ def handle_text(st, text, reply_to_id):
     if cmd == "perf":
         send("📊 rotalink_tr istatistiklerini topluyorum… (1 dk)")
         return insights.own_daily(st)
-    if cmd == "sayac":
-        send("📩 Yorumları sayıyorum…")
-        return insights.keyword_board(st)
     if cmd == "rapor":
         send("📈 Haftalık rapor hazırlanıyor…")
         return insights.weekly_report(st)

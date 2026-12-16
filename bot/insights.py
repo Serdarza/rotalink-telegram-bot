@@ -1,10 +1,10 @@
-"""Analizler: viral alarmı, rakip haftalık raporu, kendi günlük performans, ROTALINK sayacı, en iyi saat."""
+"""Analizler: viral alarmı, rakip haftalık raporu, kendi günlük performans, en iyi saat."""
 import re
 import statistics
 from collections import Counter, defaultdict
 from datetime import timedelta
 
-from common import (discover, fmt_n, keyword_count, media_comments, media_insights, now_tr,
+from common import (discover, fmt_n, media_insights, now_tr,
                     own_media, own_profile, parse_ts, send, TR)
 
 GUNLER = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"]
@@ -179,7 +179,7 @@ def weekly_report(st, comp=None):
     send("\n".join(lines))
 
 
-# ---------------- 4+6) kendi günlük performans + ROTALINK sayacı ----------------
+# ---------------- kendi günlük performans ----------------
 def own_daily(st, hours=48, comp=None):
     try:
         media = own_media(40)
@@ -200,30 +200,11 @@ def own_daily(st, hours=48, comp=None):
         lines.append("\nBu sürede gönderi yok. 📌 Bugün en az 1 paylaşım yap!")
     for m in sorted(recent, key=lambda x: x["_ins"].get("reach", 0), reverse=True):
         i = m["_ins"]
-        kw = keyword_count(media_comments(m["id"], 1000)) if m.get("comments_count") else 0
         konu = " ".join((m.get("caption") or "").split())[:60]
         lines.append(f"\n🎬 {konu}\n👁 {fmt_n(i.get('views'))} izlenme · 📡 {fmt_n(i.get('reach'))} erişim\n"
                      f"❤️ {fmt_n(m.get('like_count'))} · 💬 {fmt_n(m.get('comments_count'))} · 🔖 {fmt_n(i.get('saved'))} · ↗️ {fmt_n(i.get('shares'))}\n"
-                     f"📩 ROTALINK: {fmt_n(kw)} kişi\n🔗 {m['permalink']}")
+                     f"🔗 {m['permalink']}")
     hours_ = best_hours(st, comp, media)
     lines.append("\n⏰ Önerilen paylaşım saatleri: " + ", ".join(f"{h:02d}:00" for h in hours_))
     send("\n".join(lines))
 
-
-def keyword_board(st, n=10):
-    """Son n gönderide ROTALINK yazanlar — uygulamaya en çok trafik getiren içerik."""
-    try:
-        media = own_media(n)
-    except Exception as e:
-        return send(f"⚠️ Veri alınamadı: {e}")
-    rows = []
-    for m in media:
-        kw = keyword_count(media_comments(m["id"], 1000)) if m.get("comments_count") else 0
-        rows.append((kw, m))
-    rows.sort(key=lambda x: x[0], reverse=True)
-    total = sum(r[0] for r in rows)
-    lines = [f"📩 ROTALINK SAYACI · son {n} gönderi · toplam {fmt_n(total)} kişiye link gitti", ""]
-    for kw, m in rows:
-        konu = " ".join((m.get("caption") or "").split())[:50]
-        lines.append(f"{fmt_n(kw):>5} 📩 · {konu}\n      🔗 {m['permalink']}")
-    send("\n".join(lines))
