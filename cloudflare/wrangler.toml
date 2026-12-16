@@ -1,0 +1,10 @@
+name = "rotalink-tetik"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+REPO = "Serdarza/rotalink-telegram-bot"
+
+[triggers]
+crons = ["* * * * *"]
