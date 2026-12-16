@@ -4,67 +4,83 @@ import subprocess
 import sys
 from pathlib import Path
 
+FONTS = Path(__file__).resolve().parent.parent / "assets" / "fonts"
+
+# Renkler: açık limon sarısı (dikkat çeker), canlı kırmızı, lacivert, turkuaz
 CSS = """
+@font-face{font-family:RL;src:url('{mont}') format('truetype');font-weight:100 900}
+@font-face{font-family:RP;src:url('{pop6}') format('truetype');font-weight:600}
+@font-face{font-family:RP;src:url('{pop7}') format('truetype');font-weight:700}
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif;position:relative;
-background:linear-gradient(180deg,#1b2456 0%,#5a3b78 30%,#e0705a 55%,#f6a64a 68%,#141a3c 100%)}
+:root{--sari1:#fffb8a;--sari2:#ffe81a;--lac:#121842;--kir1:#ff3b3b;--kir2:#d1121c;--tur:#22d3d6}
+body{width:1080px;height:1920px;overflow:hidden;font-family:RP,Poppins,sans-serif;position:relative;
+background:linear-gradient(180deg,#1b2456 0%,#4b3478 26%,#c9605d 52%,#f0a04a 66%,#141a3c 100%)}
 .bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.band{position:absolute;left:50%;transform:translateX(-50%) rotate(-4deg);font-family:Montserrat;font-weight:900;
-white-space:nowrap;text-align:center;padding:10px 40px;border-radius:14px;box-shadow:0 10px 0 #151a3a}
-.red{background:linear-gradient(90deg,#ef2b2b,#c8101a);color:#fff}
-.yel{background:linear-gradient(90deg,#ffe23b,#fbc400);color:#151a3a}
-#b1{top:60px;font-size:60px}
-#b2{top:168px;font-size:94px;line-height:1.02;padding:14px 50px}
-#b3{font-size:54px}
-.pill{position:absolute;left:50%;transform:translateX(-50%);background:#141a3c;color:#fff;font-family:Montserrat;
-font-weight:900;font-size:34px;padding:12px 34px;border-radius:40px;border:3px solid #29d3d6;white-space:nowrap}
-.list{position:absolute;left:40px;right:40px}
-.card{height:104px;background:#fff;border-radius:22px;margin-bottom:12px;display:flex;align-items:center;
-padding:0 26px 0 18px;box-shadow:0 6px 0 rgba(21,26,58,.55)}
-.num{width:70px;height:70px;background:linear-gradient(135deg,#ef2b2b,#c8101a);color:#fff;font-family:Montserrat;
-font-weight:900;font-size:40px;display:flex;align-items:center;justify-content:center;border-radius:14px;
-transform:rotate(-6deg);box-shadow:4px 4px 0 #fbc400;margin-right:20px;flex:none}
-.t{flex:1;min-width:0;overflow:hidden}
-.t b{display:block;font-family:Montserrat;font-weight:900;font-size:40px;color:#151a3a;white-space:nowrap;line-height:1.1}
-.t span{display:block;font-size:26px;font-weight:600;color:#3a4060;white-space:nowrap}
-.v{font-family:Montserrat;font-weight:900;font-size:42px;color:#0e8c8c;white-space:nowrap;margin-left:12px}
-.vurgu{position:absolute;left:50%;transform:translateX(-50%) rotate(-2deg);background:linear-gradient(90deg,#ffe23b,#fbc400);
-color:#151a3a;font-family:Montserrat;font-weight:900;font-size:36px;padding:6px 30px;border-radius:16px;
-box-shadow:0 8px 0 #151a3a;white-space:nowrap}
-.steps{position:absolute;left:50%;transform:translateX(-50%);top:1262px;background:#141a3c;color:#fff;
-font-family:Montserrat;font-weight:900;font-size:31px;padding:12px 30px;border-radius:40px;white-space:nowrap;border:3px solid #fff}
-.steps i{font-style:normal;color:#ffe23b}
-#cta{top:1336px;font-size:50px}
-.input{position:absolute;left:110px;right:110px;top:1428px;height:80px;background:#fff;border-radius:41px;display:flex;
-align-items:center;padding:0 16px 0 24px;box-shadow:0 6px 0 #151a3a}
-.input .w{flex:1;font-family:Montserrat;font-weight:900;font-size:42px;color:#151a3a;margin-left:16px}
-.input .w:after{content:"|";color:#29d3d6;font-weight:400;margin-left:4px}
-.send{width:58px;height:58px;border-radius:50%;background:#1fb0ac;display:flex;align-items:center;justify-content:center}
-.dm{position:absolute;left:70px;right:70px;top:1522px;background:linear-gradient(135deg,#1fb0ac,#0e8c8c);border:5px solid #fff;
-border-radius:30px;box-shadow:0 10px 0 #151a3a;transform:rotate(-2deg);color:#fff;font-family:Montserrat;font-weight:900;
-font-size:42px;line-height:1.15;text-align:center;padding:20px 10px;white-space:nowrap}
-.foot{position:absolute;left:0;right:0;bottom:0;height:190px;background:#0f1535;display:flex;flex-direction:column;
-align-items:center;justify-content:center}
-.foot .n{font-family:Montserrat;font-weight:900;font-size:72px;color:#fff}
-.foot .n em{font-style:normal;color:#29d3d6}
-.foot .p{margin-top:6px;background:#ffe23b;color:#151a3a;font-family:Montserrat;font-weight:900;font-size:26px;
-padding:6px 26px;border-radius:30px}
+.page{position:absolute;left:0;right:0;top:0;bottom:170px;display:flex;flex-direction:column;align-items:center;
+ padding:46px 36px 30px}
+.band{font-family:RL;font-weight:900;white-space:nowrap;text-align:center;border-radius:18px;line-height:1.02;
+ transform:rotate(-3deg);max-width:1010px}
+.red{background:linear-gradient(90deg,var(--kir1),var(--kir2));color:#fff;box-shadow:0 9px 0 var(--lac)}
+.yel{background:linear-gradient(95deg,var(--sari1),var(--sari2));color:var(--lac);
+ box-shadow:0 10px 0 var(--lac),0 0 46px rgba(255,245,120,.55)}
+#b1{font-size:58px;padding:12px 38px;position:relative;z-index:2}
+#b2{font-size:112px;padding:22px 52px 18px;margin-top:-6px}
+#b3{font-size:60px;padding:12px 40px;margin-top:-4px;position:relative;z-index:2}
+.pill{margin-top:34px;background:var(--lac);color:#fff;font-family:RL;font-weight:800;font-size:38px;
+ padding:12px 38px;border-radius:50px;border:4px solid var(--tur);white-space:nowrap;max-width:1000px}
+.list{width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;margin-top:22px;min-height:0}
+.card{flex:1;max-height:190px;min-height:96px;background:#fff;border-radius:26px;display:flex;align-items:center;
+ padding:0 30px 0 22px;box-shadow:0 7px 0 rgba(18,24,66,.6)}
+.num{width:88px;height:88px;background:linear-gradient(135deg,var(--kir1),var(--kir2));color:#fff;font-family:RL;
+ font-weight:900;font-size:52px;display:flex;align-items:center;justify-content:center;border-radius:18px;
+ transform:rotate(-6deg);box-shadow:5px 5px 0 var(--sari2);margin-right:24px;flex:none}
+.t{flex:1;min-width:0}
+.t b{display:block;font-family:RL;font-weight:900;font-size:50px;color:var(--lac);white-space:nowrap;line-height:1.08}
+.t span{display:block;margin-top:4px;font-size:34px;font-weight:600;color:#394066;white-space:nowrap;line-height:1.2}
+.v{flex:none;margin-left:16px;background:linear-gradient(95deg,var(--sari1),var(--sari2));color:var(--lac);
+ font-family:RL;font-weight:900;font-size:50px;padding:6px 20px;border-radius:16px;white-space:nowrap;
+ box-shadow:0 5px 0 var(--lac)}
+.vurgu{margin-top:22px;background:linear-gradient(95deg,var(--sari1),var(--sari2));color:var(--lac);font-family:RL;
+ font-weight:900;font-size:44px;padding:12px 34px;border-radius:18px;white-space:nowrap;transform:rotate(-2deg);
+ box-shadow:0 8px 0 var(--lac),0 0 36px rgba(255,245,120,.5);max-width:1010px}
+.bottom{width:100%;display:flex;flex-direction:column;align-items:center;gap:26px;margin-top:34px}
+#cta{font-size:58px;padding:16px 40px}
+.input{width:860px;height:104px;background:#fff;border-radius:52px;display:flex;align-items:center;
+ padding:0 18px 0 30px;box-shadow:0 7px 0 var(--lac)}
+.input .w{flex:1;font-family:RL;font-weight:900;font-size:56px;color:var(--lac);margin-left:18px}
+.input .w:after{content:"|";color:var(--tur);font-weight:400;margin-left:6px}
+.send{width:74px;height:74px;border-radius:50%;background:#1fb0ac;display:flex;align-items:center;justify-content:center}
+.dm{width:960px;background:linear-gradient(135deg,#1fb0ac,#0e8c8c);border:6px solid #fff;border-radius:34px;
+ box-shadow:0 10px 0 var(--lac);transform:rotate(-1.5deg);color:#fff;font-family:RL;font-weight:900;font-size:50px;
+ line-height:1.18;text-align:center;padding:22px 16px;white-space:nowrap}
+.dm em{font-style:normal;color:var(--sari1)}
+.foot{position:absolute;left:0;right:0;bottom:0;height:170px;background:#0f1535;display:flex;flex-direction:column;
+ align-items:center;justify-content:center}
+.foot .n{font-family:RL;font-weight:900;font-size:74px;color:#fff;line-height:1}
+.foot .n em{font-style:normal;color:var(--tur)}
+.foot .p{margin-top:10px;background:var(--sari1);color:var(--lac);font-family:RL;font-weight:800;font-size:27px;
+ padding:5px 26px;border-radius:30px}
 """
 
-BG = """<svg class="bg" viewBox="0 0 1080 1920"><circle cx="800" cy="1000" r="150" fill="#ffd36b" opacity=".55"/>
-<g fill="#2a2350" opacity=".55"><rect x="0" y="1050" width="120" height="250"/><rect x="130" y="980" width="90" height="320"/>
-<rect x="900" y="1000" width="80" height="300"/><rect x="990" y="1060" width="90" height="240"/>
-<path d="M400 1100 Q540 930 680 1100 Z"/><rect x="390" y="1095" width="300" height="200"/>
-<rect x="250" y="900" width="60" height="400"/><rect x="770" y="940" width="70" height="360"/></g>
+BG = """<svg class="bg" viewBox="0 0 1080 1920"><circle cx="820" cy="1010" r="160" fill="#ffd36b" opacity=".45"/>
+<g fill="#2a2350" opacity=".5"><rect x="0" y="1060" width="120" height="700"/><rect x="130" y="990" width="90" height="770"/>
+<rect x="900" y="1010" width="80" height="750"/><rect x="990" y="1070" width="90" height="690"/>
+<path d="M400 1110 Q540 940 680 1110 Z"/><rect x="390" y="1105" width="300" height="655"/>
+<rect x="250" y="910" width="60" height="850"/><rect x="770" y="950" width="70" height="810"/></g>
 <g fill="#fff" opacity=".7"><circle cx="120" cy="560" r="3"/><circle cx="960" cy="420" r="2.5"/><circle cx="210" cy="380" r="2"/></g></svg>"""
 
-# Taşan yazıyı sığana kadar küçültür (satır kırmaz).
+# Taşan yazıyı sığana kadar küçültür (satır kırmaz); kartlar sayfaya sığmazsa yazıları küçültür.
 FIT_JS = """
+document.fonts.ready.then(()=>{
 function fit(el,maxW,min){let s=parseFloat(getComputedStyle(el).fontSize);
  while(el.scrollWidth>maxW&&s>min){s-=1;el.style.fontSize=s+'px';}}
-document.querySelectorAll('.band,.pill,.vurgu,.steps,.dm').forEach(e=>fit(e,1040,20));
+document.querySelectorAll('.band,.pill,.vurgu,.dm').forEach(e=>fit(e,1000,22));
 document.querySelectorAll('.t').forEach(t=>{t.querySelectorAll('b,span').forEach(e=>{
- let s=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>t.clientWidth&&s>18){s-=1;e.style.fontSize=s+'px';}});});
+ let s=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>t.clientWidth&&s>20){s-=1;e.style.fontSize=s+'px';}});});
+const page=document.querySelector('.page');
+let guard=0;while(page.scrollHeight>page.clientHeight+2&&guard++<40){
+ document.querySelectorAll('.t b,.t span,#b2').forEach(e=>{e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*0.96)+'px'});}
+document.body.dataset.ok=1;});
 """
 
 
@@ -75,31 +91,32 @@ def esc(x):
 def build_html(spec):
     hook = [h for h in (spec.get("hook") or [])[:2] if h]
     cards = (spec.get("kartlar") or [])[:5]
-    n = len(cards)
-    b3_top = 168 + 28 + 96 * max(len(hook), 1) + 17
-    pill_top = b3_top + 113
-    list_top = pill_top + 82
-    gap = 116 if n >= 5 else 128
-    list_end = list_top + n * gap
     vurgu = spec.get("vurgu") or ""
     card_html = ""
     for i, c in enumerate(cards, 1):
         v = f'<div class="v">{esc(c.get("deger"))}</div>' if c.get("deger") else ""
-        card_html += (f'<div class="card" style="height:{gap-12}px"><div class="num">{i}</div><div class="t">'
+        card_html += (f'<div class="card"><div class="num">{i}</div><div class="t">'
                       f'<b>{esc(c.get("baslik"))}</b><span>{esc(c.get("alt"))}</span></div>{v}</div>')
-    dm = spec.get("dm_kutusu") or ["📲 TÜM FİYATLAR İÇİN", "UYGULAMA LİNKİ DM'DE!"]
-    return f"""<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{BG}
-<div class="band red" id="b1">{esc(spec.get("ust"))}</div>
-<div class="band yel" id="b2">{"<br>".join(esc(h) for h in hook)}</div>
-<div class="band red" id="b3" style="top:{b3_top}px">{esc(spec.get("alt"))}</div>
-<div class="pill" style="top:{pill_top}px">{esc(spec.get("hap") or "📌 BİLMENİZ GEREKENLER")}</div>
-<div class="list" style="top:{list_top}px">{card_html}</div>
-{f'<div class="vurgu" style="top:{min(list_end + 4, 1192)}px">{esc(vurgu)}</div>' if vurgu else ""}
-<div class="steps">① <i>TAKİP ET</i> ➜ ② YORUM YAP ➜ ③ DM'DEN GELSİN</div>
-<div class="band yel" id="cta">💬 YORUMLARA "ROTALINK" YAZ!</div>
-<div class="input"><svg width="52" height="52" viewBox="0 0 24 24"><path fill="#29d3d6" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>
-<div class="w">ROTALINK</div><div class="send"><svg width="30" height="30" viewBox="0 0 24 24"><path fill="#fff" d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></div></div>
-<div class="dm">{"<br>".join(esc(d) for d in dm[:2])}</div>
+    dm = (spec.get("dm_kutusu") or ["📲 TÜM FİYATLAR İÇİN", "UYGULAMA LİNKİ DM'DE!"])[:2]
+    dm_html = esc(dm[0]) + ("<br><em>" + esc(dm[1]) + "</em>" if len(dm) > 1 else "")
+    css = (CSS.replace("{mont}", (FONTS / "Montserrat.ttf").as_uri())
+           .replace("{pop6}", (FONTS / "Poppins-SemiBold.ttf").as_uri())
+           .replace("{pop7}", (FONTS / "Poppins-Bold.ttf").as_uri()))
+    return f"""<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><style>{css}</style></head><body>{BG}
+<div class="page">
+ <div class="band red" id="b1">{esc(spec.get("ust"))}</div>
+ <div class="band yel" id="b2">{"<br>".join(esc(h) for h in hook)}</div>
+ {f'<div class="band red" id="b3">{esc(spec.get("alt"))}</div>' if spec.get("alt") else ""}
+ <div class="pill">{esc(spec.get("hap") or "📌 BİLMENİZ GEREKENLER")}</div>
+ <div class="list">{card_html}</div>
+ {f'<div class="vurgu">{esc(vurgu)}</div>' if vurgu else ""}
+ <div class="bottom">
+  <div class="band yel" id="cta">💬 YORUMLARA "ROTALINK" YAZ!</div>
+  <div class="input"><svg width="64" height="64" viewBox="0 0 24 24"><path fill="#22d3d6" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>
+   <div class="w">ROTALINK</div><div class="send"><svg width="40" height="40" viewBox="0 0 24 24"><path fill="#fff" d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></div></div>
+  <div class="dm">{dm_html}</div>
+ </div>
+</div>
 <div class="foot"><div class="n">Rota<em>link</em></div><div class="p">KAMU MİSAFİRHANELERİ VE ÜCRETLERİ</div></div>
 <script>{FIT_JS}</script></body></html>"""
 
@@ -115,7 +132,9 @@ def render_png(spec, out_png):
         b = p.chromium.launch(executable_path=exe) if exe else p.chromium.launch()
         pg = b.new_page(viewport={"width": 1080, "height": 1920})
         pg.goto(html_path.resolve().as_uri())
-        pg.wait_for_timeout(700)
+        pg.wait_for_timeout(300)
+        pg.wait_for_function("document.body.dataset.ok=='1'", timeout=15000)
+        pg.wait_for_timeout(150)
         pg.screenshot(path=str(out_png))
         b.close()
     html_path.unlink()
