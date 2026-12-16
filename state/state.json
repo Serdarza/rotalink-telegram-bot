@@ -1,5 +1,5 @@
 {
- "offset": 97206280,
+ "offset": 97206281,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -243,9 +243,60 @@
    "file": "media/d4.jpg",
    "msg_id": 122,
    "status": "taslak"
+  },
+  "5": {
+   "kind": "gorsel",
+   "request": "Kayak tesislerine yakın kamu misafirhanelerini yap",
+   "spec": {
+    "tur": "gorsel",
+    "ust": "KAYAK MERKEZLERİNDE",
+    "hook": [
+     "UYGUN FİYATA",
+     "KIŞ TATİLİ"
+    ],
+    "alt": "PAHALI OTELLERE SON!",
+    "hap": "⛷️ PİSTLERE YAKIN 4 KAMU TESİSİ",
+    "kartlar": [
+     {
+      "baslik": "Kayseri Öğretmenevi",
+      "alt": "🏔️ Erciyes Kayak Merkezi",
+      "deger": "KAYSERİ"
+     },
+     {
+      "baslik": "Erzurum Polisevi",
+      "alt": "⛷️ Palandöken'e Çok Yakın",
+      "deger": "ERZURUM"
+     },
+     {
+      "baslik": "Bursa DSİ Misafirhanesi",
+      "alt": "🚠 Uludağ Teleferik Hattında",
+      "deger": "BURSA"
+     },
+     {
+      "baslik": "Bolu Karayolları",
+      "alt": "❄️ Kartalkaya Güzergahında",
+      "deger": "BOLU"
+     }
+    ],
+    "vurgu": "",
+    "dm_kutusu": [
+     "📲 TÜM ODA FİYATLARI İÇİN",
+     "UYGULAMA LİNKİ DM'DE!"
+    ],
+    "gonderi_metni": "Kayak tatili planlarken otel fiyatları bütçenizi zorlamasın!\n\n⛷️ Erciyes, Palandöken, Uludağ ve Kartalkaya pistlerine yakın kamu misafirhaneleri ile kış tatili çok daha ekonomik.\n🏔️ Sivil vatandaşların da konaklayabildiği tesislerde oda imkanları ve merkezi konum avantajı sizi bekliyor.\n📍 Güncel fiyatlar, konum ve iletişim bilgileri Rotalink uygulamasında.\n\n👉 Takip et, yorumlara \"ROTALINK\" yaz, uygulama linkini DM'den gönderelim! 📩\n📌 Kaydet, gezmeyi seven arkadaşını etiketle!\n\n#keşfet #kayak #tatil #uludağ #erciyes",
+    "kaynaklar": [
+     "https://www.rotalink.com.tr"
+    ],
+    "emin_olunmayan": [
+     "Tesislerin anlık sezonluk doluluk ve pist servis durumu dönemsel olarak değişebilir."
+    ]
+   },
+   "file": "media/d5.jpg",
+   "msg_id": 126,
+   "status": "taslak"
   }
  },
- "next_draft": 5,
+ "next_draft": 6,
  "history": {
   "2026-12-16": {
    "own": 46268,
