@@ -19,7 +19,7 @@ from scan import scan
 B = {
     "oneri": "🔎 En çok beğenilenler", "viral": "🔥 Viral kontrol",
     "perf": "📊 Performansım",
-    "rapor": "📈 Haftalık rapor", "kuyruk": "🗓 Paylaşım kuyruğu",
+    "rapor": "📈 Haftalık rapor",
     "fiyat": "💰 Fiyat değişiklikleri", "takvim": "⏰ Özel günler",
     "iste": "✍️ İçerik iste", "istekler": "📥 Üretim istekleri",
     "liste": "📋 Takip listesi", "ekle": "➕ Sayfa ekle", "sil": "➖ Sayfa sil",
@@ -30,7 +30,6 @@ LEGACY = {"🔎 öneri al": "oneri", "/oneri": "oneri", "/sayfalar": "liste", "/
 KEYBOARD = json.dumps({"keyboard": [
     [{"text": B["oneri"]}, {"text": B["viral"]}],
     [{"text": B["perf"]}, {"text": B["rapor"]}],
-    [{"text": B["kuyruk"]}],
     [{"text": B["iste"]}, {"text": B["istekler"]}],
     [{"text": B["fiyat"]}, {"text": B["takvim"]}],
     [{"text": B["liste"]}, {"text": B["ekle"]}, {"text": B["sil"]}]],
@@ -50,7 +49,6 @@ HELP = """🤖 ROTALINK BÜYÜME ASİSTANI
 ✍️ Kartın altındaki "Rotalink için üret" ya da ✍️ İçerik iste — Claude araştırır, görseli hazırlar, önizleme gelir (≤1 saat)
 ✏️ Önizlemeye yanıt yazarsan Claude düzeltir · ✅ Şimdi / ⭐ En iyi saatte paylaş
 📥 Üretim istekleri — Claude'un sırasındakiler
-🗓 Paylaşım kuyruğu — bana görsel/video gönder (📎 Dosya olarak), açıklamasını yaz, saatini seç; rotalink_tr'ye kendim paylaşırım
 💰 Fiyat değişiklikleri — Rotalink verisinde tarifesi değişen tesisler = içerik fırsatı (her sabah)
 ⏰ Özel günler — tatil/bayram öncesi 30-14-5 gün kala hatırlatma
 
@@ -125,8 +123,6 @@ def handle_text(st, text, reply_to_id):
     if cmd == "rapor":
         send("📈 Haftalık rapor hazırlanıyor…")
         return insights.weekly_report(st)
-    if cmd == "kuyruk":
-        return queue_pub.show_queue(st)
     if cmd == "iste":
         st["await"] = "istek"
         return send("✍️ Ne hazırlayayım? Konuyu yaz. Başına «reels» yazarsan video olur.\n"
@@ -240,8 +236,8 @@ def process(st, updates):
         try:
             if cb:
                 handle_callback(st, cb)
-            elif msg and queue_pub.intake(st, msg):
-                pass
+            elif msg and (msg.get("photo") or msg.get("video") or msg.get("document")):
+                menu("ℹ️ Görsel/video kabul etmiyorum. Yeni içerik için ✍️ İçerik iste'ye bas.")
             elif msg and msg.get("text"):
                 handle_text(st, msg["text"], (msg.get("reply_to_message") or {}).get("message_id"))
         except Exception as e:

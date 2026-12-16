@@ -14,7 +14,6 @@ en çok beğeni alan gönderilerini tarayıp fikir önerir. Tamamen GitHub Actio
 | 🔥 Viral kontrol | Normalinin 3 katı tutan rakip gönderisi | Saatlik alarm (07-23) |
 | 📈 Haftalık rapor | Rakiplerin en iyi gün/saat/format/kelimeleri, takipçi artışı | Her Pazartesi |
 | 📊 Performansım | rotalink_tr gönderilerinin izlenme/erişim/kaydetme/paylaşım + en iyi saatler | Her sabah |
-| 🗓 Paylaşım kuyruğu | Bota görsel/video (📎 Dosya) gönder → açıklama → saat seç → bot paylaşır | Saati gelince |
 | 💰 Fiyat değişiklikleri | rotalink-data'da tarifesi değişen tesisler | Her sabah |
 | ⏰ Özel günler | Tatil/bayram öncesi 30-14-5 gün kala içerik önerisi (`bot/takvim.json`) | Her sabah |
 | 📋 ➕ ➖ | Takip listesi | — |
