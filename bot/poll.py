@@ -232,6 +232,10 @@ def handle_text(st, text, reply_to_id):
     if waiting == "mailekle":
         import mailer
         return mailer.on_text(st, t)
+    if not waiting and "@" in t:
+        import mailer
+        if mailer.looks_like_list(t):  # sadece adres yapıştırıldıysa doğrudan ekle
+            return mailer.on_text(st, t)
     if waiting and waiting.startswith("caption:"):
         return queue_pub.set_caption(st, waiting.split(":", 1)[1], t)
     if waiting == "istek" and not AI_KEY:

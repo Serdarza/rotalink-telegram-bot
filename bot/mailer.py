@@ -273,11 +273,11 @@ def add_manual(st, text):
     added, skipped = [], []
     for line in str(text).splitlines():
         mails = EMAIL_RE.findall(line)
-        name = EMAIL_RE.sub(" ", line)
+        name = re.sub(r"mailto:|https?://\S+|\+?\d[\d\s()./-]{6,}\d", " ", EMAIL_RE.sub(" ", line))  # link/telefon at
         name = re.sub(r"[<>\[\]()\"';|,:\t]+|\s[-–—]\s|^[-–—\s]+|[-–—\s]+$", " ", name)
         name = " ".join(name.split())[:80] if len(mails) == 1 else ""
         for e in mails:
-            e = e.strip(".").lower()
+            e = e.strip(".-_").lower()
             if e in known:
                 continue
             if e in m["gonderilen"] or e in m["istemeyen"]:
@@ -347,10 +347,13 @@ def handle(st, what):
                     + status_text(st), buttons=buttons(st))
     if what == "add":
         st["await"] = "mailekle"
-        return send("✍️ Mail atmak istediğin adresleri yapıştır (her satıra bir tane).\n"
-                    "İstersen başına kurum adını yaz, mail o adla başlar:\n"
-                    "• info@ornek.gov.tr\n• Van Polisevi - vanpolisevi@egm.gov.tr\n"
-                    "Ad yazmazsan «Sayın Yetkili,» diye başlar.")
+        return send("✍️ Mail adreslerini kopyala, tek mesajda yapıştır gönder. 10, 20, 100 tane fark etmez;\n"
+                    "virgülle, boşlukla, alt alta, Excel'den ya da bir yazının içinden — nasıl olursa olsun "
+                    "bot içindeki tüm adresleri bulur.\n\n"
+                    "Örn: info@a.gov.tr, bilgi@b.bel.tr; iletisim@c.com\n\n"
+                    "(İstersen «Van Polisevi - vanpolisevi@egm.gov.tr» gibi satır başına kurum adı da yazabilirsin; "
+                    "yazmazsan mail «Sayın Yetkili,» diye başlar.)\n"
+                    "💡 ➕'ya basmadan da olur: bota sadece adresleri yapıştırman yeterli.")
     if what == "now":
         todo = manual_pending(st)[:ANINDA]
         if not todo:
@@ -400,3 +403,12 @@ def on_text(st, text):
             "⏳ Ya da beklet: başlatılmış gönderimde sıranın EN BAŞINA alınır." % ANINDA)
     return send(msg, buttons=[[{"text": "🚀 Şimdi gönder", "callback_data": "mail:now"},
                                {"text": "📋 Eklediklerim", "callback_data": "mail:mine"}]])
+
+
+def looks_like_list(text):
+    """Mesaj çoğunlukla e-posta adreslerinden mi oluşuyor? (➕'ya basmadan yapıştırma)"""
+    mails = EMAIL_RE.findall(text or "")
+    if not mails:
+        return False
+    rest = re.sub(r"[\W\d_]+", "", EMAIL_RE.sub("", text))
+    return len(mails) >= 2 and len(rest) <= 40 * len(mails) or len(rest) <= 25
