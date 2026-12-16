@@ -1,5 +1,5 @@
 {
- "offset": 97206278,
+ "offset": 97206279,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -141,9 +141,62 @@
    "file": "media/d2.jpg",
    "msg_id": 111,
    "status": "taslak"
+  },
+  "3": {
+   "kind": "gorsel",
+   "request": "Kayseri öğretmenevi yıkıldı nereden buldun veriyi",
+   "spec": {
+    "tur": "gorsel",
+    "ust": "KAYSERİ KAMU TESİSLERİ",
+    "hook": [
+     "ÖĞRETMENEVİ",
+     "KAPALIYSA?"
+    ],
+    "alt": "SİVİL 490 TL'DEN BAŞLIYOR",
+    "hap": "📍 KAYSERİ'DEKİ AKTİF KAMU TESİSLERİ",
+    "kartlar": [
+     {
+      "baslik": "Kayseri Polisevi",
+      "alt": "🏨 Şehir merkezinde konaklama",
+      "deger": "770 TL"
+     },
+     {
+      "baslik": "Kayseri Uygulama Oteli",
+      "alt": "⭐ Melikgazi'de konforlu oda",
+      "deger": "2.100 TL"
+     },
+     {
+      "baslik": "İlçe Öğretmenevleri",
+      "alt": "📌 Develi, Bünyan, Yahyalı",
+      "deger": "500 TL"
+     },
+     {
+      "baslik": "Erciyes Polisevi",
+      "alt": "🏔️ Kayak merkezinde konaklama",
+      "deger": "857 TL"
+     }
+    ],
+    "vurgu": "",
+    "dm_kutusu": [
+     "📲 TÜM ODA FİYATLARI İÇİN",
+     "UYGULAMA LİNKİ DM'DE!"
+    ],
+    "gonderi_metni": "Kayseri merkez öğretmenevi hizmet dışı olsa da kamu konaklama alternatifleri bitmedi! 🏨\n\nPolisevinden uygulama otellerine, Erciyes tesislerinden ilçe öğretmenevlerine kadar birçok seçenek açık.\nHer bütçeye uygun sivil ve kamu konaklama tarifelerini Rotalink ile kolayca inceleyebilirsiniz. 🏔️\n\n👉 Takip et, yorumlara \"ROTALINK\" yaz, uygulama linkini DM'den gönderelim! 📩\n📌 Kaydet, gezmeyi seven arkadaşını etiketle!\n\n#keşfet #kayseri #öğretmenevi #polisevi #konaklama",
+    "kaynaklar": [
+     "https://www.kayseri.pol.tr/kurumlar/kayseri.pol.tr/POLİSEVİ/2026/2026_1.jpg",
+     "https://develiogretmenevi.meb.k12.tr",
+     "https://www.kayseriuygulamaoteli.com"
+    ],
+    "emin_olunmayan": [
+     "Kayseri merkez öğretmenevinin yıkım/inşaat sürecine dair resmî tamamlanma tarihi"
+    ]
+   },
+   "file": "media/d3.jpg",
+   "msg_id": 116,
+   "status": "taslak"
   }
  },
- "next_draft": 3,
+ "next_draft": 4,
  "history": {
   "2026-12-16": {
    "own": 46268,
