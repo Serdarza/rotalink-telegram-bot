@@ -1,0 +1,36 @@
+name: Buton testi (Telegram'a mesaj göndermez)
+
+on:
+  workflow_dispatch:
+    inputs:
+      args:
+        description: "selftest.py argümanları (ör. --uret --cb=gc5:ID)"
+        required: false
+        default: ""
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow
+      - name: Butonları dene
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: python scripts/selftest.py ${{ inputs.args }}
+      - name: Üretilen dosyalar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: uretim
+          path: media/
+          if-no-files-found: ignore
