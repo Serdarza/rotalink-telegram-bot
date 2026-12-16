@@ -88,6 +88,16 @@ for arg in [a for a in sys.argv if a.startswith("--text=")]:
     txt = arg[7:]
     run(f"metin: {txt[:50]}", lambda st, x=txt: poll.handle_text(st, x, None))
 
+if "--mail-diag" in sys.argv:  # yalnız giriş dener, mail göndermez
+    import mailer
+    print("MAIL DIAG şifre biçimi:", mailer.pass_info(), "| kullanıcı:", mailer.USER)
+    try:
+        s = mailer._smtp()
+        print("MAIL DIAG: Gmail girişi BAŞARILI")
+        s.quit()
+    except Exception as e:
+        print("MAIL DIAG HATA:", e)
+
 print("\n================ SONUÇ ================")
 for label, status, out in results:
     print(f"{status}  {label}")

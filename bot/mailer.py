@@ -29,7 +29,8 @@ from common import now_tr, send
 ROOT = Path(__file__).resolve().parent.parent
 ATTACH_DIR = ROOT / "assets" / "mail"
 USER = os.environ.get("GMAIL_USER") or "rotalinkinfo@gmail.com"
-PASS = (os.environ.get("GMAIL_APP_PASSWORD") or "").replace(" ", "")
+_RAW_PASS = os.environ.get("GMAIL_APP_PASSWORD") or ""
+PASS = re.sub(r"\s", "", _RAW_PASS)  # boşluk, satır sonu, görünmez boşluklar temizlenir
 DATA = "https://raw.githubusercontent.com/Serdarza/rotalink-data/main/tesisler_rezervasyon.json"
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
@@ -113,12 +114,37 @@ def build(to, tesis):
     return msg
 
 
+def pass_info():
+    """Şifrenin kendisini göstermeden biçimini anlatır (tanı için)."""
+    p = PASS
+    return (f"{len(p)} karakter, " + ("yalnız küçük harf" if p.isalpha() and p.islower() else
+            "harf dışı karakter de var" if not p.isalpha() else "büyük harf de var")
+            + (", ASCII dışı karakter var" if not p.isascii() else ""))
+
+
 def _smtp():
     if not PASS:
         raise RuntimeError("GMAIL_APP_PASSWORD tanımlı değil (GitHub Secrets).")
-    s = smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=60)
-    s.login(USER, PASS)
-    return s
+    errs = []
+    for mode in ("ssl", "starttls"):
+        try:
+            if mode == "ssl":
+                s = smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=60)
+            else:
+                s = smtplib.SMTP("smtp.gmail.com", 587, timeout=60)
+                s.ehlo()
+                s.starttls(context=ssl.create_default_context())
+                s.ehlo()
+            s.login(USER, PASS)
+            return s
+        except smtplib.SMTPAuthenticationError as e:
+            raise RuntimeError(f"Gmail girişi reddedildi ({e.smtp_code}). Uygulama şifresi yanlış ya da iptal edilmiş; "
+                               f"{USER} hesabında yeni bir uygulama şifresi oluşturup GitHub'a tekrar ekle. "
+                               f"(Kayıtlı şifre: {pass_info()})")
+        except Exception as e:
+            errs.append(f"{mode}: {type(e).__name__}: {e}")
+    raise RuntimeError("Gmail'e bağlanılamadı. " + " | ".join(errs) + f" (Kayıtlı şifre: {pass_info()}; "
+                       "uygulama şifresi 16 küçük harften oluşur.)")
 
 
 def send_preview(st):
