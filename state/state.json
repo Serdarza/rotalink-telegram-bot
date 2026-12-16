@@ -1,5 +1,5 @@
 {
- "offset": 97206277,
+ "offset": 97206278,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -88,9 +88,62 @@
    "msg_id": 86,
    "status": "paylasildi",
    "link": "https://www.instagram.com/p/DhBkUi9mnWs/"
+  },
+  "2": {
+   "kind": "gorsel",
+   "request": "Palandöken, Erciyes ve Sarıkamış gibi kayak merkezlerine en yakın polisevi ve öğretmenevlerini listeleyen bilgilendirici bir karusel içerik yaz.",
+   "spec": {
+    "tur": "gorsel",
+    "ust": "KAYAK TATİLİ PLANINA",
+    "hook": [
+     "KAYAĞA EN",
+     "YAKIN KAMU"
+    ],
+    "alt": "OTELE SERVET ÖDEMEYİN!",
+    "hap": "⛷️ PİSTLERE YAKIN UYGUN TESİSLER",
+    "kartlar": [
+     {
+      "baslik": "Erzurum Polisevi",
+      "alt": "🏔️ Palandöken pistlerine yakın",
+      "deger": "Erzurum"
+     },
+     {
+      "baslik": "Kayseri Öğretmenevi",
+      "alt": "🚠 Erciyes Dağı servis güzergahı",
+      "deger": "Kayseri"
+     },
+     {
+      "baslik": "Sarıkamış Öğretmenevi",
+      "alt": "🌲 Kristal karların merkezinde",
+      "deger": "Kars"
+     },
+     {
+      "baslik": "Palandöken Öğretmenevi",
+      "alt": "🎿 Şehir ve pistlere kolay ulaşım",
+      "deger": "Erzurum"
+     }
+    ],
+    "vurgu": "",
+    "dm_kutusu": [
+     "📲 TÜM ODA FİYATLARI İÇİN",
+     "UYGULAMA LİNKİ DM'DE!"
+    ],
+    "gonderi_metni": "Kış tatilinde fahiş otel fiyatları yerine kamu güvencesiyle konaklayın! ⛷️❄️\n\n🏂 Erzurum, Kayseri ve Kars'taki popüler kayak pistlerine yakın kamu tesisleri\n🏔️ Ailenizle veya arkadaşlarınızla güvenli, konforlu ve bütçe dostu konaklama\n📍 Tüm tesislerin güncel iletişim ve konum bilgileri cebinizde\n\n👉 Takip et, yorumlara \"ROTALINK\" yaz, uygulama linkini DM'den gönderelim! 📩\n📌 Kaydet, gezmeyi seven arkadaşını etiketle!\n\n#keşfet #kayak #tatil #palandöken #erciyes",
+    "kaynaklar": [
+     "https://erzurumpolisevi.pol.tr",
+     "https://kayseriogretmenevi.com.tr",
+     "https://sarikamisogretmenevi.meb.k12.tr"
+    ],
+    "emin_olunmayan": [
+     "Güncel oda fiyatları sezona ve kamu/sivil statüsüne göre hızla değiştiğinden görsele spesifik fiyat yazılmamış, karşıtlık kullanılmıştır."
+    ]
+   },
+   "file": "media/d2.jpg",
+   "msg_id": 111,
+   "status": "taslak"
   }
  },
- "next_draft": 2,
+ "next_draft": 3,
  "history": {
   "2026-12-16": {
    "own": 46268,
