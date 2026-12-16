@@ -21,7 +21,7 @@ B = {
     "perf": "📊 Performansım",
     "rapor": "📈 Haftalık rapor", "firsat": "🎯 Konu fırsatları",
     "fiyat": "💰 Fiyat değişiklikleri", "takvim": "⏰ Özel günler",
-    "iste": "✍️ İçerik iste", "istekler": "📥 Üretim istekleri",
+    "iste": "✍️ İçerik iste",
     "liste": "📋 Takip listesi", "ekle": "➕ Sayfa ekle", "sil": "➖ Sayfa sil",
     "yardim": "❓ Yardım",
 }
@@ -30,8 +30,7 @@ LEGACY = {"🔎 öneri al": "oneri", "/oneri": "oneri", "/sayfalar": "liste", "/
 KEYBOARD = json.dumps({"keyboard": [
     [{"text": B["oneri"]}, {"text": B["viral"]}],
     [{"text": B["perf"]}, {"text": B["rapor"]}],
-    [{"text": B["firsat"]}],
-    [{"text": B["iste"]}, {"text": B["istekler"]}],
+    [{"text": B["firsat"]}, {"text": B["iste"]}],
     [{"text": B["fiyat"]}, {"text": B["takvim"]}],
     [{"text": B["liste"]}, {"text": B["ekle"]}, {"text": B["sil"]}]],
     "resize_keyboard": True, "is_persistent": True})
@@ -50,7 +49,6 @@ HELP = """🤖 ROTALINK BÜYÜME ASİSTANI
 ⚡ İŞİNİ KOLAYLAŞTIR
 ✍️ Kartın altındaki "Rotalink için üret" ya da ✍️ İçerik iste — Claude araştırır, görseli hazırlar, önizleme gelir (≤1 saat)
 ✏️ Önizlemeye yanıt yazarsan Claude düzeltir · ✅ Şimdi / ⭐ En iyi saatte paylaş
-📥 Üretim istekleri — Claude'un sırasındakiler
 💰 Fiyat değişiklikleri — Rotalink verisinde tarifesi değişen tesisler = içerik fırsatı (her sabah)
 ⏰ Özel günler — tatil/bayram öncesi 30-14-5 gün kala hatırlatma
 
@@ -136,8 +134,6 @@ def handle_text(st, text, reply_to_id):
         st["await"] = "istek"
         return send("✍️ Ne hazırlayayım? Konuyu yaz. Başına «reels» yazarsan video olur.\n"
                     "Örn: «Ankara'da sivilin kalabileceği uygun bir tesis» · «reels İzmir'de denize yakın öğretmenevi»")
-    if cmd == "istekler":
-        return studio.show(st)
     if cmd == "fiyat":
         send("💰 Rotalink fiyat verisini kontrol ediyorum…")
         return extras.price_changes(manual=True)
