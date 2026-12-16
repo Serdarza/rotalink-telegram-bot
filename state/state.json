@@ -1,12 +1,64 @@
 {
- "offset": 97206273,
+ "offset": 97206274,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
  ],
  "ideas": [],
- "drafts": {},
- "next_draft": 1,
+ "drafts": {
+  "1": {
+   "kind": "gorsel",
+   "request": "Rakip gönderisi (@kamutesisleri, ❤️ 2565):\nÜsküdar’da tarihî bir yapıda konaklama arayanlar için bir seçenek bulunuyor.\nAdile Sultan Kasrı Öğretmenevi’nin 2026 tarifesinde sivil misafir fiyatı da var.\nGüncel adres, telefon ve fiyat bilgileri kamutesisleri.com ve uygulamamızda yer alıyor.\nİstanbul’daki diğer kamu tesislerinin listesini DM’den almak için yoruma İSTANBUL yazabilirsiniz.\nKaydedip daha sonra inceleyebilirsiniz.\n\n#kamutesisleri #öğretmenevi #istanbul\n\nBu gönderinin konusunu Rotalink için ÖZGÜN bir içeriğe çevir. Rakibin metnini ve tasarımını kopyalama; aynı konuyu Rotalink verisi ve kendi kurgunla anlat. Gönderi reklam/özel işletme ise aynı il veya bölgedeki uygun KAMU tesisleriyle benzer bir içerik kur.",
+   "spec": {
+    "tur": "gorsel",
+    "ust": "ADİLE SULTAN KASRI'NDA",
+    "hook": [
+     "TARİHİ KASIR",
+     "KONAKLAMA"
+    ],
+    "alt": "SİVİL 3.000 TL'DEN!",
+    "hap": "🏛️ Üsküdar'da Tarih Kokan Tesis",
+    "kartlar": [
+     {
+      "baslik": "Sivil Misafir",
+      "alt": "👥 Herkese açık konaklama",
+      "deger": ""
+     },
+     {
+      "baslik": "Kamu & Öğretmen",
+      "alt": "🏷️ İndirimli oda seçenekleri",
+      "deger": ""
+     },
+     {
+      "baslik": "Eşsiz Konum",
+      "alt": "🌳 Validebağ Korusu içinde",
+      "deger": ""
+     },
+     {
+      "baslik": "Kahvaltı Durumu",
+      "alt": "☕ Oda fiyatına dahil değil",
+      "deger": ""
+     }
+    ],
+    "vurgu": "",
+    "dm_kutusu": [
+     "📲 TÜM ODA FİYATLARI İÇİN",
+     "UYGULAMA LİNKİ DM'DE!"
+    ],
+    "gonderi_metni": "İstanbul'un göbeğinde, asırlık bir kasrın bahçesinde uyanmak ister miydiniz? 🌿\n\n🏛️ Hababam Sınıfı filmlerinin çekildiği tarihi Adile Sultan Kasrı Öğretmenevi, sivil misafirlere de kapılarını açıyor.\n🌳 Validebağ Korusu'nun huzurlu atmosferinde konaklama fırsatı sunuyor.\n🏷️ Öğretmen, kamu ve sivil misafirler için farklı oda tarifeleri bulunuyor.\n\n👉 Takip et, yorumlara \"ROTALINK\" yaz, uygulama linkini DM'den gönderelim! 📩\n📌 Kaydet, gezmeyi seven arkadaşını etiketle!\n\n#keşfet #istanbul #üsküdar #öğretmenevi #tatil",
+    "kaynaklar": [
+     "https://adilesultankasriogretmenevi.meb.k12.tr/icerikler/otel-fiyatlari-2024_13123374.html"
+    ],
+    "emin_olunmayan": [
+     "Tesisin iletişim numarası ve giriş saati veritabanında yer almadığından içeriğe eklenmedi."
+    ]
+   },
+   "file": "media/d1.jpg",
+   "msg_id": 86,
+   "status": "taslak"
+  }
+ },
+ "next_draft": 2,
  "history": {
   "2026-12-16": {
    "own": 46268,
