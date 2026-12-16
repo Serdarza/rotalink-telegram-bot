@@ -30,8 +30,8 @@ KEYBOARD = json.dumps({"keyboard": [
     [{"text": B["kuyruk"]}],
     [{"text": B["iste"]}, {"text": B["istekler"]}],
     [{"text": B["fiyat"]}, {"text": B["takvim"]}],
-    [{"text": B["liste"]}, {"text": B["ekle"]}, {"text": B["sil"]}],
-    [{"text": B["yardim"]}]], "resize_keyboard": True, "is_persistent": True})
+    [{"text": B["liste"]}, {"text": B["ekle"]}, {"text": B["sil"]}]],
+    "resize_keyboard": True, "is_persistent": True})
 
 HELP = """🤖 ROTALINK BÜYÜME ASİSTANI
 
