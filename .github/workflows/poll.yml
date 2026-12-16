@@ -1,0 +1,54 @@
+name: Telegram mesajlarını işle
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # GitHub en sık 5 dk'da bir çalıştırır, çoğu zaman gecikir
+  workflow_dispatch:
+
+concurrency:
+  group: rotalink-bot
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Yeni mesaj var mı?
+        id: check
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          OFFSET=$(python3 -c "import json;print(json.load(open('state/state.json')).get('offset',0))")
+          N=$(curl -s "https://api.telegram.org/bot${TOKEN}/getUpdates?offset=${OFFSET}&timeout=0" | python3 -c "import sys,json;print(len(json.load(sys.stdin).get('result',[])))")
+          echo "count=$N" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.count != '0'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Kurulum
+        if: steps.check.outputs.count != '0'
+        run: bash scripts/setup.sh
+
+      - name: Mesajları işle
+        if: steps.check.outputs.count != '0'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ROTALINK_APP_LINK: ${{ vars.ROTALINK_APP_LINK }}
+        run: python bot/poll.py
+
+      - name: Durumu kaydet
+        if: always() && steps.check.outputs.count != '0'
+        run: bash scripts/commit.sh "bot: mesajlar işlendi"

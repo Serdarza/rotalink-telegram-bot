@@ -1,0 +1,56 @@
+"""Takip edilen sayfaları tarar, son 30 günün en çok beğeni alanlarından fikir önerir."""
+import datetime as dt
+
+from ai import ideas_from_posts
+from common import discover, load_state, save_state, send
+
+
+def scan(st):
+    pages = st.get("pages") or []
+    if not pages:
+        send("📭 Takip listesi boş. Sayfa eklemek için: /ekle kullaniciadi")
+        return
+    since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=30)
+    top, errors = [], []
+    for u in pages:
+        try:
+            followers, media = discover(u)
+        except Exception as e:
+            errors.append(f"@{u}: {e}")
+            continue
+        recent = []
+        for m in media:
+            ts = dt.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+            if ts >= since and m.get("like_count") is not None:
+                recent.append(m)
+        recent.sort(key=lambda m: m["like_count"], reverse=True)
+        for m in recent[:3]:
+            top.append({"sayfa": u, "takipci": followers, "begeni": m["like_count"],
+                        "yorum": m.get("comments_count"), "tur": m.get("media_product_type") or m.get("media_type"),
+                        "aciklama": (m.get("caption") or "")[:400], "link": m["permalink"]})
+    top.sort(key=lambda x: x["begeni"], reverse=True)
+    top = top[:12]
+    if not top:
+        send("⚠️ Son 30 günde beğeni sayısı okunabilen gönderi bulunamadı.\n" + "\n".join(errors))
+        return
+
+    ideas = ideas_from_posts(top)
+    st["ideas"] = ideas
+    lines = ["🔥 Son 30 günün en çok beğeni alanları:"]
+    for p in top[:6]:
+        lines.append(f"❤️ {p['begeni']:,} · @{p['sayfa']} · {p['tur']}\n{p['link']}".replace(",", "."))
+    send("\n".join(lines))
+
+    lines = ["💡 Rotalink için fikirler:"]
+    for i, idea in enumerate(ideas, 1):
+        lines.append(f"\n{i}) {idea['baslik']} [{idea.get('tur', 'gorsel')}]\n   ↳ {idea.get('neden', '')}")
+    lines.append("\nÜretmek için numarayı yaz: ör. «3» veya «3 reels». Kendi fikrin için direkt yaz.")
+    send("\n".join(lines))
+    if errors:
+        send("⚠️ Okunamayan sayfalar (kişisel hesap veya kullanıcı adı hatalı olabilir):\n" + "\n".join(errors))
+
+
+if __name__ == "__main__":
+    state = load_state()
+    scan(state)
+    save_state(state)
