@@ -13,8 +13,7 @@ import studio
 from ai import make_spec
 from common import (ANTHROPIC_KEY, MEDIA_DIR, ROOT, TG_CHAT_ID, load_state, publish, raw_url, save_state,
                     send, send_file, tg)
-from reels import render_reels
-from render import png_to_jpg, render_png
+from render import png_to_jpg, png_to_reels, render_png
 from scan import scan
 
 B = {
@@ -75,12 +74,12 @@ def produce(st, request_text, kind, previous=None, prev_id=None):
     did = str(st.get("next_draft", 1))
     st["next_draft"] = int(did) + 1
     MEDIA_DIR.mkdir(exist_ok=True)
-    if kind == "reels":
-        media = render_reels(spec, MEDIA_DIR / f"d{did}.mp4")
+    png = render_png(spec, MEDIA_DIR / f"d{did}.png")
+    if kind == "reels":  # aynı görsel, 10 sn sabit video
+        media = png_to_reels(png, MEDIA_DIR / f"d{did}.mp4")
     else:
-        png = render_png(spec, MEDIA_DIR / f"d{did}.png")
         media = png_to_jpg(png, MEDIA_DIR / f"d{did}.jpg")
-        png.unlink()
+    png.unlink()
     rel = media.relative_to(ROOT).as_posix()
     buttons = [[{"text": "✅ Paylaş", "callback_data": f"pub:{did}"},
                 {"text": "❌ İptal", "callback_data": f"del:{did}"}]]

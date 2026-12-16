@@ -129,13 +129,11 @@ def png_to_jpg(png, jpg):
 
 
 def png_to_reels(png, mp4, seconds=10):
-    """Görselden hafif yakınlaşan 10 sn dikey video (sessiz ses kanalıyla, Instagram uyumlu)."""
-    frames = seconds * 30
-    vf = (f"scale=2160:3840,zoompan=z='1+0.06*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-          f":d={frames}:s=1080x1920:fps=30,format=yuv420p")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", str(png),
-                    "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", str(seconds), "-vf", vf,
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "128k",
+    """Sabit görselden 10 sn dikey Reels (hareket yok; sessiz ses kanalıyla, Instagram uyumlu)."""
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", "30", "-i", str(png),
+                    "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", str(seconds),
+                    "-vf", "scale=1080:1920,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast",
+                    "-tune", "stillimage", "-crf", "18", "-r", "30", "-c:a", "aac", "-b:a", "128k",
                     "-movflags", "+faststart", "-shortest", str(mp4)], check=True)
     return mp4
 
