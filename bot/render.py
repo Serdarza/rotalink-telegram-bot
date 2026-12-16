@@ -110,7 +110,9 @@ def render_png(spec, out_png):
     html_path = out_png.with_suffix(".html")
     html_path.write_text(build_html(spec), encoding="utf-8")
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        import os
+        exe = os.environ.get("CHROME_PATH") or ("/usr/bin/google-chrome" if Path("/usr/bin/google-chrome").exists() else None)
+        b = p.chromium.launch(executable_path=exe) if exe else p.chromium.launch()
         pg = b.new_page(viewport={"width": 1080, "height": 1920})
         pg.goto(html_path.resolve().as_uri())
         pg.wait_for_timeout(700)

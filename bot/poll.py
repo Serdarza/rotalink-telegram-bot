@@ -6,6 +6,7 @@ import traceback
 import extras
 import insights
 import queue_pub
+import studio
 from ai import make_spec
 from common import (ANTHROPIC_KEY, MEDIA_DIR, ROOT, TG_CHAT_ID, load_state, publish, raw_url, save_state,
                     send, send_file, tg)
@@ -17,6 +18,7 @@ B = {
     "perf": "📊 Performansım", "sayac": "📩 ROTALINK sayacı",
     "rapor": "📈 Haftalık rapor", "kuyruk": "🗓 Paylaşım kuyruğu",
     "fiyat": "💰 Fiyat değişiklikleri", "takvim": "⏰ Özel günler",
+    "iste": "✍️ İçerik iste", "istekler": "📥 Üretim istekleri",
     "liste": "📋 Takip listesi", "ekle": "➕ Sayfa ekle", "sil": "➖ Sayfa sil",
     "yardim": "❓ Yardım",
 }
@@ -26,6 +28,7 @@ KEYBOARD = json.dumps({"keyboard": [
     [{"text": B["oneri"]}, {"text": B["viral"]}],
     [{"text": B["perf"]}, {"text": B["sayac"]}],
     [{"text": B["rapor"]}, {"text": B["kuyruk"]}],
+    [{"text": B["iste"]}, {"text": B["istekler"]}],
     [{"text": B["fiyat"]}, {"text": B["takvim"]}],
     [{"text": B["liste"]}, {"text": B["ekle"]}, {"text": B["sil"]}],
     [{"text": B["yardim"]}]], "resize_keyboard": True, "is_persistent": True})
@@ -42,12 +45,14 @@ HELP = """🤖 ROTALINK BÜYÜME ASİSTANI
 📩 ROTALINK sayacı — hangi gönderi kaç kişiye uygulama linki gönderdi
 
 ⚡ İŞİNİ KOLAYLAŞTIR
+✍️ Kartın altındaki "Rotalink için üret" ya da ✍️ İçerik iste — Claude araştırır, görseli hazırlar, önizleme gelir (≤1 saat)
+✏️ Önizlemeye yanıt yazarsan Claude düzeltir · ✅ Şimdi / ⭐ En iyi saatte paylaş
+📥 Üretim istekleri — Claude'un sırasındakiler
 🗓 Paylaşım kuyruğu — bana görsel/video gönder (📎 Dosya olarak), açıklamasını yaz, saatini seç; rotalink_tr'ye kendim paylaşırım
 💰 Fiyat değişiklikleri — Rotalink verisinde tarifesi değişen tesisler = içerik fırsatı (her sabah)
 ⏰ Özel günler — tatil/bayram öncesi 30-14-5 gün kala hatırlatma
 
 📋 ➕ ➖ Takip listesini yönet
-✍️ İçerik üretimi: gönderi linkini Claude'a at.
 ⏱ Bot birkaç dakikada bir kontrol eder; cevap 5-15 dk gecikebilir."""
 
 
@@ -123,6 +128,12 @@ def handle_text(st, text, reply_to_id):
         return insights.weekly_report(st)
     if cmd == "kuyruk":
         return queue_pub.show_queue(st)
+    if cmd == "iste":
+        st["await"] = "istek"
+        return send("✍️ Ne hazırlayayım? Konuyu yaz. Başına «reels» yazarsan video olur.\n"
+                    "Örn: «Ankara'da sivilin kalabileceği uygun bir tesis» · «reels İzmir'de denize yakın öğretmenevi»")
+    if cmd == "istekler":
+        return studio.show(st)
     if cmd == "fiyat":
         send("💰 Rotalink fiyat verisini kontrol ediyorum…")
         return extras.price_changes(manual=True)
@@ -130,6 +141,9 @@ def handle_text(st, text, reply_to_id):
         return extras.reminders(st, manual=True)
     if waiting and waiting.startswith("caption:"):
         return queue_pub.set_caption(st, waiting.split(":", 1)[1], t)
+    if waiting == "istek" and not ANTHROPIC_KEY:
+        kind = "reels" if re.search(r"\breels\b", low) else "gorsel"
+        return studio.create(st, kind, text=t)
     if waiting == "ekle":
         m = re.search(r"instagram\.com/([\w.]+)", t) or re.match(r"@?([\w.]+)$", t)
         if not m:
@@ -148,7 +162,10 @@ def handle_text(st, text, reply_to_id):
         return send(f"✅ Tamam. Takip listesi: {', '.join('@' + p for p in st['pages']) or 'boş'}")
 
     if not ANTHROPIC_KEY:
-        return menu("✍️ İçerik üretimi Claude'da yapılıyor: gönderi linkini veya fikrini Claude sohbetine at.\n"
+        for did, d in st["drafts"].items():
+            if reply_to_id and d.get("msg_id") == reply_to_id and d["status"] == "taslak":
+                return studio.create(st, d["kind"], text=t, revise_of=did)
+        return menu("Yeni içerik için ✍️ İçerik iste'ye bas; bir taslağı düzeltmek için önizleme mesajına YANIT yaz.\n"
                     "Aşağıdaki butonları kullanabilirsin.")
 
     # Önizlemeye yanıt = düzeltme
@@ -170,6 +187,12 @@ def handle_callback(st, cb):
     data = cb.get("data", "")
     tg("answerCallbackQuery", {"callback_query_id": cb["id"]})
     action, did = data.split(":", 1)
+    if action == "gen":
+        return studio.ask_kind(st, did)
+    if action in ("gi", "gr"):
+        return studio.create(st, "reels" if action == "gr" else "gorsel", mid=did)
+    if action == "rq":
+        return studio.cancel(st, did)
     if action.startswith("q"):
         return queue_pub.schedule(st, action, did)
     if action == "rm":
@@ -179,6 +202,12 @@ def handle_callback(st, cb):
     d = st["drafts"].get(did)
     if not d or d["status"] != "taslak":
         return send(f"Taslak #{did} artık geçerli değil.")
+    if action == "dbest":
+        item = {"id": f"t{did}", "kind": "reels" if d["kind"] == "reels" else "image", "file": d["file"],
+                "caption": caption_of(d["spec"]), "due": None, "status": "bekliyor"}
+        st.setdefault("queue", []).append(item)
+        d["status"] = "kuyrukta"
+        return queue_pub.schedule(st, "qbest", item["id"])
     if action == "del":
         d["status"] = "iptal"
         (ROOT / d["file"]).unlink(missing_ok=True)
@@ -199,6 +228,11 @@ def main():
     except Exception as e:
         traceback.print_exc()
         send(f"⚠️ Kuyruk hatası: {e}")
+    try:
+        studio.import_outbox(st)
+    except Exception as e:
+        traceback.print_exc()
+        send(f"⚠️ Taslak önizleme hatası: {e}")
     save_state(st)
     updates = tg("getUpdates", {"offset": st.get("offset", 0), "timeout": 0,
                                 "allowed_updates": '["message","callback_query"]'}) or []

@@ -3,7 +3,7 @@
 set -e
 git config user.name "rotalink-bot"
 git config user.email "rotalink-bot@users.noreply.github.com"
-git add -A state media
+git add -A state media outbox
 if git diff --cached --quiet; then exit 0; fi
 git commit -q -m "$1"
 for i in 1 2 3; do

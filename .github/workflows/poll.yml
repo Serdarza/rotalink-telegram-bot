@@ -31,7 +31,8 @@ jobs:
           q=json.load(open('state/state.json')).get('queue',[])
           now=d.datetime.now(d.timezone.utc)
           print(sum(1 for x in q if x.get('status')=='bekliyor' and x.get('due') and d.datetime.fromisoformat(x['due'])<=now))")
-          echo "count=$((N + DUE))" >> "$GITHUB_OUTPUT"
+          OUT=$(ls outbox/r*.json 2>/dev/null | wc -l)
+          echo "count=$((N + DUE + OUT))" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@v5
         if: steps.check.outputs.count != '0'

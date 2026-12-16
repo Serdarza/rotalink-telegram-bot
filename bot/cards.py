@@ -1,4 +1,5 @@
 """Rakip gönderisi kartı: kapak görseli + tam açıklama + reklam/anahtar kelime etiketleri."""
+import json
 import re
 
 from common import TR, fmt_n, parse_ts, send, tg, TG_CHAT_ID
@@ -45,7 +46,18 @@ def _header(p, rank=None):
     return head
 
 
-def send_card(p, rank=None, prefix=""):
+def register(st, p):
+    """Kartı istek üretimi için durum dosyasına kaydeder (son 80 kart)."""
+    if st is None:
+        return
+    cards = st.setdefault("cards", {})
+    cards[p["id"]] = {k: p.get(k) for k in ("sayfa", "caption", "permalink", "like_count", "comments_count",
+                                             "timestamp", "media_product_type", "thumbnail_url")}
+    for k in list(cards)[:-80]:
+        cards.pop(k)
+
+
+def send_card(p, rank=None, prefix="", st=None):
     """Kapak görseli + başlık + tam açıklama (Telegram 1024 karakter sınırına sığdırır)."""
     head = (prefix + "\n" if prefix else "") + _header(p, rank)
     link = f"\n🔗 {p['permalink']}"
@@ -53,12 +65,14 @@ def send_card(p, rank=None, prefix=""):
     room = 1024 - len(head) - len(link) - 4
     body = cap if len(cap) <= room else cap[:max(room - 1, 0)].rstrip() + "…"
     text = f"{head}\n\n{body}{link}" if body else head + link
+    register(st, p)
+    kb = json.dumps({"inline_keyboard": [[{"text": "✍️ Rotalink için üret", "callback_data": f"gen:{p['id']}"}]]})
     img = p.get("thumbnail_url") or p.get("media_url")
     if img:
-        r = tg("sendPhoto", {"chat_id": TG_CHAT_ID, "photo": img, "caption": text})
+        r = tg("sendPhoto", {"chat_id": TG_CHAT_ID, "photo": img, "caption": text, "reply_markup": kb})
         if r:
             if len(cap) > room:  # açıklamanın tamamı ayrı mesajda
                 send("📝 Açıklamanın tamamı:\n\n" + cap)
             return
-    full = f"{head}\n\n{cap}{link}"
-    send(full)
+    tg("sendMessage", {"chat_id": TG_CHAT_ID, "text": f"{head}\n\n{cap}{link}"[:4000],
+                       "reply_markup": kb, "disable_web_page_preview": "true"})

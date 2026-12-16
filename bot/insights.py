@@ -87,9 +87,9 @@ def check_viral(st, quiet=True):
     if alerts:
         from cards import send_card
         send(f"🚨 TREND YAKALANDI! {len(alerts)} gönderi normalinin 3 katından fazla tuttu. "
-             "Soğumadan Rotalink versiyonunu paylaş — kartı Claude'a ilet:")
+             "Soğumadan Rotalink versiyonunu paylaş — ✍️ butonuna bas:")
         for a in alerts:
-            send_card(a, prefix="🔥 VİRAL")
+            send_card(a, prefix="🔥 VİRAL", st=st)
     elif not quiet:
         send("✅ Şu an rakiplerde normalin 3 katını aşan viral gönderi yok.")
     if errors and not quiet:

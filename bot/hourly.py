@@ -3,10 +3,15 @@ import traceback
 
 import insights
 import queue_pub
+import studio
 from common import load_state, now_tr, save_state
 
 if __name__ == "__main__":
     st = load_state()
+    try:
+        studio.import_outbox(st)
+    except Exception:
+        traceback.print_exc()
     try:
         queue_pub.publish_due(st)
     except Exception:
