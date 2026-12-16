@@ -1,9 +1,7 @@
 name: Sabah bülteni
 
 on:
-  schedule:
-    - cron: "37 5 * * *"
-  workflow_dispatch:
+  workflow_dispatch:   # Cloudflare Worker tetikler (cloudflare/worker.js)
 
 concurrency:
   group: rotalink-bot

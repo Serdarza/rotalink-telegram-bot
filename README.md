@@ -50,6 +50,12 @@ birkaç kuruş ile birkaç TL arası tutar — web araması kullanıldığında 
 ### 4. İsteğe bağlı
 Settings → Variables → `ROTALINK_APP_LINK` (varsayılan https://rotalink.tr).
 
+## Tetikleme: Cloudflare Worker
+GitHub'ın zamanlayıcısı güvenilir olmadığı için workflow'lar `cloudflare/worker.js` ile tetiklenir (Cron `* * * * *`):
+Telegram'da bekleyen mesaj varsa `poll.yml` hemen, 10 dakikada bir `poll.yml`, her saat :17'de `hourly.yml`,
+08:37'de `daily.yml`. Worker ayarları: `TG_TOKEN` (secret), `GH_TOKEN` (secret, fine-grained, bu repo, Actions: Read and write),
+`REPO` = `Serdarza/rotalink-telegram-bot`.
+
 ## Nasıl çalışır
 - `poll.yml` (~5 dk'da bir): yeni mesaj yoksa saniyeler içinde biter. Varsa kurulum yapıp işler.
 - `scan.yml` (her gün 08:37): sayfaları tarar, fikirleri gönderir.

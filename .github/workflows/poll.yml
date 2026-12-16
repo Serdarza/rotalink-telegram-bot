@@ -1,9 +1,7 @@
 name: Telegram mesajlarını işle
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"   # GitHub en sık 5 dk'da bir çalıştırır, çoğu zaman gecikir
-  workflow_dispatch:
+  workflow_dispatch:   # Cloudflare Worker tetikler (cloudflare/worker.js)
 
 concurrency:
   group: rotalink-bot
