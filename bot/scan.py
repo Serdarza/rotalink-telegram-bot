@@ -17,7 +17,9 @@ def scan(st):
             followers, media = discover(u)
         except Exception as e:
             errors.append(f"@{u}: {e}")
+            print("HATA", u, e)
             continue
+        print("OK", u, "gönderi:", len(media), "takipçi:", followers)
         recent = []
         for m in media:
             ts = dt.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
