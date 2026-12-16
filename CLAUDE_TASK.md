@@ -10,7 +10,7 @@ Amaç: Telegram botundaki **bekleyen üretim isteklerini** Rotalink için özgü
 - `state/state.json` → `requests` içinde `status == "bekliyor"` olanları al.
   `outbox/r<ID>.json` dosyası zaten varsa o isteği atla (bot henüz içe almamış).
 - **Bekleyen istek yoksa hemen bitir** (araştırma, render, commit yapma). Tek satır: "Bekleyen istek yok."
-- Bir çalışmada en fazla 3 istek işle (en eskiden başla).
+- Bekleyen isteklerin hepsini işle (en fazla 10, en eskiden başla). Her isteği bitirir bitirmez hemen commit + push + poll tetikle; böylece ilk taslak diğerlerini beklemeden Telegram'a düşer.
 
 ## 2. İsteği anla
 - `card` varsa: rakip gönderisi. `caption` içinden konu, tesis/il, fiyat, özellikleri çıkar.
