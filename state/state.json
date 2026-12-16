@@ -6,5 +6,22 @@
  ],
  "ideas": [],
  "drafts": {},
- "next_draft": 1
+ "next_draft": 1,
+ "history": {
+  "2026-12-16": {
+   "own": 46268,
+   "comp": {
+    "kamutesisleri": 494487,
+    "kamusosyaltesislerirehberi": 139730
+   }
+  }
+ },
+ "best_hours": [
+  10,
+  13,
+  22
+ ],
+ "reminders_sent": [
+  "Miraç Kandili|2027-01-04|30"
+ ]
 }
