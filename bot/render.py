@@ -6,44 +6,45 @@ from pathlib import Path
 
 FONTS = Path(__file__).resolve().parent.parent / "assets" / "fonts"
 
+# Instagram Reels arayüzü alttaki ~330px'i kapatır: içerik y≤1590'da biter, altta sadece marka durur.
 # Renkler: açık limon sarısı (dikkat çeker), canlı kırmızı, lacivert, turkuaz
 CSS = """
 @font-face{font-family:RL;src:url('{mont}') format('truetype');font-weight:100 900}
 @font-face{font-family:RP;src:url('{pop6}') format('truetype');font-weight:600}
 @font-face{font-family:RP;src:url('{pop7}') format('truetype');font-weight:700}
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--sari1:#fffb8a;--sari2:#ffe81a;--lac:#121842;--kir1:#ff3b3b;--kir2:#d1121c;--tur:#22d3d6}
+:root{--k:1;--hk:1;--sari1:#fffb8a;--sari2:#ffe81a;--lac:#121842;--kir1:#ff3b3b;--kir2:#d1121c;--tur:#22d3d6}
 body{width:1080px;height:1920px;overflow:hidden;font-family:RP,Poppins,sans-serif;position:relative;
 background:linear-gradient(180deg,#1b2456 0%,#4b3478 26%,#c9605d 52%,#f0a04a 66%,#141a3c 100%)}
 .bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.page{position:absolute;left:0;right:0;top:0;bottom:170px;display:flex;flex-direction:column;align-items:center;
- padding:46px 36px 30px}
+.page{position:absolute;left:0;right:0;top:0;bottom:330px;display:flex;flex-direction:column;align-items:center;
+ padding:40px 36px 22px}
 .band{font-family:RL;font-weight:900;white-space:nowrap;text-align:center;border-radius:18px;line-height:1.02;
  transform:rotate(-3deg);max-width:1010px}
 .red{background:linear-gradient(90deg,var(--kir1),var(--kir2));color:#fff;box-shadow:0 9px 0 var(--lac)}
 .yel{background:linear-gradient(95deg,var(--sari1),var(--sari2));color:var(--lac);
  box-shadow:0 10px 0 var(--lac),0 0 46px rgba(255,245,120,.55)}
 #b1{font-size:58px;padding:12px 38px;position:relative;z-index:2}
-#b2{font-size:112px;padding:22px 52px 18px;margin-top:-6px}
+#b2{font-size:calc(112px*var(--hk));padding:22px 52px 18px;margin-top:-6px}
 #b3{font-size:60px;padding:12px 40px;margin-top:-4px;position:relative;z-index:2}
-.pill{margin-top:34px;background:var(--lac);color:#fff;font-family:RL;font-weight:800;font-size:38px;
+.pill{margin-top:28px;background:var(--lac);color:#fff;font-family:RL;font-weight:800;font-size:38px;
  padding:12px 38px;border-radius:50px;border:4px solid var(--tur);white-space:nowrap;max-width:1000px}
-.list{width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;margin-top:22px;min-height:0}
-.card{flex:1;max-height:190px;min-height:96px;background:#fff;border-radius:26px;display:flex;align-items:center;
+.list{width:100%;flex:1;display:flex;flex-direction:column;justify-content:safe center;gap:14px;margin-top:20px;min-height:0}
+.card{flex:1 1 auto;max-height:190px;min-height:calc(100px*var(--k));background:#fff;border-radius:26px;display:flex;align-items:center;
  padding:0 30px 0 22px;box-shadow:0 7px 0 rgba(18,24,66,.6)}
-.num{width:88px;height:88px;background:linear-gradient(135deg,var(--kir1),var(--kir2));color:#fff;font-family:RL;
- font-weight:900;font-size:52px;display:flex;align-items:center;justify-content:center;border-radius:18px;
+.num{width:calc(88px*var(--k));height:calc(88px*var(--k));background:linear-gradient(135deg,var(--kir1),var(--kir2));color:#fff;font-family:RL;
+ font-weight:900;font-size:calc(52px*var(--k));display:flex;align-items:center;justify-content:center;border-radius:18px;
  transform:rotate(-6deg);box-shadow:5px 5px 0 var(--sari2);margin-right:24px;flex:none}
 .t{flex:1;min-width:0}
-.t b{display:block;font-family:RL;font-weight:900;font-size:50px;color:var(--lac);white-space:nowrap;line-height:1.08}
-.t span{display:block;margin-top:4px;font-size:34px;font-weight:600;color:#394066;white-space:nowrap;line-height:1.2}
+.t b{display:block;font-family:RL;font-weight:900;font-size:calc(50px*var(--k));color:var(--lac);white-space:nowrap;line-height:1.08}
+.t span{display:block;margin-top:4px;font-size:calc(34px*var(--k));font-weight:600;color:#394066;white-space:nowrap;line-height:1.2}
 .v{flex:none;margin-left:16px;background:linear-gradient(95deg,var(--sari1),var(--sari2));color:var(--lac);
- font-family:RL;font-weight:900;font-size:50px;padding:6px 20px;border-radius:16px;white-space:nowrap;
+ font-family:RL;font-weight:900;font-size:calc(50px*var(--k));padding:6px 20px;border-radius:16px;white-space:nowrap;
  box-shadow:0 5px 0 var(--lac)}
 .vurgu{margin-top:22px;background:linear-gradient(95deg,var(--sari1),var(--sari2));color:var(--lac);font-family:RL;
  font-weight:900;font-size:44px;padding:12px 34px;border-radius:18px;white-space:nowrap;transform:rotate(-2deg);
  box-shadow:0 8px 0 var(--lac),0 0 36px rgba(255,245,120,.5);max-width:1010px}
-.bottom{width:100%;display:flex;flex-direction:column;align-items:center;gap:26px;margin-top:34px}
+.bottom{width:100%;display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:28px}
 #cta{font-size:58px;padding:16px 40px}
 .input{width:860px;height:104px;background:#fff;border-radius:52px;display:flex;align-items:center;
  padding:0 18px 0 30px;box-shadow:0 7px 0 var(--lac)}
@@ -54,8 +55,8 @@ background:linear-gradient(180deg,#1b2456 0%,#4b3478 26%,#c9605d 52%,#f0a04a 66%
  box-shadow:0 10px 0 var(--lac);transform:rotate(-1.5deg);color:#fff;font-family:RL;font-weight:900;font-size:50px;
  line-height:1.18;text-align:center;padding:22px 16px;white-space:nowrap}
 .dm em{font-style:normal;color:var(--sari1)}
-.foot{position:absolute;left:0;right:0;bottom:0;height:170px;background:#0f1535;display:flex;flex-direction:column;
- align-items:center;justify-content:center}
+.foot{position:absolute;left:0;right:0;bottom:0;height:330px;background:linear-gradient(180deg,rgba(15,21,53,0) 0%,#0f1535 26%);
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:96px}
 .foot .n{font-family:RL;font-weight:900;font-size:74px;color:#fff;line-height:1}
 .foot .n em{font-style:normal;color:var(--tur)}
 .foot .p{margin-top:10px;background:var(--sari1);color:var(--lac);font-family:RL;font-weight:800;font-size:27px;
@@ -72,14 +73,21 @@ BG = """<svg class="bg" viewBox="0 0 1080 1920"><circle cx="820" cy="1010" r="16
 # Taşan yazıyı sığana kadar küçültür (satır kırmaz); kartlar sayfaya sığmazsa yazıları küçültür.
 FIT_JS = """
 document.fonts.ready.then(()=>{
+const R=document.documentElement.style, page=document.querySelector('.page');
+const L=document.querySelector('.list');
+const need=()=>[...L.children].reduce((a,c)=>a+c.getBoundingClientRect().height,0)+14*Math.max(L.children.length-1,0);
+const over=()=>page.scrollHeight>page.clientHeight+2||need()>L.clientHeight+1;
+// 1) Yükseklik: kartları (sonra hook'u) sayfaya sığana kadar orantılı küçült
+let k=1, hk=1;
+while(over()&&hk>0.84){hk-=0.03;R.setProperty('--hk',hk);}
+while(over()&&k>0.62){k-=0.03;R.setProperty('--k',k);}
+while(over()&&hk>0.7){hk-=0.03;R.setProperty('--hk',hk);}
+// 2) Genişlik: taşan tek satırlık yazıları sığana kadar küçült (satır kırmaz)
 function fit(el,maxW,min){let s=parseFloat(getComputedStyle(el).fontSize);
  while(el.scrollWidth>maxW&&s>min){s-=1;el.style.fontSize=s+'px';}}
 document.querySelectorAll('.band,.pill,.vurgu,.dm').forEach(e=>fit(e,1000,22));
 document.querySelectorAll('.t').forEach(t=>{t.querySelectorAll('b,span').forEach(e=>{
  let s=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>t.clientWidth&&s>20){s-=1;e.style.fontSize=s+'px';}});});
-const page=document.querySelector('.page');
-let guard=0;while(page.scrollHeight>page.clientHeight+2&&guard++<40){
- document.querySelectorAll('.t b,.t span,#b2').forEach(e=>{e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*0.96)+'px'});}
 document.body.dataset.ok=1;});
 """
 

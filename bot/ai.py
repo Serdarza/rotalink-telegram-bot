@@ -155,7 +155,7 @@ SPEC_RULES = """Sadece şu JSON'u döndür:
  "emin_olunmayan": ["doğrulanamayan bilgiler"]
 }
 Kurallar:
-- 3 ile 5 kart. Bilgiler kısa, somut, merak uyandıran.
+- 3 ile 4 kart (vurgu boşsa en fazla 5). Bilgiler kısa, somut, merak uyandıran; kart başlığı ≤22, alt ≤30 karakter.
 - Görselde EN FAZLA 1 fiyat olur; detay fiyatlar Rotalink uygulamasında denir.
 - Fiyat yazarsan KİME ait olduğunu belirt (ör. "SİVİL 1.600 TL'DEN"). Varsayılan olarak SİVİL fiyatı kullan; öğretmen
   ya da kamu fiyatını genel fiyat gibi gösterme. Kendin bölme/çarpma yapıp "kişi başı" fiyat türetme; veride ne
