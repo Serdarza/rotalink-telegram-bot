@@ -33,14 +33,22 @@ def _header(p, rank=None):
     tags = []
     if is_ad(p.get("caption")):
         tags.append("🏷 REKLAM")
-    kw = comment_keyword(p.get("caption"))
+    kw = comment_keyword(p.get("caption"))  # varsa yorumlar kampanyayla şişmiştir
     if kw:
         tags.append(f"🔑 Yorum kelimesi: {kw}")
     head = (f"{'#' + str(rank) + ' · ' if rank else ''}@{p['sayfa']} · "
             f"{FORMAT.get(p.get('media_product_type') or p.get('media_type'), '📌')} · {t.day} {AYLAR[t.month - 1]}\n"
-            f"❤️ {fmt_n(p.get('like_count'))}   💬 {fmt_n(p.get('comments_count'))}")
+            f"❤️ {fmt_n(p.get('like_count'))}   💬 {fmt_n(p.get('comments_count'))}"
+            + (" (yorum kampanyası)" if kw else ""))
+    stats = []
     if p.get("kat"):
-        head += f"   🚀 normalinin {p['kat']:.1f} katı"
+        stats.append(f"🚀 normalinin {p['kat']:.1f}×")
+    if p.get("oran"):
+        stats.append(f"📈 %{p['oran']:.2f} etkileşim")
+    if (p.get("ivme") or 0) >= 1:
+        stats.append(f"⚡ saatte +{fmt_n(round(p['ivme']))} ❤️")
+    if stats:
+        head += "\n" + " · ".join(stats)
     if tags:
         head += "\n" + " · ".join(tags)
     return head

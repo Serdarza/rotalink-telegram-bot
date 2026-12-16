@@ -13,13 +13,14 @@ import studio
 from ai import make_spec
 from common import (ANTHROPIC_KEY, MEDIA_DIR, ROOT, TG_CHAT_ID, load_state, publish, raw_url, save_state,
                     send, send_file, tg)
-from render import png_to_jpg, png_to_reels, render_png
+from reels import render_reels
+from render import png_to_jpg, render_png
 from scan import scan
 
 B = {
     "oneri": "🔎 En çok beğenilenler", "viral": "🔥 Viral kontrol",
     "perf": "📊 Performansım",
-    "rapor": "📈 Haftalık rapor",
+    "rapor": "📈 Haftalık rapor", "firsat": "🎯 Konu fırsatları",
     "fiyat": "💰 Fiyat değişiklikleri", "takvim": "⏰ Özel günler",
     "iste": "✍️ İçerik iste", "istekler": "📥 Üretim istekleri",
     "liste": "📋 Takip listesi", "ekle": "➕ Sayfa ekle", "sil": "➖ Sayfa sil",
@@ -30,6 +31,7 @@ LEGACY = {"🔎 öneri al": "oneri", "/oneri": "oneri", "/sayfalar": "liste", "/
 KEYBOARD = json.dumps({"keyboard": [
     [{"text": B["oneri"]}, {"text": B["viral"]}],
     [{"text": B["perf"]}, {"text": B["rapor"]}],
+    [{"text": B["firsat"]}],
     [{"text": B["iste"]}, {"text": B["istekler"]}],
     [{"text": B["fiyat"]}, {"text": B["takvim"]}],
     [{"text": B["liste"]}, {"text": B["ekle"]}, {"text": B["sil"]}]],
@@ -38,9 +40,10 @@ KEYBOARD = json.dumps({"keyboard": [
 HELP = """🤖 ROTALINK BÜYÜME ASİSTANI
 
 📈 RAKİPTEN ÖĞREN
-🔎 En çok beğenilenler — rakiplerin son 30 günün en iyileri
+🔎 En çok beğenilenler — rakiplerin son 30 günde normalinin en çok üstüne çıkan gönderileri
 🔥 Viral kontrol — normalinin 3 katı tutan gönderi var mı (saatlik otomatik alarm)
 📈 Haftalık rapor — rakiplerin en iyi gün/saat/format/kelimeleri + takipçi artışı (her Pazartesi)
+🎯 Konu fırsatları — rakipte normalinin üstünde tutan, senin hiç işlemediğin konular
 
 📊 KENDİ HESABIN
 📊 Performansım — son 48 saat: izlenme, erişim, kaydetme, paylaşım + en iyi saatler (her sabah)
@@ -72,12 +75,12 @@ def produce(st, request_text, kind, previous=None, prev_id=None):
     did = str(st.get("next_draft", 1))
     st["next_draft"] = int(did) + 1
     MEDIA_DIR.mkdir(exist_ok=True)
-    png = render_png(spec, MEDIA_DIR / f"d{did}.png")
     if kind == "reels":
-        media = png_to_reels(png, MEDIA_DIR / f"d{did}.mp4")
+        media = render_reels(spec, MEDIA_DIR / f"d{did}.mp4")
     else:
+        png = render_png(spec, MEDIA_DIR / f"d{did}.png")
         media = png_to_jpg(png, MEDIA_DIR / f"d{did}.jpg")
-    png.unlink()
+        png.unlink()
     rel = media.relative_to(ROOT).as_posix()
     buttons = [[{"text": "✅ Paylaş", "callback_data": f"pub:{did}"},
                 {"text": "❌ İptal", "callback_data": f"del:{did}"}]]
@@ -120,6 +123,13 @@ def handle_text(st, text, reply_to_id):
     if cmd == "perf":
         send("📊 rotalink_tr istatistiklerini topluyorum… (1 dk)")
         return insights.own_daily(st)
+    if cmd == "firsat":
+        send("🎯 Rakiplerde tutan konuları seninkilerle karşılaştırıyorum… (1 dk)")
+        import analysis
+        comp, errors = insights._fetch_competitors(st)
+        analysis.record(st, comp)
+        from common import own_media
+        return analysis.send_gaps(st, comp, own_media(100))
     if cmd == "rapor":
         send("📈 Haftalık rapor hazırlanıyor…")
         return insights.weekly_report(st)

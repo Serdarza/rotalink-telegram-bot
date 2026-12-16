@@ -67,7 +67,9 @@ def _followers_delta(st, key, days, user=None):
 
 # ---------------- 1) viral alarmı ----------------
 def check_viral(st, quiet=True):
+    import analysis
     comp, errors = _fetch_competitors(st)
+    analysis.record(st, comp)
     seen = set(st.get("viral_seen", []))
     alerts = []
     for u, d in comp.items():
@@ -81,7 +83,10 @@ def check_viral(st, quiet=True):
             if age > 72 or m["id"] in seen:
                 continue
             if m["like_count"] >= max(3 * med, 150):
-                alerts.append({**m, "sayfa": u, "kat": m["like_count"] / med if med else 0})
+                fol = d.get("followers") or 0
+                alerts.append({**m, "sayfa": u, "kat": m["like_count"] / med if med else 0,
+                               "oran": (m["like_count"] + (m.get("comments_count") or 0)) / fol * 100 if fol else None,
+                               "ivme": analysis.velocity(st, m["id"])})
                 seen.add(m["id"])
     st["viral_seen"] = list(seen)[-400:]
     if alerts:
@@ -177,6 +182,11 @@ def weekly_report(st, comp=None):
     if st.get("best_hours"):
         lines.append("⏰ Senin için önerilen saatler: " + ", ".join(f"{h:02d}:00" for h in st["best_hours"]))
     send("\n".join(lines))
+    try:
+        import analysis
+        analysis.send_gaps(st, comp, own_media(100))
+    except Exception as e:
+        print("konu fırsatları hatası", e)
 
 
 # ---------------- kendi günlük performans ----------------

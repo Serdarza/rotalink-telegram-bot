@@ -1,9 +1,11 @@
 """Takip edilen sayfaları tarar, son 30 günün en çok beğeni alanlarından fikir önerir."""
 import datetime as dt
 
+import analysis
+
 from ai import ideas_from_posts
 from cards import comment_keyword, is_ad, send_card
-from common import ANTHROPIC_KEY, discover, fmt_n, load_state, save_state, send
+from common import ANTHROPIC_KEY, discover, fmt_n, load_state, parse_ts, save_state, send
 
 
 def scan(st, n=10):
@@ -12,7 +14,7 @@ def scan(st, n=10):
         send("📭 Takip listesi boş. Sayfa eklemek için: /ekle kullaniciadi")
         return
     since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=30)
-    top, errors = [], []
+    top, errors, comp = [], [], {}
     for u in pages:
         try:
             followers, media = discover(u)
@@ -21,17 +23,17 @@ def scan(st, n=10):
             print("HATA", u, e)
             continue
         print("OK", u, "gönderi:", len(media), "takipçi:", followers)
-        recent = []
-        for m in media:
-            ts = dt.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
-            if ts >= since and m.get("like_count") is not None:
-                recent.append(m)
-        recent.sort(key=lambda m: m["like_count"], reverse=True)
-        for m in recent[:5]:
-            top.append({**m, "sayfa": u, "takipci": followers, "begeni": m["like_count"],
-                        "yorum": m.get("comments_count"), "tur": m.get("media_product_type") or m.get("media_type"),
+        comp[u] = {"followers": followers, "media": media}
+    analysis.record(st, comp)
+    for u, d in comp.items():
+        recent = [m for m in analysis.enrich(st, u, d) if parse_ts(m["timestamp"]) >= since]
+        # Sıralama: o sayfanın normaline göre kaç kat tuttuğu (büyük sayfa her zaman öne geçmesin)
+        recent.sort(key=lambda m: m["kat"], reverse=True)
+        for m in recent[:6]:
+            top.append({**m, "begeni": m["like_count"], "yorum": m.get("comments_count"),
+                        "tur": m.get("media_product_type") or m.get("media_type"),
                         "aciklama": (m.get("caption") or "")[:400], "link": m["permalink"]})
-    top.sort(key=lambda x: x["begeni"], reverse=True)
+    top.sort(key=lambda x: x["kat"], reverse=True)
     top = top[:12]
     if not top:
         send("⚠️ Son 30 günde beğeni sayısı okunabilen gönderi bulunamadı.\n" + "\n".join(errors))
@@ -40,7 +42,8 @@ def scan(st, n=10):
     shown = top[:n]
     ads = sum(1 for p in shown if is_ad(p.get("caption")))
     kws = sorted({k for p in shown if (k := comment_keyword(p.get("caption")))})
-    summary = [f"🔥 RAKİPLERİN SON 30 GÜNDE EN ÇOK BEĞENİLEN {len(shown)} GÖNDERİSİ",
+    summary = [f"🔥 RAKİPLERDE SON 30 GÜNDE EN ÇOK TUTAN {len(shown)} GÖNDERİ",
+               "📐 Sıralama: sayfanın normal beğenisinin kaç katı aldığı (×)",
                f"🏷 Reklamlı (ücretli iş birliği): {ads} / {len(shown)}"]
     if kws:
         summary.append("🔑 Kullandıkları yorum kelimeleri: " + ", ".join(kws))

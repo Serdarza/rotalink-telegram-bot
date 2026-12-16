@@ -66,6 +66,8 @@ Sonra son hali:
 ```bash
 python scripts/claude_render.py <ID> <gorsel|reels> /tmp/spec_r<ID>.json
 ```
+Reels: aynı spec'ten çok sahneli hareketli video üretilir (hook → her kart ayrı sahne → vurgu → ROTALINK çağrısı, ~12-20 sn).
+Reels'te kart `baslik` ≤22, `alt` ≤30 karakter olsun; her kart tam ekran okunur.
 Araştırma başarısızsa: `python scripts/claude_render.py <ID> error "kısa açıklama"`.
 
 ## 6. Teslim
