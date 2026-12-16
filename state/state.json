@@ -1,5 +1,5 @@
 {
- "offset": 97206279,
+ "offset": 97206280,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -194,9 +194,58 @@
    "file": "media/d3.jpg",
    "msg_id": 116,
    "status": "taslak"
+  },
+  "4": {
+   "kind": "gorsel",
+   "request": "Fiyatlar doğru mu",
+   "spec": {
+    "tur": "gorsel",
+    "ust": "FİYATLAR GERÇEK Mİ?",
+    "hook": [
+     "DOĞRU MU?",
+     "GÜNCEL Mİ?"
+    ],
+    "alt": "SİVİLLERE DE AÇIK!",
+    "hap": "🔍 MERAK EDİLEN GERÇEKLER",
+    "kartlar": [
+     {
+      "baslik": "Resmi Tesis Fiyatı",
+      "alt": "📋 Doğrudan kurum teyitli",
+      "deger": "NET"
+     },
+     {
+      "baslik": "Sivil Vatandaş",
+      "alt": "👥 Çoğu tesis herkese açık",
+      "deger": "AÇIK"
+     },
+     {
+      "baslik": "81 İl ve KKTC",
+      "alt": "📍 Yüzlerce kamu tesisi",
+      "deger": "900+"
+     },
+     {
+      "baslik": "Gizli Ücret Yok",
+      "alt": "🛡️ Resmi kamu tarifesi",
+      "deger": "GÜVENLİ"
+     }
+    ],
+    "vurgu": "💡 GÜNCEL TARİFELER ROTALINK'TE!",
+    "dm_kutusu": [
+     "📲 TÜM TESİS FİYATLARI İÇİN",
+     "UYGULAMA LİNKİ DM'DE!"
+    ],
+    "gonderi_metni": "Kamu misafirhaneleri hakkında en çok gelen soru: Fiyatlar gerçekten doğru mu ve siviller kalabilir mi? 🧐\n\n🏨 Kamu tesisleri sadece personele değil, sivil vatandaşlara da hizmet veriyor.\n📅 Fiyatlar tesislerin resmi duyurularına göre anlık kontrol ediliyor.\n📍 81 ildeki öğretmenevi, polisevi ve sosyal tesisler tek ekranda.\n\n👉 Takip et, yorumlara \"ROTALINK\" yaz, uygulama linkini DM'den gönderelim! 📩\n📌 Kaydet, gezmeyi seven arkadaşını etiketle!\n\n#keşfet #tatil #otel #gezi #konaklama",
+    "kaynaklar": [
+     "https://rotalink.com.tr"
+    ],
+    "emin_olunmayan": []
+   },
+   "file": "media/d4.jpg",
+   "msg_id": 122,
+   "status": "taslak"
   }
  },
- "next_draft": 4,
+ "next_draft": 5,
  "history": {
   "2026-12-16": {
    "own": 46268,
