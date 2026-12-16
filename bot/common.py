@@ -203,5 +203,44 @@ def publish(media_url, caption, kind):
         return ""
 
 
+def _wait_ready(cid):
+    for _ in range(60):  # en fazla ~5 dk
+        s = graph_get(cid, {"fields": "status_code"}).get("status_code")
+        if s == "FINISHED":
+            return
+        if s in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram medyayı işleyemedi ({s})")
+        time.sleep(5)
+
+
+def publish_carousel(media_urls, caption):
+    """Kaydırmalı gönderi (2-20 görsel). Paylaşılan gönderinin linkini döndürür."""
+    kids = []
+    for u in media_urls:
+        c = graph_post(f"{IG_USER_ID}/media", {"image_url": u, "is_carousel_item": "true"})
+        _wait_ready(c["id"])
+        kids.append(c["id"])
+    c = graph_post(f"{IG_USER_ID}/media", {"media_type": "CAROUSEL", "children": ",".join(kids), "caption": caption})
+    _wait_ready(c["id"])
+    pub = graph_post(f"{IG_USER_ID}/media_publish", {"creation_id": c["id"]})
+    try:
+        return graph_get(pub["id"], {"fields": "permalink"}).get("permalink", "")
+    except Exception:
+        return ""
+
+
+def send_album(paths, caption=""):
+    """Telegram'a albüm olarak (en fazla 10) önizleme gönderir."""
+    media, files = [], {}
+    for i, pth in enumerate(paths[:10]):
+        files[f"f{i}"] = open(pth, "rb")
+        media.append({"type": "photo", "media": f"attach://f{i}", **({"caption": caption[:1000]} if i == 0 and caption else {})})
+    try:
+        return tg("sendMediaGroup", {"chat_id": TG_CHAT_ID, "media": json.dumps(media)}, files=files, timeout=180)
+    finally:
+        for f in files.values():
+            f.close()
+
+
 def raw_url(rel_path):
     return f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{rel_path}"

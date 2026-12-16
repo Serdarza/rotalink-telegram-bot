@@ -182,6 +182,79 @@ def make_spec(request_text, kind, previous=None):
     found = []
     spec = parse_json(llm(system, user, web=True, max_tokens=8000, sources=found))
     spec["tur"] = kind
+    spec["gonderi_metni"] = fix_hashtags(spec.get("gonderi_metni", ""))
+    if found and not spec.get("kaynaklar"):
+        spec["kaynaklar"] = list(dict.fromkeys(found))[:6]
+    return spec
+
+
+# ---------------- kaydırmalı gönderi (carousel) ----------------
+POPULER = ["#keşfet", "#tatil", "#seyahat", "#gezi", "#otel", "#türkiye"]
+
+
+def fix_hashtags(text, n=5):
+    """Açıklamadaki etiketleri temizleyip TAM n kısa popüler etiket koyar; #keşfet her zaman ilk sırada."""
+    tags = re.findall(r"#[\wçğıöşüÇĞİÖŞÜ]+", text or "")
+    body = re.sub(r"(?:\s*#[\wçğıöşüÇĞİÖŞÜ]+)+\s*$", "", (text or "").rstrip()).rstrip()
+    body = re.sub(r"\n?^\s*(?:#[\wçğıöşüÇĞİÖŞÜ]+\s*)+$", "", body, flags=re.M).rstrip()
+    out = ["#keşfet"]
+    for t in tags + POPULER:
+        t = t.lower().replace("İ", "i")
+        if t in ("#kesfet", "#explore") or len(t) > 13 or t in out:
+            continue
+        out.append(t)
+        if len(out) == n:
+            break
+    return body + "\n\n" + " ".join(out)
+
+
+def carousel_rules(n):
+    k = max(n - 2, 1)
+    return f"""Sadece şu JSON'u döndür (kaydırmalı Instagram gönderisi, {n} görsel: kapak + {k} bilgi slaytı + kapanış):
+{{
+ "ust": "kırmızı bağlam bandı, BÜYÜK HARF, ≤24 karakter (ör. KIZILCAHAMAM'DA)",
+ "hook": ["sarı ana hook 1. satır ≤12 karakter", "2. satır ≤12 karakter (opsiyonel)"],
+ "alt": "kırmızı alt bant: tek fiyat (KİME ait olduğunu yaz, ör. SİVİL 1.600 TL'DEN!) veya karşıtlık, ≤24 karakter",
+ "kapak_not": "kapakta merak cümlesi ≤32 karakter (ör. Kaydır, hepsini anlattık 👉)",
+ "slaytlar": [TAM {k} adet {{"emoji": "tek emoji", "baslik": "≤28 karakter", "metin": "1-2 kısa cümle, ≤110 karakter, somut bilgi", "deger": "≤9 karakter veya boş"}}],
+ "dm_kutusu": ["📲 TÜM ODA FİYATLARI İÇİN", "UYGULAMA LİNKİ DM'DE!"],
+ "gonderi_metni": "açıklamalı Instagram metni (kurallar aşağıda)",
+ "kaynaklar": ["url"],
+ "emin_olunmayan": ["doğrulanamayan bilgiler"]
+}}
+Kurallar:
+- Her bilgi slaytı TEK bir bilgi anlatır; slaytlar birbirini tekrar etmez; en ilginç bilgi ilk slaytta.
+- Görsellerde EN FAZLA 1 fiyat geçer (kapakta veya bir slaytta); kime ait olduğunu yaz, varsayılan SİVİL. Kendin
+  bölme/çarpma yapıp "kişi başı" fiyat türetme. Detay fiyatlar Rotalink uygulamasında denir.
+- Rakam uydurma. Verilen Rotalink verisini kullan; internet araman yoksa YALNIZCA verilen veriyi ve istekteki rakip
+  açıklamasını kullan. Bunlarda olmayan telefon, fiyat, saat, mesafe bilgilerini yazma, "emin_olunmayan"a yaz.
+- Yorum anahtar kelimesi DAİMA "ROTALINK". DM'de sadece uygulama linki gider.
+- gonderi_metni (açıklamalı, okunaklı):
+  1. satır: emojili merak hook'u (kapaktaki hook'u kelimesi kelimesine tekrarlama)
+  boş satır, sonra her bilgi slaytı için bir satır: "1️⃣ ...", "2️⃣ ..." (kısa açıklama)
+  boş satır, "👉 Takip et, yorumlara \\"ROTALINK\\" yaz, uygulama linkini DM'den gönderelim! 📩"
+  "📌 Kaydet, gezmeyi seven arkadaşını etiketle!"
+  son satır: TAM 5 hashtag, kısa, tek kelime, en popüler: #keşfet mutlaka; ör. #keşfet #tatil #seyahat #gezi #otel
+  (konuya uygun kısa bir il etiketi kullanabilirsin, ör. #ankara). Uzun/birleşik etiket yok."""
+
+
+def make_carousel_spec(request_text, n, previous=None):
+    system = BRAND + "\nSen Rotalink'in sosyal medya tasarımcısı ve araştırmacısısın.\n" + carousel_rules(n)
+    ctx = rotalink_context(request_text + " " + json.dumps(previous or {}, ensure_ascii=False))
+    user = f"İstek: {request_text}\nKaydırmalı gönderi, toplam {n} görsel.\n"
+    if ctx:
+        user += f"\nRotalink veritabanı (güncel 2026 fiyatlar, öncelikli kaynak):\n{ctx}\n"
+    if previous:
+        user += ("\nBu önceki tasarımı isteğe göre düzelt, istenmeyen yerleri aynen koru:\n"
+                 + json.dumps(previous, ensure_ascii=False))
+    found = []
+    spec = parse_json(llm(system, user, web=True, max_tokens=9000, sources=found))
+    k = max(n - 2, 1)
+    spec["slaytlar"] = (spec.get("slaytlar") or [])[:k]
+    if not spec["slaytlar"]:
+        raise RuntimeError("Yapay zekâ bilgi slaytı üretmedi")
+    spec["tur"] = "carousel"
+    spec["gonderi_metni"] = fix_hashtags(spec.get("gonderi_metni", ""))
     if found and not spec.get("kaynaklar"):
         spec["kaynaklar"] = list(dict.fromkeys(found))[:6]
     return spec

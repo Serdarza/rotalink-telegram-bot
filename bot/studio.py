@@ -14,9 +14,19 @@ def ask_kind(st, mid):
     card = (st.get("cards") or {}).get(mid)
     if not card:
         return send("Bu kartın bilgisi bulunamadı (çok eski olabilir). 🔎 ile listeyi yenile.")
-    send(f"✍️ @{card['sayfa']} gönderisinden Rotalink içeriği. Hangi formatta?",
-         buttons=[[{"text": "🖼 Görsel", "callback_data": f"gi:{mid}"},
-                   {"text": "🎬 Reels (10 sn)", "callback_data": f"gr:{mid}"}]])
+    send(f"✍️ @{card['sayfa']} gönderisinden Rotalink içeriği. Gönderi mi, Reels mi?",
+         buttons=[[{"text": "🖼 Gönderi (kaydırmalı)", "callback_data": f"gc:{mid}"},
+                   {"text": "🎬 Reels (10 sn)", "callback_data": f"gr:{mid}"}],
+                  [{"text": "🖼 Tek görsel", "callback_data": f"gi:{mid}"}]])
+
+
+SAYILAR = (3, 4, 5, 6, 8, 10)
+
+
+def ask_count(st, mid):
+    send("🖼 Gönderi kaç görsel olsun? (1. kapak, son görsel yorum/DM çağrısı, aradakiler birer bilgi)",
+         buttons=[[{"text": f"{n} görsel", "callback_data": f"gn{n}:{mid}"} for n in SAYILAR[:3]],
+                  [{"text": f"{n} görsel", "callback_data": f"gn{n}:{mid}"} for n in SAYILAR[3:]]])
 
 
 def create(st, kind, mid=None, text=None, revise_of=None):

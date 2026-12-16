@@ -10,8 +10,9 @@ import extras
 import insights
 import queue_pub
 import studio
-from ai import make_spec
-from common import (AI_KEY, MEDIA_DIR, ROOT, TG_CHAT_ID, load_state, publish, raw_url, save_state,
+from ai import make_carousel_spec, make_spec
+from common import (AI_KEY, MEDIA_DIR, ROOT, TG_CHAT_ID, load_state, publish, publish_carousel, raw_url, save_state,
+    send_album,
                     send, send_file, tg)
 from render import png_to_jpg, png_to_reels, render_png
 from scan import scan
@@ -117,6 +118,37 @@ def produce(st, request_text, kind, previous=None, prev_id=None):
         st["drafts"][prev_id]["status"] = "yenilendi"
 
 
+def produce_carousel(st, request_text, n, previous=None, prev_id=None):
+    send(f"⏳ {n} görsellik kaydırmalı gönderi hazırlanıyor… 1-3 dk.")
+    ensure_render_tools()
+    from carousel import render_carousel
+    spec = make_carousel_spec(request_text, n, previous)
+    did = str(st.get("next_draft", 1))
+    st["next_draft"] = int(did) + 1
+    paths = render_carousel(spec, MEDIA_DIR, f"d{did}")
+    send_album(paths)
+    msg = send(f"🖼 Taslak #{did} · {len(paths)} görsel, kaydırmalı gönderi\n"
+               "✏️ Düzeltmek için bu mesaja YANIT yaz (ör. «3. görselde saati 15:00 yap»).",
+               buttons=[[{"text": "✅ Paylaş", "callback_data": f"pub:{did}"},
+                         {"text": "❌ İptal", "callback_data": f"del:{did}"}]])
+    send(caption_of(spec))
+    notes = spec.get("emin_olunmayan") or []
+    src = spec.get("kaynaklar") or []
+    if notes or src:
+        send("ℹ️ Emin olunmayan: " + ("; ".join(notes) or "yok") + "\n📚 Kaynaklar:\n" + "\n".join(src[:6]))
+    files = [pp.relative_to(ROOT).as_posix() for pp in paths]
+    st["drafts"][did] = {"kind": "carousel", "n": n, "request": request_text, "spec": spec, "file": files[0],
+                         "files": files, "msg_id": (msg or {}).get("message_id"), "status": "taslak"}
+    if prev_id and prev_id in st["drafts"]:
+        old = st["drafts"][prev_id]
+        old["status"] = "yenilendi"
+        for f in old.get("files") or []:
+            (ROOT / f).unlink(missing_ok=True)
+
+
+COUNT_RE = re.compile(r"\b(\d{1,2})\s*(?:görsel|gorsel|resim|slayt|sayfa|fotoğraf|foto)", re.I)
+
+
 def handle_text(st, text, reply_to_id):
     t = text.strip()
     low = t.lower()
@@ -155,8 +187,11 @@ def handle_text(st, text, reply_to_id):
         return insights.weekly_report(st)
     if cmd == "iste":
         st["await"] = "istek"
-        return send("✍️ Ne hazırlayayım? Konuyu yaz. Başına «reels» yazarsan video olur.\n"
-                    "Örn: «Ankara'da sivilin kalabileceği uygun bir tesis» · «reels İzmir'de denize yakın öğretmenevi»")
+        return send("✍️ Ne hazırlayayım? Konuyu yaz.\n"
+                    "• «5 görsel …» yazarsan kaydırmalı gönderi (3-10 görsel)\n"
+                    "• «reels …» yazarsan 10 sn Reels\n"
+                    "• ikisi de yoksa tek görsel\n"
+                    "Örn: «5 görsel Kızılcahamam öğretmenevi» · «reels İzmir'de denize yakın öğretmenevi»")
     if cmd == "fiyat":
         send("💰 Rotalink fiyat verisini kontrol ediyorum…")
         return extras.price_changes(manual=True)
@@ -194,6 +229,8 @@ def handle_text(st, text, reply_to_id):
     # Önizlemeye yanıt = düzeltme
     for did, d in st["drafts"].items():
         if reply_to_id and d.get("msg_id") == reply_to_id and d["status"] == "taslak":
+            if d["kind"] == "carousel":
+                return produce_carousel(st, d["request"] + "\nDÜZELTME: " + t, d.get("n", 5), d["spec"], did)
             return produce(st, d["request"] + "\nDÜZELTME: " + t, d["kind"], d["spec"], did)
 
     kind = "reels" if re.search(r"\breels\b", low) else "gorsel"
@@ -203,6 +240,10 @@ def handle_text(st, text, reply_to_id):
         if not re.search(r"\b(reels|görsel|gorsel)\b", low):
             kind = idea.get("tur", "gorsel")
         return produce(st, idea.get("uret_metni") or idea["baslik"], kind)
+    m = COUNT_RE.search(t)
+    if kind != "reels" and (m or re.search(r"kaydırmalı|carousel|gönderi", low)):
+        n = min(max(int(m.group(1)) if m else 5, 3), 10)
+        return produce_carousel(st, t, n)
     return produce(st, t, kind)
 
 
@@ -212,6 +253,15 @@ def handle_callback(st, cb):
     action, did = data.split(":", 1)
     if action == "gen":
         return studio.ask_kind(st, did)
+    if action == "gc":
+        return studio.ask_count(st, did)
+    if action.startswith("gn") and action[2:].isdigit():
+        card = (st.get("cards") or {}).get(did)
+        if not card:
+            return send("Bu kartın bilgisi bulunamadı (çok eski olabilir). 🔎 ile listeyi yenile.")
+        if not AI_KEY:
+            return send("Kaydırmalı gönderi için Gemini anahtarı gerekli (GEMINI_API_KEY).")
+        return produce_carousel(st, card_request(card), int(action[2:]))
     if action in ("gi", "gr"):
         kind = "reels" if action == "gr" else "gorsel"
         if AI_KEY:
@@ -237,15 +287,21 @@ def handle_callback(st, cb):
         st.setdefault("queue", []).append(item)
         d["status"] = "kuyrukta"
         return queue_pub.schedule(st, "qbest", item["id"])
+    files = d.get("files") or [d["file"]]
     if action == "del":
         d["status"] = "iptal"
-        (ROOT / d["file"]).unlink(missing_ok=True)
+        for f in files:
+            (ROOT / f).unlink(missing_ok=True)
         return send(f"🗑 Taslak #{did} iptal edildi.")
     send(f"🚀 Taslak #{did} Instagram'a gönderiliyor…")
-    link = publish(raw_url(d["file"]), caption_of(d["spec"]), "reels" if d["kind"] == "reels" else "image")
+    if d["kind"] == "carousel":
+        link = publish_carousel([raw_url(f) for f in files], caption_of(d["spec"]))
+    else:
+        link = publish(raw_url(d["file"]), caption_of(d["spec"]), "reels" if d["kind"] == "reels" else "image")
     d["status"] = "paylasildi"
     d["link"] = link
-    (ROOT / d["file"]).unlink(missing_ok=True)
+    for f in files:
+        (ROOT / f).unlink(missing_ok=True)
     send(f"✅ Paylaşıldı! {link}\n📩 DM otomasyonu: anahtar kelime ROTALINK")
 
 
