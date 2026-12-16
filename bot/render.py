@@ -1,4 +1,10 @@
-"""Tasarım planından (spec) 1080x1920 Rotalink görseli ve 10 sn Reels üretir."""
+"""Tasarım planından (spec) Rotalink görseli üretir.
+
+Boyutlar (Instagram): Reels 1080x1920 (9:16) · gönderi/tek görsel 1080x1350 (4:5).
+"""
+
+SIZES = {"reels": (1080, 1920), "post": (1080, 1350)}
+
 import html
 import subprocess
 import sys
@@ -63,7 +69,7 @@ background:linear-gradient(180deg,#1b2456 0%,#4b3478 26%,#c9605d 52%,#f0a04a 66%
  padding:5px 26px;border-radius:30px}
 """
 
-BG = """<svg class="bg" viewBox="0 0 1080 1920"><circle cx="820" cy="1010" r="160" fill="#ffd36b" opacity=".45"/>
+BG = """<svg class="bg" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMax slice"><circle cx="820" cy="1010" r="160" fill="#ffd36b" opacity=".45"/>
 <g fill="#2a2350" opacity=".5"><rect x="0" y="1060" width="120" height="700"/><rect x="130" y="990" width="90" height="770"/>
 <rect x="900" y="1010" width="80" height="750"/><rect x="990" y="1070" width="90" height="690"/>
 <path d="M400 1110 Q540 940 680 1110 Z"/><rect x="390" y="1105" width="300" height="655"/>
@@ -75,8 +81,9 @@ FIT_JS = """
 document.fonts.ready.then(()=>{
 const R=document.documentElement.style, page=document.querySelector('.page');
 const L=document.querySelector('.list');
-const need=()=>[...L.children].reduce((a,c)=>a+c.getBoundingClientRect().height,0)+14*Math.max(L.children.length-1,0);
-const over=()=>page.scrollHeight>page.clientHeight+2||need()>L.clientHeight+1;
+const G=parseFloat(getComputedStyle(L).rowGap)||0;
+const need=()=>[...L.children].reduce((a,c)=>a+c.getBoundingClientRect().height,0)+G*Math.max(L.children.length-1,0);
+const over=()=>page.scrollHeight>page.clientHeight+2||need()>L.clientHeight+3;
 // 1) Yükseklik: kartları (sonra hook'u) sayfaya sığana kadar orantılı küçült
 let k=1, hk=1;
 while(over()&&hk>0.84){hk-=0.03;R.setProperty('--hk',hk);}
@@ -96,7 +103,21 @@ def esc(x):
     return html.escape(str(x or ""))
 
 
-def build_html(spec):
+# Gönderi (4:5): Instagram alt arayüzü yok → alt boşluk küçük, yorum kutusu yok, yazılar biraz daha sıkı
+POST_CSS = """
+body{height:1350px}.bg{height:1350px}
+.page{bottom:118px;padding-top:30px}
+.foot{height:118px;padding-top:14px;background:linear-gradient(180deg,rgba(15,21,53,0) 0%,#0f1535 40%)}
+.foot .n{font-size:58px}
+#b2{font-size:calc(96px*var(--hk))}
+.input{display:none}
+.bottom{gap:16px;margin-top:18px}
+.pill{margin-top:20px}
+.list{margin-top:14px;gap:12px}
+"""
+
+
+def build_html(spec, size="reels"):
     hook = [h for h in (spec.get("hook") or [])[:2] if h]
     cards = (spec.get("kartlar") or [])[:5]
     vurgu = spec.get("vurgu") or ""
@@ -110,7 +131,7 @@ def build_html(spec):
     css = (CSS.replace("{mont}", (FONTS / "Montserrat.ttf").as_uri())
            .replace("{pop6}", (FONTS / "Poppins-SemiBold.ttf").as_uri())
            .replace("{pop7}", (FONTS / "Poppins-Bold.ttf").as_uri()))
-    return f"""<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><style>{css}</style></head><body>{BG}
+    return f"""<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><style>{css}{POST_CSS if size == "post" else ""}</style></head><body>{BG}
 <div class="page">
  <div class="band red" id="b1">{esc(spec.get("ust"))}</div>
  <div class="band yel" id="b2">{"<br>".join(esc(h) for h in hook)}</div>
@@ -129,16 +150,17 @@ def build_html(spec):
 <script>{FIT_JS}</script></body></html>"""
 
 
-def render_png(spec, out_png):
+def render_png(spec, out_png, size="reels"):
+    w, h = SIZES[size]
     from playwright.sync_api import sync_playwright
     out_png = Path(out_png)
     html_path = out_png.with_suffix(".html")
-    html_path.write_text(build_html(spec), encoding="utf-8")
+    html_path.write_text(build_html(spec, size), encoding="utf-8")
     with sync_playwright() as p:
         import os
         exe = os.environ.get("CHROME_PATH") or ("/usr/bin/google-chrome" if Path("/usr/bin/google-chrome").exists() else None)
         b = p.chromium.launch(executable_path=exe) if exe else p.chromium.launch()
-        pg = b.new_page(viewport={"width": 1080, "height": 1920})
+        pg = b.new_page(viewport={"width": w, "height": h})
         pg.goto(html_path.resolve().as_uri())
         pg.wait_for_timeout(300)
         pg.wait_for_function("document.body.dataset.ok=='1'", timeout=15000)

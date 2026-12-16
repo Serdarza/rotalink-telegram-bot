@@ -25,9 +25,9 @@ spec = json.loads(Path(sys.argv[3]).read_text(encoding="utf-8"))
 media = ROOT / "media"
 media.mkdir(exist_ok=True)
 if "--preview" in sys.argv:
-    print(render_png(spec, media / f"r{rid}_preview.png"))
+    print(render_png(spec, media / f"r{rid}_preview.png", "reels" if kind == "reels" else "post"))
     sys.exit(0)
-png = render_png(spec, media / f"r{rid}.png")
+png = render_png(spec, media / f"r{rid}.png", "reels" if kind == "reels" else "post")
 # Reels = aynı görsel, 10 sn sabit video
 final = png_to_reels(png, media / f"r{rid}.mp4") if kind == "reels" else png_to_jpg(png, media / f"r{rid}.jpg")
 png.unlink()

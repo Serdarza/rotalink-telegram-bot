@@ -96,7 +96,7 @@ def produce(st, request_text, kind, previous=None, prev_id=None):
     did = str(st.get("next_draft", 1))
     st["next_draft"] = int(did) + 1
     MEDIA_DIR.mkdir(exist_ok=True)
-    png = render_png(spec, MEDIA_DIR / f"d{did}.png")
+    png = render_png(spec, MEDIA_DIR / f"d{did}.png", "reels" if kind == "reels" else "post")
     if kind == "reels":  # aynı görsel, 10 sn sabit video
         media = png_to_reels(png, MEDIA_DIR / f"d{did}.mp4")
     else:

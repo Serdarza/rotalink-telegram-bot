@@ -58,7 +58,9 @@ def gemini(system, user, web=False, max_tokens=8000, _sources=None):
             "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.7}}
     if web:
         body["tools"] = [{"google_search": {}}]
-    for attempt in range(4):
+    yedek = [m for m in ("gemini-flash-latest", "gemini-3.5-flash", "gemini-3-flash-preview",
+                         "gemini-flash-lite-latest") if m != model]
+    for attempt in range(8):
         r = requests.post(f"{GEMINI}/models/{model}:generateContent", json=body, timeout=600,
                           headers={"x-goog-api-key": GEMINI_KEY, "content-type": "application/json"})
         js = r.json()
@@ -74,6 +76,19 @@ def gemini(system, user, web=False, max_tokens=8000, _sources=None):
             _no_search = True
             body.pop("tools", None)  # arama kotası/desteği yoksa aramasız dene
             web = False
+            continue
+        if r.status_code in (500, 502, 503, 504) or "high demand" in msg.lower() or "overloaded" in msg.lower():
+            # Google tarafında anlık yoğunluk: biraz bekle, sonra başka Flash modeline geç
+            import time
+            time.sleep(6 * (attempt + 1))
+            if attempt >= 1 and yedek:
+                model = yedek.pop(0)
+                print("Gemini yoğun, yedek model:", model)
+            if attempt < 7:
+                continue
+            raise RuntimeError("Gemini şu an çok yoğun (Google tarafı). 1-2 dk sonra tekrar dene.")
+        if r.status_code == 404 and yedek and attempt > 0:
+            model = yedek.pop(0)
             continue
         if r.status_code == 429 and attempt < 3:
             import time
