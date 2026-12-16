@@ -31,7 +31,10 @@ def claude(system, user, web=False, max_tokens=4000):
 
 GEMINI = "https://generativelanguage.googleapis.com/v1beta"
 _gemini_model = None
-_no_search = False  # ücretsiz katmanda Google Arama kotası yoksa bir kez denenir, sonra kapatılır
+# Ücretsiz katmanda Google Arama kotası yok (her deneme boşa 1 istek harcar) → varsayılan KAPALI.
+# Ücretli plana geçilirse GitHub değişkeni GEMINI_SEARCH=1 ile açılabilir.
+import os as _os
+_no_search = _os.environ.get("GEMINI_SEARCH") != "1"
 
 
 def _pick_gemini_model():
@@ -49,9 +52,9 @@ def _pick_gemini_model():
     raise RuntimeError("Gemini anahtarıyla kullanılabilen model bulunamadı: " + str(r.get("error", ""))[:200])
 
 
-def gemini(system, user, web=False, max_tokens=8000, _sources=None):
+def gemini(system, user, web=False, max_tokens=8000, _sources=None, model=None):
     global _gemini_model, _no_search
-    model = _gemini_model or GEMINI_MODEL
+    model = model or _gemini_model or GEMINI_MODEL
     web = web and not _no_search
     body = {"systemInstruction": {"parts": [{"text": system}]},
             "contents": [{"role": "user", "parts": [{"text": user}]}],
@@ -114,9 +117,10 @@ def gemini(system, user, web=False, max_tokens=8000, _sources=None):
     return text
 
 
-def llm(system, user, web=False, max_tokens=6000, sources=None):
-    if GEMINI_KEY:
-        return gemini(system, user, web=web, max_tokens=max_tokens, _sources=sources)
+def llm(system, user, web=False, max_tokens=6000, sources=None, light=False):
+    if GEMINI_KEY:  # light: küçük işler ayrı kotası olan hafif modelle
+        return gemini(system, user, web=web, max_tokens=max_tokens, _sources=sources,
+                      model="gemini-flash-lite-latest" if light else None)
     return claude(system, user, web=web, max_tokens=max_tokens)
 
 
@@ -178,7 +182,7 @@ def generate_with_facilities(system, request_text, user, previous, max_tokens):
         ctx, iller = tesisler.context(probe)
         if not iller:  # istekte il adı yok → hangi illerle ilgili olduğunu yapay zekâya sor
             raw = llm("Sadece JSON dizi döndür: isteğin ilgili olduğu Türkiye il adları (en fazla 6), ör. [\"Erzurum\"]. "
-                      "Genel bir istekse en uygun 3-6 ili seç.", request_text, max_tokens=300)
+                      "Genel bir istekse en uygun 3-6 ili seç.", request_text, max_tokens=300, light=True)
             iller = [i for i in json.loads(re.search(r"\[.*\]", raw, re.S).group(0)) if isinstance(i, str)][:6]
             ctx, iller = tesisler.context(probe, iller)
     except Exception as e:
@@ -191,7 +195,7 @@ def generate_with_facilities(system, request_text, user, previous, max_tokens):
     else:
         user += "\nRotalink tesis listesi: BOŞ. Bu yüzden hiçbir tesis adı yazma.\n"
     found, bad = [], []
-    for attempt in range(3):
+    for attempt in range(2):
         extra = ""
         if bad:
             extra = ("\n\nÖNCEKİ CEVABIN REDDEDİLDİ: şu tesisler Rotalink listesinde yok ya da kapalı/yıkık: "
