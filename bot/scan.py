@@ -26,7 +26,7 @@ def scan(st):
             if ts >= since and m.get("like_count") is not None:
                 recent.append(m)
         recent.sort(key=lambda m: m["like_count"], reverse=True)
-        for m in recent[:3]:
+        for m in recent[:5]:
             top.append({"sayfa": u, "takipci": followers, "begeni": m["like_count"],
                         "yorum": m.get("comments_count"), "tur": m.get("media_product_type") or m.get("media_type"),
                         "aciklama": (m.get("caption") or "")[:400], "link": m["permalink"]})
