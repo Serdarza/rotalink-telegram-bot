@@ -81,16 +81,15 @@ def check_viral(st, quiet=True):
             if age > 72 or m["id"] in seen:
                 continue
             if m["like_count"] >= max(3 * med, 150):
-                kat = m["like_count"] / med if med else 0
-                konu = " ".join((m.get("caption") or "").split())[:120]
-                alerts.append(f"🔥 VİRAL: @{u} · {int(age)} saat önce\n"
-                              f"❤️ {fmt_n(m['like_count'])} (normalinin {kat:.1f} katı) · 💬 {fmt_n(m.get('comments_count'))}\n"
-                              f"📝 {konu}\n🔗 {m['permalink']}")
+                alerts.append({**m, "sayfa": u, "kat": m["like_count"] / med if med else 0})
                 seen.add(m["id"])
     st["viral_seen"] = list(seen)[-400:]
     if alerts:
-        send("🚨 Trend yakalandı! Soğumadan Rotalink versiyonunu paylaş:\n\n" + "\n\n".join(alerts)
-             + "\n\n👉 Linki Claude'a at: «bunu Rotalink için hazırla».")
+        from cards import send_card
+        send(f"🚨 TREND YAKALANDI! {len(alerts)} gönderi normalinin 3 katından fazla tuttu. "
+             "Soğumadan Rotalink versiyonunu paylaş — kartı Claude'a ilet:")
+        for a in alerts:
+            send_card(a, prefix="🔥 VİRAL")
     elif not quiet:
         send("✅ Şu an rakiplerde normalin 3 katını aşan viral gönderi yok.")
     if errors and not quiet:

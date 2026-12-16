@@ -88,7 +88,7 @@ def discover(username, limit=50):
     """Herkese açık işletme/içerik üretici hesabının son gönderileri (Business Discovery)."""
     fields = (f"business_discovery.username({username})"
               f"{{username,followers_count,media.limit({limit})"
-              "{caption,like_count,comments_count,timestamp,permalink,media_type,media_product_type}}")
+              "{caption,like_count,comments_count,timestamp,permalink,media_type,media_product_type,thumbnail_url,media_url}}")
     js = graph_get(IG_USER_ID, {"fields": fields})
     bd = js["business_discovery"]
     return bd.get("followers_count"), bd.get("media", {}).get("data", [])

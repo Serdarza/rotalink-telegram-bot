@@ -2,10 +2,11 @@
 import datetime as dt
 
 from ai import ideas_from_posts
-from common import ANTHROPIC_KEY, discover, load_state, save_state, send
+from cards import comment_keyword, is_ad, send_card
+from common import ANTHROPIC_KEY, discover, fmt_n, load_state, save_state, send
 
 
-def scan(st):
+def scan(st, n=10):
     pages = st.get("pages") or []
     if not pages:
         send("📭 Takip listesi boş. Sayfa eklemek için: /ekle kullaniciadi")
@@ -27,7 +28,7 @@ def scan(st):
                 recent.append(m)
         recent.sort(key=lambda m: m["like_count"], reverse=True)
         for m in recent[:5]:
-            top.append({"sayfa": u, "takipci": followers, "begeni": m["like_count"],
+            top.append({**m, "sayfa": u, "takipci": followers, "begeni": m["like_count"],
                         "yorum": m.get("comments_count"), "tur": m.get("media_product_type") or m.get("media_type"),
                         "aciklama": (m.get("caption") or "")[:400], "link": m["permalink"]})
     top.sort(key=lambda x: x["begeni"], reverse=True)
@@ -36,13 +37,17 @@ def scan(st):
         send("⚠️ Son 30 günde beğeni sayısı okunabilen gönderi bulunamadı.\n" + "\n".join(errors))
         return
 
-    lines = ["🔥 Rakiplerin son 30 günde en çok beğeni alanları:"]
-    for i, p in enumerate(top[:10], 1):
-        konu = " ".join((p["aciklama"] or "").split())[:90]
-        lines.append(f"\n{i}) ❤️ {p['begeni']:,} · 💬 {p['yorum'] or 0} · @{p['sayfa']} · {p['tur']}".replace(",", ".")
-                     + f"\n📝 {konu}\n🔗 {p['link']}")
-    lines.append("\n👉 Beğendiğinin linkini Claude'a at: «bunu Rotalink için hazırla».")
-    send("\n".join(lines))
+    shown = top[:n]
+    ads = sum(1 for p in shown if is_ad(p.get("caption")))
+    kws = sorted({k for p in shown if (k := comment_keyword(p.get("caption")))})
+    summary = [f"🔥 RAKİPLERİN SON 30 GÜNDE EN ÇOK BEĞENİLEN {len(shown)} GÖNDERİSİ",
+               f"🏷 Reklamlı (ücretli iş birliği): {ads} / {len(shown)}"]
+    if kws:
+        summary.append("🔑 Kullandıkları yorum kelimeleri: " + ", ".join(kws))
+    summary.append("\n👇 Her kartta kapak, tam açıklama ve link var. Beğendiğini Claude'a İLET, özgün Rotalink halini hazırlasın.")
+    send("\n".join(summary))
+    for i, p in enumerate(shown, 1):
+        send_card(p, rank=i)
     if not ANTHROPIC_KEY:
         if errors:
             send("⚠️ Okunamayan sayfalar (kişisel hesap veya kullanıcı adı hatalı olabilir):\n" + "\n".join(errors))
