@@ -1,5 +1,5 @@
 {
- "offset": 97206316,
+ "offset": 97206317,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -1913,7 +1913,7 @@
   "Kayseri Öğretmenevi"
  ],
  "mail": {
-  "aktif": false,
+  "aktif": true,
   "gonderilen": {},
   "istemeyen": [],
   "hatali": {},
