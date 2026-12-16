@@ -31,6 +31,7 @@ def claude(system, user, web=False, max_tokens=4000):
 
 GEMINI = "https://generativelanguage.googleapis.com/v1beta"
 _gemini_model = None
+_no_search = False  # ücretsiz katmanda Google Arama kotası yoksa bir kez denenir, sonra kapatılır
 
 
 def _pick_gemini_model():
@@ -49,8 +50,9 @@ def _pick_gemini_model():
 
 
 def gemini(system, user, web=False, max_tokens=8000, _sources=None):
-    global _gemini_model
+    global _gemini_model, _no_search
     model = _gemini_model or GEMINI_MODEL
+    web = web and not _no_search
     body = {"systemInstruction": {"parts": [{"text": system}]},
             "contents": [{"role": "user", "parts": [{"text": user}]}],
             "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.7}}
@@ -67,7 +69,9 @@ def gemini(system, user, web=False, max_tokens=8000, _sources=None):
         if r.status_code == 404 and attempt == 0:  # model adı bu hesapta yok → uygun olanı bul
             model = _gemini_model = _pick_gemini_model()
             continue
-        if web and ("search" in msg.lower() or "grounding" in msg.lower() or "tool" in msg.lower()):
+        if web and (r.status_code == 429 or "search" in msg.lower() or "grounding" in msg.lower()
+                    or "tool" in msg.lower()):
+            _no_search = True
             body.pop("tools", None)  # arama kotası/desteği yoksa aramasız dene
             web = False
             continue
@@ -153,7 +157,12 @@ SPEC_RULES = """Sadece şu JSON'u döndür:
 Kurallar:
 - 3 ile 5 kart. Bilgiler kısa, somut, merak uyandıran.
 - Görselde EN FAZLA 1 fiyat olur; detay fiyatlar Rotalink uygulamasında denir.
+- Fiyat yazarsan KİME ait olduğunu belirt (ör. "SİVİL 1.600 TL'DEN"). Varsayılan olarak SİVİL fiyatı kullan; öğretmen
+  ya da kamu fiyatını genel fiyat gibi gösterme. Kendin bölme/çarpma yapıp "kişi başı" fiyat türetme; veride ne
+  yazıyorsa onu yaz. Emin değilsen fiyat yerine fiyatsız bir karşıtlık kullan.
 - Rakam uydurma. Önce verilen Rotalink verisini kullan, yoksa resmi kaynaklarda ara; bulunamayanı yazma.
+- İnternet araman yoksa YALNIZCA verilen Rotalink verisini ve istekteki rakip açıklamasını kullan. Bunlarda olmayan
+  telefon, fiyat, saat, mesafe gibi bilgileri ASLA uydurma; görsele koyma, "emin_olunmayan"a yaz.
 - Kişi/hedef gösterme yok; yanıltıcı ifade yok.
 - Yorum anahtar kelimesi DAİMA "ROTALINK". DM'de sadece uygulama linki gider; DM'de bilgi vaat etme.
 - gonderi_metni: hook ilk satır (görseldeki hook'u kelimesi kelimesine tekrarlama), 2-4 kısa emojili bilgi satırı,
