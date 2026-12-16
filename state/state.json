@@ -1,5 +1,5 @@
 {
- "offset": 97206297,
+ "offset": 97206298,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -402,9 +402,58 @@
    "msg_id": 153,
    "status": "paylasildi",
    "link": "https://www.instagram.com/p/DhBqgFzjaYB/"
+  },
+  "8": {
+   "kind": "gorsel",
+   "request": "Rakip gönderisi (@kamusosyaltesislerirehberi, ❤️ 90):\nKayseri’de tarihi dokusuyla öne çıkan bir kamu misafirhanesi: Erciyes Üniversitesi Talas Konukevi 🏛️✨\n\n1888 yılında inşa edilen ve 2022 yılında tamamen yenilenen tesis, yılın 365 günü tüm kamu kurum personellerine konaklama hizmeti sunuyor.\n\n📌 Öne Çıkan Özellikler:\n\nKonum: Talas’ta; Erciyes Üniversitesi kampüsüne 7 dk, şehir merkezine 17 dk mesafede (toplu taşıma imkanı mevcut).\n\nKapasite: Yenilenen I. Blokta 15 oda (2 süit, 13 standart) ve 32 kişi kapasite.\n\nOlanaklar: TV, mini bar, çelik kasa, ücretsiz Wi-Fi, 24 saat sıcak su, çocuk oyun parkı, 20 araçlık otopark ve 24 saat güvenlik.\n\nKahvaltı: Tesis bünyesindeki Talas Restoran’da hizmet veriliyor.\n\n📍 Adres: Yukarı Talas Mah., Atatürk Blv. No:291, Talas/Kayseri\n📞 İletişim: 0 352 437 01 87\n\nKayseri’ye yolu düşecek arkadaşlarına göndermeyi ve lazım olur diye kaydetmeyi unutma! 💾✈️\n\nNot: Reklam değildir, bilgilendirme maksadıyla paylaşılmıştır.\n#kayseri #erciyesüniversitesi #kamusosyaltesislerirehberi ##talas\n\nBu gönderinin konusunu Rotalink için ÖZGÜN bir içeriğe çevir. Rakibin metnini ve tasarımını kopyalama; aynı konuyu Rotalink verisi ve kendi kurgunla anlat. Gönderi reklam/özel işletme ise aynı il veya bölgedeki uygun KAMU tesisleriyle benzer bir içerik kur.",
+   "spec": {
+    "tur": "gorsel",
+    "ust": "KAYSERİ TALAS'TA 🏛️",
+    "hook": [
+     "TARİHİ TAŞ",
+     "KONAKEVİ!"
+    ],
+    "alt": "TÜM KAMUYA AÇIK TESİS!",
+    "hap": "🏛️ ERCİYES ÜNİV. TALAS KONUKEVİ",
+    "kartlar": [
+     {
+      "baslik": "Tarihi Doku",
+      "alt": "🏛️ 1888 yapımı restore konak",
+      "deger": ""
+     },
+     {
+      "baslik": "Kapasite & Oda",
+      "alt": "🛏️ 15 oda ve 32 kişi kapasite",
+      "deger": ""
+     },
+     {
+      "baslik": "Konum & Ulaşım",
+      "alt": "📍 Kampüse 7 dk, merkeze 17 dk",
+      "deger": ""
+     },
+     {
+      "baslik": "Tesis Olanakları",
+      "alt": "🅿️ Otopark, Wi-Fi & park alanı",
+      "deger": ""
+     }
+    ],
+    "vurgu": "📞 REZERVASYON: 0352 437 01 87",
+    "dm_kutusu": [
+     "📲 TÜM ODA FİYATLARI İÇİN",
+     "UYGULAMA LİNKİ DM'DE!"
+    ],
+    "gonderi_metni": "Kayseri Talas'ta 1888 yılından günümüze uzanan tarihi dokusuyla öne çıkan kamu misafirhanesini keşfedin! 🏛️✨\n\n📍 Erciyes Üniversitesi Talas Konukevi, yenilenen binasında tüm kamu personeline yıl boyu konaklama hizmeti sunuyor.\n🛏️ 15 oda ve 32 yatak kapasitesinin yanı sıra çelik kasa, TV ve mini bar olanakları mevcut.\n☕ Tesis bünyesinde kahvaltı servisi, çocuk oyun parkı ve ücretsiz otopark yer alıyor.\n\n👉 Takip et, yorumlara \"ROTALINK\" yaz, uygulama linkini DM'den gönderelim! 📩\n📌 Kaydet, gezmeyi seven arkadaşını etiketle!\n\n#keşfet #kayseri #konukevi #oteller #tatil",
+    "kaynaklar": [],
+    "emin_olunmayan": [
+     "Konukevine ait güncel oda konaklama fiyat tarifesi listede yer almadığından tesisle teyit edilmelidir."
+    ]
+   },
+   "file": "media/d8.jpg",
+   "msg_id": 190,
+   "status": "taslak"
   }
  },
- "next_draft": 8,
+ "next_draft": 9,
  "history": {
   "2026-12-16": {
    "own": 46268,
