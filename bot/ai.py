@@ -90,12 +90,17 @@ def gemini(system, user, web=False, max_tokens=8000, _sources=None):
         if r.status_code == 404 and yedek and attempt > 0:
             model = yedek.pop(0)
             continue
+        if r.status_code == 429 and yedek and ("quota" in msg.lower() or "exceeded" in msg.lower()):
+            model = _gemini_model = yedek.pop(0)  # her modelin ücretsiz kotası ayrı → sıradakine geç
+            print("Gemini kotası doldu, yedek model:", model)
+            continue
         if r.status_code == 429 and attempt < 3:
             import time
             time.sleep(20 * (attempt + 1))
             continue
         if r.status_code == 429:
-            raise RuntimeError("Gemini ücretsiz kotası doldu, biraz sonra tekrar dene. (" + msg[:120] + ")")
+            raise RuntimeError("Gemini ücretsiz günlük kotası tüm modellerde doldu; birkaç saat sonra (en geç yarın) "
+                           "tekrar dene.")
         raise RuntimeError("Gemini: " + msg[:300])
     cand = (js.get("candidates") or [{}])[0]
     text = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []) if not p.get("thought"))
