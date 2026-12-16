@@ -1,5 +1,5 @@
 {
- "offset": 97206288,
+ "offset": 97206289,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -351,9 +351,59 @@
    "msg_id": 142,
    "status": "paylasildi",
    "link": "https://www.instagram.com/p/DhBptI4j_f2/"
+  },
+  "7": {
+   "kind": "gorsel",
+   "request": "Kayseri",
+   "spec": {
+    "tur": "gorsel",
+    "ust": "KAYSERİ KAMU TESİSLERİ",
+    "hook": [
+     "ERCİYES VE",
+     "KENTTE TATİL"
+    ],
+    "alt": "SİVİL 490 TL'DEN BAŞLIYOR",
+    "hap": "🏔️ KAYSERİ'DE UYGUN KONAKLAMA",
+    "kartlar": [
+     {
+      "baslik": "DHMİ Misafirhanesi",
+      "alt": "✈️ Kocasinan / Havalimanı",
+      "deger": ""
+     },
+     {
+      "baslik": "Kayseri Polisevi",
+      "alt": "👮 Melikgazi / Becen Mah.",
+      "deger": ""
+     },
+     {
+      "baslik": "Kayseri DSİ Misafirhanesi",
+      "alt": "💧 Kocasinan Bulvarı",
+      "deger": ""
+     },
+     {
+      "baslik": "Develi Öğretmenevi",
+      "alt": "🏫 Develi Erciyes Mevkii",
+      "deger": ""
+     }
+    ],
+    "vurgu": "",
+    "dm_kutusu": [
+     "📲 TÜM ODA FİYATLARI İÇİN",
+     "UYGULAMA LİNKİ DM'DE!"
+    ],
+    "gonderi_metni": "Kayseri'ye yolunuz düştüğünde bütçenizi zorlamadan konaklayabileceğiniz kamu tesisleri Rotalink'te! 🏔️\n\n🏔️ Erciyes ve şehir merkezinde uygun konaklama seçenekleri\n✈️ DHMİ Havalimanı, Polisevi, DSİ ve Öğretmenevleri\n📲 Tüm tesislerin detaylı fiyat ve telefon bilgileri uygulamada\n\n👉 Takip et, yorumlara \"ROTALINK\" yaz, uygulama linkini DM'den gönderelim! 📩\n\n📌 Kaydet, gezmeyi seven arkadaşını etiketle!\n\n#keşfet #kayseri #erciyes #konaklama #misafirhane",
+    "kaynaklar": [
+     "https://www.kayseri.pol.tr/kurumlar/kayseri.pol.tr/POLİSEVİ/2026/2026_1.jpg",
+     "https://develiogretmenevi.meb.k12.tr/meb_iys_dosyalar/38/03/751786/dosyalar/2026_06/6a1d5ea99a220438331627_2026_haziran.pdf"
+    ],
+    "emin_olunmayan": []
+   },
+   "file": "media/d7.jpg",
+   "msg_id": 153,
+   "status": "taslak"
   }
  },
- "next_draft": 7,
+ "next_draft": 8,
  "history": {
   "2026-12-16": {
    "own": 46268,
