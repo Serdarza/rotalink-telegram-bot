@@ -1,5 +1,8 @@
 # Rotalink Telegram İçerik Botu
 
+> **Şu anki mod:** Bot rakip sayfaları tarar ve en çok beğeni alanları Telegram'a atar. İçerik üretimi Claude
+> sohbetinde (abonelikle) yapılır. `ANTHROPIC_API_KEY` eklenirse aşağıdaki Telegram'dan üretim özellikleri de açılır.
+
 Telegram'dan yazdığın konuyu Rotalink stilinde 9:16 görsel veya 10 sn Reels olarak hazırlar, önizlemeyi atar,
 **✅ Paylaş** deyince rotalink_tr'ye Instagram Graph API ile paylaşır. Her gün takip ettiğin sayfaların son 30 günde
 en çok beğeni alan gönderilerini tarayıp fikir önerir. Tamamen GitHub Actions üzerinde, ücretsiz çalışır.

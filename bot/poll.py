@@ -3,12 +3,15 @@ import re
 import traceback
 
 from ai import make_spec
-from common import (MEDIA_DIR, ROOT, TG_CHAT_ID, load_state, publish, raw_url, save_state,
+from common import (ANTHROPIC_KEY, MEDIA_DIR, ROOT, TG_CHAT_ID, load_state, publish, raw_url, save_state,
                     send, send_file, tg)
 from render import png_to_jpg, png_to_reels, render_png
 from scan import scan
 
-HELP = """🤖 Rotalink içerik botu
+HELP = """🤖 Rotalink rakip takip botu
+• Her sabah 08:37 rakiplerin son 30 günde en çok beğeni alan gönderilerini atar
+• İçerik üretimi: beğendiğin gönderiyi Claude'a at
+(Aşağıdakiler ANTHROPIC_API_KEY eklenirse çalışır)
 • Herhangi bir şey yaz → görsel hazırlar (ör. «Ankara'da sivilin kalabileceği bir tesis»)
 • Başına «reels» yaz → 10 sn Reels hazırlar
 • «3» / «3 reels» → son fikir listesindeki 3. fikri üretir
@@ -68,6 +71,10 @@ def handle_text(st, text, reply_to_id):
     if low == "/oneri":
         send("🔎 Sayfaları tarıyorum…")
         return scan(st)
+
+    if not ANTHROPIC_KEY:
+        return send("✍️ İçerik üretimi Claude'da yapılıyor: gönderi linkini veya fikrini Claude sohbetine at.\n"
+                    "Burada: /oneri · /sayfalar · /ekle kullaniciadi · /sil kullaniciadi")
 
     # Önizlemeye yanıt = düzeltme
     for did, d in st["drafts"].items():

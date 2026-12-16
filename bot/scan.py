@@ -2,7 +2,7 @@
 import datetime as dt
 
 from ai import ideas_from_posts
-from common import discover, load_state, save_state, send
+from common import ANTHROPIC_KEY, discover, load_state, save_state, send
 
 
 def scan(st):
@@ -34,12 +34,19 @@ def scan(st):
         send("⚠️ Son 30 günde beğeni sayısı okunabilen gönderi bulunamadı.\n" + "\n".join(errors))
         return
 
+    lines = ["🔥 Rakiplerin son 30 günde en çok beğeni alanları:"]
+    for i, p in enumerate(top[:10], 1):
+        konu = " ".join((p["aciklama"] or "").split())[:90]
+        lines.append(f"\n{i}) ❤️ {p['begeni']:,} · 💬 {p['yorum'] or 0} · @{p['sayfa']} · {p['tur']}".replace(",", ".")
+                     + f"\n📝 {konu}\n🔗 {p['link']}")
+    lines.append("\n👉 Beğendiğini Claude'a at: «bunu Rotalink için hazırla».")
+    send("\n".join(lines))
+    if not ANTHROPIC_KEY:
+        if errors:
+            send("⚠️ Okunamayan sayfalar (kişisel hesap veya kullanıcı adı hatalı olabilir):\n" + "\n".join(errors))
+        return
     ideas = ideas_from_posts(top)
     st["ideas"] = ideas
-    lines = ["🔥 Son 30 günün en çok beğeni alanları:"]
-    for p in top[:6]:
-        lines.append(f"❤️ {p['begeni']:,} · @{p['sayfa']} · {p['tur']}\n{p['link']}".replace(",", "."))
-    send("\n".join(lines))
 
     lines = ["💡 Rotalink için fikirler:"]
     for i, idea in enumerate(ideas, 1):
