@@ -1,5 +1,5 @@
 {
- "offset": 97206274,
+ "offset": 97206275,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -55,7 +55,8 @@
    },
    "file": "media/d1.jpg",
    "msg_id": 86,
-   "status": "taslak"
+   "status": "paylasildi",
+   "link": "https://www.instagram.com/p/DhBkUi9mnWs/"
   }
  },
  "next_draft": 2,
