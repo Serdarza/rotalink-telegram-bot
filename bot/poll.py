@@ -260,7 +260,7 @@ def handle_text(st, text, reply_to_id):
             return produce(st, d["request"] + "\nDÜZELTME: " + t, d["kind"], d["spec"], did)
 
     kind = "reels" if re.search(r"\breels\b", low) else "gorsel"
-    m = re.match(r"^(\d+)\b", t)
+    m = re.fullmatch(r"(\d+)\.?\s*(?:reels|görsel|gorsel)?", low)  # yalnızca «3» / «3 reels» = fikir numarası
     if m and st.get("ideas") and 1 <= int(m.group(1)) <= len(st["ideas"]):
         idea = st["ideas"][int(m.group(1)) - 1]
         if not re.search(r"\b(reels|görsel|gorsel)\b", low):

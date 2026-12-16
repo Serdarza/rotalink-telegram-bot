@@ -30,7 +30,8 @@ YERLER = {
 KEYWORDS = (r"öğretmen\s?evi|polisevi|orduevi|misafirhanesi|misafirhane|konukevi|konuk evi|hakimevi|hekimevi|"
             r"uygulama oteli|sosyal tesis(?:i|leri)?|kampı|diyanet evi|vilayetler evi")
 STOP = {"en", "ve", "ile", "bu", "şu", "her", "yeni", "uygun", "ucuz", "yakın", "kamu", "sivil", "tarihi", "güzel",
-        "büyük", "il", "ilçe", "the", "aso", "müdürlüğü", "akşam", "sanat", "okulu"}
+        "büyük", "il", "ilçe", "the", "aso", "müdürlüğü", "akşam", "sanat", "okulu", "polis", "öğretmen", "ordu",
+        "misafir", "konuk", "devlet", "evi", "ev"}
 
 _cache = {}
 
