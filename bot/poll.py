@@ -25,6 +25,7 @@ B = {
     "fiyat": "💰 Fiyat değişiklikleri", "takvim": "⏰ Özel günler",
     "iste": "✍️ İçerik iste",
     "liste": "📋 Takip listesi", "ekle": "➕ Sayfa ekle", "sil": "➖ Sayfa sil",
+    "mail": "📧 Kurumlara mail",
     "yardim": "❓ Yardım",
 }
 LEGACY = {"🔎 öneri al": "oneri", "/oneri": "oneri", "/sayfalar": "liste", "/start": "yardim",
@@ -33,7 +34,7 @@ KEYBOARD = json.dumps({"keyboard": [
     [{"text": B["oneri"]}, {"text": B["viral"]}],
     [{"text": B["perf"]}, {"text": B["rapor"]}],
     [{"text": B["firsat"]}, {"text": B["iste"]}],
-    [{"text": B["fiyat"]}, {"text": B["takvim"]}],
+    [{"text": B["fiyat"]}, {"text": B["takvim"]}, {"text": B["mail"]}],
     [{"text": B["liste"]}, {"text": B["ekle"]}, {"text": B["sil"]}]],
     "resize_keyboard": True, "is_persistent": True})
 
@@ -53,6 +54,8 @@ HELP = """🤖 ROTALINK BÜYÜME ASİSTANI
 ✏️ Önizlemeye yanıt yazarsan düzeltir · ✅ Paylaş ile rotalink_tr'de yayınlanır
 💰 Fiyat değişiklikleri — Rotalink verisinde tarifesi değişen tesisler = içerik fırsatı (her sabah)
 ⏰ Özel günler — tatil/bayram öncesi 30-14-5 gün kala hatırlatma
+
+📧 Kurumlara mail — rotalinkinfo@gmail.com'dan kurumlara tanıtım maili (önizleme, başlat/durdur, durum)
 
 📋 ➕ ➖ Takip listesini yönet
 ⏱ İlk mesaja cevap ~1 dk sürer; sonraki 5 dakika butonlar anında çalışır."""
@@ -181,6 +184,9 @@ def handle_text(st, text, reply_to_id):
         return closed_cmd(st, m)
     if cmd == "yardim":
         return menu(HELP)
+    if cmd == "mail":
+        import mailer
+        return mailer.handle(st, "stat")
     if cmd == "liste":
         return menu("📋 Takip edilenler:\n" + ("\n".join("@" + p for p in st["pages"]) or "boş"))
     if cmd == "ekle":
@@ -277,6 +283,9 @@ def handle_callback(st, cb):
     data = cb.get("data", "")
     tg("answerCallbackQuery", {"callback_query_id": cb["id"]})
     action, did = data.split(":", 1)
+    if action == "mail":
+        import mailer
+        return mailer.handle(st, did)
     if action == "gen":
         return studio.ask_kind(st, did)
     if action == "gc":

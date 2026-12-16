@@ -21,4 +21,13 @@ if __name__ == "__main__":
             insights.check_viral(st, quiet=True)
         except Exception:
             traceback.print_exc()
+    try:
+        import mailer
+        n = mailer.send_batch(st)
+        if n:
+            print(f"{n} tanıtım maili gönderildi")
+    except Exception as e:
+        traceback.print_exc()
+        from common import send
+        send(f"⚠️ Tanıtım maili hatası: {e}")
     save_state(st)
