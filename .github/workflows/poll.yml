@@ -15,18 +15,23 @@ permissions:
 jobs:
   poll:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
-      - name: Yeni mesaj var mı?
+      - name: Yeni mesaj veya saati gelen paylaşım var mı?
         id: check
         env:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           OFFSET=$(python3 -c "import json;print(json.load(open('state/state.json')).get('offset',0))")
           N=$(curl -s "https://api.telegram.org/bot${TOKEN}/getUpdates?offset=${OFFSET}&timeout=0" | python3 -c "import sys,json;print(len(json.load(sys.stdin).get('result',[])))")
-          echo "count=$N" >> "$GITHUB_OUTPUT"
+          DUE=$(python3 -c "
+          import json,datetime as d
+          q=json.load(open('state/state.json')).get('queue',[])
+          now=d.datetime.now(d.timezone.utc)
+          print(sum(1 for x in q if x.get('status')=='bekliyor' and x.get('due') and d.datetime.fromisoformat(x['due'])<=now))")
+          echo "count=$((N + DUE))" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@v5
         if: steps.check.outputs.count != '0'
@@ -36,7 +41,10 @@ jobs:
 
       - name: Kurulum
         if: steps.check.outputs.count != '0'
-        run: bash scripts/setup.sh
+        env:
+          HAS_AI: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+        run: |
+          if [ "$HAS_AI" = "true" ]; then bash scripts/setup.sh; else pip install requests pillow; fi
 
       - name: Mesajları işle
         if: steps.check.outputs.count != '0'

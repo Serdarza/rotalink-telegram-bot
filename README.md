@@ -7,18 +7,21 @@ Telegram'dan yazdığın konuyu Rotalink stilinde 9:16 görsel veya 10 sn Reels 
 **✅ Paylaş** deyince rotalink_tr'ye Instagram Graph API ile paylaşır. Her gün takip ettiğin sayfaların son 30 günde
 en çok beğeni alan gönderilerini tarayıp fikir önerir. Tamamen GitHub Actions üzerinde, ücretsiz çalışır.
 
-## Kullanım (Telegram)
-| Yaz | Ne olur |
-| --- | --- |
-| `Ankara'da sivilin kalabileceği bir tesis` | Görsel hazırlar |
-| `reels İzmir'de denize yakın öğretmenevi` | 10 sn Reels hazırlar |
-| `3` / `3 reels` | Son fikir listesindeki 3. fikri üretir |
-| Önizlemeye **yanıt** olarak `Anıtkabir'i çıkar` | O taslağı düzeltir |
-| `/oneri` | Sayfaları hemen tarar |
-| `/sayfalar`, `/ekle kullaniciadi`, `/sil kullaniciadi` | Takip listesi |
+## Kullanım (Telegram menüsü)
+| Buton | Ne yapar | Otomatik |
+| --- | --- | --- |
+| 🔎 En çok beğenilenler | Rakiplerin son 30 günde en çok beğeni alan gönderileri | Her sabah 08:37 |
+| 🔥 Viral kontrol | Normalinin 3 katı tutan rakip gönderisi | Saatlik alarm (07-23) |
+| 📈 Haftalık rapor | Rakiplerin en iyi gün/saat/format/kelimeleri, takipçi artışı | Her Pazartesi |
+| 📊 Performansım | rotalink_tr gönderilerinin izlenme/erişim/kaydetme/paylaşım + en iyi saatler | Her sabah |
+| 📩 ROTALINK sayacı | Hangi gönderi kaç kişiye uygulama linki gönderdi | — |
+| 🗓 Paylaşım kuyruğu | Bota görsel/video (📎 Dosya) gönder → açıklama → saat seç → bot paylaşır | Saati gelince |
+| 💰 Fiyat değişiklikleri | rotalink-data'da tarifesi değişen tesisler | Her sabah |
+| ⏰ Özel günler | Tatil/bayram öncesi 30-14-5 gün kala içerik önerisi (`bot/takvim.json`) | Her sabah |
+| 📋 ➕ ➖ | Takip listesi | — |
 
-⏱ GitHub zamanlanmış işleri en sık 5 dakikada bir çalıştırır ve çoğu zaman gecikir: cevap **5–15 dk** sürebilir.
-Yorum anahtar kelimesi her görselde **ROTALINK**; DM'de sadece uygulama linki gider.
+İçerik üretimi Claude sohbetinde yapılır; `ANTHROPIC_API_KEY` eklenirse Telegram'dan üretim de açılır.
+Claude, hazırladığı görseli `media/qN.jpg` + `state/state.json` → `queue` kaydıyla doğrudan kuyruğa ekleyebilir.
 
 ## Kurulum (bir kerelik)
 

@@ -94,6 +94,73 @@ def discover(username, limit=50):
     return bd.get("followers_count"), bd.get("media", {}).get("data", [])
 
 
+def graph_pages(path, params, max_items=500):
+    """Sayfalı uç noktaları (yorumlar, medya) max_items'a kadar toplar."""
+    out, js = [], graph_get(path, params)
+    while True:
+        out += js.get("data", [])
+        nxt = js.get("paging", {}).get("next")
+        if not nxt or len(out) >= max_items:
+            return out[:max_items]
+        js = requests.get(nxt, timeout=60).json()
+        if "error" in js:
+            return out
+
+
+def own_profile():
+    return graph_get(IG_USER_ID, {"fields": "username,followers_count,media_count"})
+
+
+def own_media(limit=50):
+    return graph_get(f"{IG_USER_ID}/media", {
+        "fields": "id,caption,timestamp,media_product_type,like_count,comments_count,permalink",
+        "limit": limit}).get("data", [])
+
+
+def media_insights(media_id):
+    """Gönderi istatistikleri; desteklenmeyen metrikler sessizce atlanır."""
+    try:
+        js = graph_get(f"{media_id}/insights",
+                       {"metric": "reach,views,saved,shares,total_interactions"})
+        return {x["name"]: x["values"][0]["value"] for x in js.get("data", [])}
+    except Exception:
+        return {}
+
+
+def media_comments(media_id, max_items=1000):
+    try:
+        return graph_pages(f"{media_id}/comments", {"fields": "text,timestamp", "limit": 100}, max_items)
+    except Exception:
+        return []
+
+
+def keyword_count(comments, keywords=("ROTALINK",)):
+    keys = {k.upper() for k in keywords}
+    n = 0
+    for c in comments:
+        txt = (c.get("text") or "").upper().replace("İ", "I")
+        if any(k.replace("İ", "I") in txt for k in keys):
+            n += 1
+    return n
+
+
+# ---------------- zaman ----------------
+import datetime as _dt
+TR = _dt.timezone(_dt.timedelta(hours=3))
+
+
+def now_tr():
+    return _dt.datetime.now(TR)
+
+
+def parse_ts(ts):
+    return _dt.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%S%z")
+
+
+def fmt_n(n):
+    return f"{int(n or 0):,}".replace(",", ".")
+
+
 def publish(media_url, caption, kind):
     """kind: 'image' (JPEG) veya 'reels' (MP4). Paylaşılan gönderinin linkini döndürür."""
     if kind == "reels":

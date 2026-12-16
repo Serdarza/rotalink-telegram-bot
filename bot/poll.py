@@ -1,29 +1,54 @@
-"""Telegram mesajlarını okur: komutlar, üretim istekleri, düzeltmeler, Paylaş/İptal butonları."""
+"""Telegram mesajlarını okur: menü butonları, analizler, paylaşım kuyruğu, (API varsa) içerik üretimi."""
 import json
 import re
 import traceback
 
+import extras
+import insights
+import queue_pub
 from ai import make_spec
 from common import (ANTHROPIC_KEY, MEDIA_DIR, ROOT, TG_CHAT_ID, load_state, publish, raw_url, save_state,
                     send, send_file, tg)
 from render import png_to_jpg, png_to_reels, render_png
 from scan import scan
 
-HELP = """🤖 Rotalink rakip takip botu
-🔎 Öneri al → rakiplerin son 30 günde en çok beğeni alan gönderileri
-📋 Takip listesi → takip edilen sayfalar
-➕ Sayfa ekle / ➖ Sayfa sil → listeyi düzenle
-☀️ Her sabah 08:37'de liste kendiliğinden gelir.
-✍️ Beğendiğin gönderinin linkini Claude'a at, Rotalink için özgün halini hazırlasın.
+B = {
+    "oneri": "🔎 En çok beğenilenler", "viral": "🔥 Viral kontrol",
+    "perf": "📊 Performansım", "sayac": "📩 ROTALINK sayacı",
+    "rapor": "📈 Haftalık rapor", "kuyruk": "🗓 Paylaşım kuyruğu",
+    "fiyat": "💰 Fiyat değişiklikleri", "takvim": "⏰ Özel günler",
+    "liste": "📋 Takip listesi", "ekle": "➕ Sayfa ekle", "sil": "➖ Sayfa sil",
+    "yardim": "❓ Yardım",
+}
+LEGACY = {"🔎 öneri al": "oneri", "/oneri": "oneri", "/sayfalar": "liste", "/start": "yardim",
+          "/yardim": "yardim", "/help": "yardim"}
+KEYBOARD = json.dumps({"keyboard": [
+    [{"text": B["oneri"]}, {"text": B["viral"]}],
+    [{"text": B["perf"]}, {"text": B["sayac"]}],
+    [{"text": B["rapor"]}, {"text": B["kuyruk"]}],
+    [{"text": B["fiyat"]}, {"text": B["takvim"]}],
+    [{"text": B["liste"]}, {"text": B["ekle"]}, {"text": B["sil"]}],
+    [{"text": B["yardim"]}]], "resize_keyboard": True, "is_persistent": True})
+
+HELP = """🤖 ROTALINK BÜYÜME ASİSTANI
+
+📈 RAKİPTEN ÖĞREN
+🔎 En çok beğenilenler — rakiplerin son 30 günün en iyileri
+🔥 Viral kontrol — normalinin 3 katı tutan gönderi var mı (saatlik otomatik alarm)
+📈 Haftalık rapor — rakiplerin en iyi gün/saat/format/kelimeleri + takipçi artışı (her Pazartesi)
+
+📊 KENDİ HESABIN
+📊 Performansım — son 48 saat: izlenme, erişim, kaydetme, paylaşım + en iyi saatler (her sabah)
+📩 ROTALINK sayacı — hangi gönderi kaç kişiye uygulama linki gönderdi
+
+⚡ İŞİNİ KOLAYLAŞTIR
+🗓 Paylaşım kuyruğu — bana görsel/video gönder (📎 Dosya olarak), açıklamasını yaz, saatini seç; rotalink_tr'ye kendim paylaşırım
+💰 Fiyat değişiklikleri — Rotalink verisinde tarifesi değişen tesisler = içerik fırsatı (her sabah)
+⏰ Özel günler — tatil/bayram öncesi 30-14-5 gün kala hatırlatma
+
+📋 ➕ ➖ Takip listesini yönet
+✍️ İçerik üretimi: gönderi linkini Claude'a at.
 ⏱ Bot birkaç dakikada bir kontrol eder; cevap 5-15 dk gecikebilir."""
-
-
-BTN_ONERI, BTN_SAYFALAR, BTN_EKLE, BTN_SIL, BTN_YARDIM = (
-    "🔎 Öneri al", "📋 Takip listesi", "➕ Sayfa ekle", "➖ Sayfa sil", "❓ Yardım")
-KEYBOARD = json.dumps({"keyboard": [[{"text": BTN_ONERI}],
-                                    [{"text": BTN_SAYFALAR}, {"text": BTN_EKLE}, {"text": BTN_SIL}],
-                                    [{"text": BTN_YARDIM}]],
-                       "resize_keyboard": True, "is_persistent": True})
 
 
 def menu(text):
@@ -68,21 +93,43 @@ def handle_text(st, text, reply_to_id):
     t = text.strip()
     low = t.lower()
     waiting = st.pop("await", None)
-    if low in ("/start", "/yardim", "/help", BTN_YARDIM.lower()):
+    cmd = next((k for k, v in B.items() if v.lower() == low), None) or LEGACY.get(low)
+    if cmd == "yardim":
         return menu(HELP)
-    if low in ("/sayfalar", BTN_SAYFALAR.lower()):
+    if cmd == "liste":
         return menu("📋 Takip edilenler:\n" + ("\n".join("@" + p for p in st["pages"]) or "boş"))
-    if low == BTN_EKLE.lower():
+    if cmd == "ekle":
         st["await"] = "ekle"
         return send("✍️ Eklenecek Instagram kullanıcı adını ya da profil linkini yaz:")
-    if low == BTN_SIL.lower():
+    if cmd == "sil":
         if not st["pages"]:
             return menu("Takip listesi boş.")
         rows = [[{"text": f"❌ @{p}", "callback_data": f"rm:{p}"}] for p in st["pages"]]
         return send("Hangisini çıkarayım?", buttons=rows)
-    if low in ("/oneri", BTN_ONERI.lower()):
-        send("🔎 Sayfaları tarıyorum…")
+    if cmd == "oneri":
+        send("🔎 Rakipleri tarıyorum…")
         return scan(st)
+    if cmd == "viral":
+        send("🔥 Viral kontrol yapıyorum…")
+        return insights.check_viral(st, quiet=False)
+    if cmd == "perf":
+        send("📊 rotalink_tr istatistiklerini topluyorum… (1 dk)")
+        return insights.own_daily(st)
+    if cmd == "sayac":
+        send("📩 Yorumları sayıyorum…")
+        return insights.keyword_board(st)
+    if cmd == "rapor":
+        send("📈 Haftalık rapor hazırlanıyor…")
+        return insights.weekly_report(st)
+    if cmd == "kuyruk":
+        return queue_pub.show_queue(st)
+    if cmd == "fiyat":
+        send("💰 Rotalink fiyat verisini kontrol ediyorum…")
+        return extras.price_changes(manual=True)
+    if cmd == "takvim":
+        return extras.reminders(st, manual=True)
+    if waiting and waiting.startswith("caption:"):
+        return queue_pub.set_caption(st, waiting.split(":", 1)[1], t)
     if waiting == "ekle":
         m = re.search(r"instagram\.com/([\w.]+)", t) or re.match(r"@?([\w.]+)$", t)
         if not m:
@@ -123,6 +170,8 @@ def handle_callback(st, cb):
     data = cb.get("data", "")
     tg("answerCallbackQuery", {"callback_query_id": cb["id"]})
     action, did = data.split(":", 1)
+    if action.startswith("q"):
+        return queue_pub.schedule(st, action, did)
     if action == "rm":
         if did in st["pages"]:
             st["pages"].remove(did)
@@ -144,6 +193,13 @@ def handle_callback(st, cb):
 
 def main():
     st = load_state()
+    # Önce saati gelen paylaşımlar (dosyaları önceki çalıştırmada repoya yüklenmiş olur)
+    try:
+        queue_pub.publish_due(st)
+    except Exception as e:
+        traceback.print_exc()
+        send(f"⚠️ Kuyruk hatası: {e}")
+    save_state(st)
     updates = tg("getUpdates", {"offset": st.get("offset", 0), "timeout": 0,
                                 "allowed_updates": '["message","callback_query"]'}) or []
     for u in updates:
@@ -160,6 +216,8 @@ def main():
         try:
             if cb:
                 handle_callback(st, cb)
+            elif msg and queue_pub.intake(st, msg):
+                pass
             elif msg and msg.get("text"):
                 handle_text(st, msg["text"], (msg.get("reply_to_message") or {}).get("message_id"))
         except Exception as e:
