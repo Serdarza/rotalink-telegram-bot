@@ -44,7 +44,7 @@ def scan(st, n=10):
                f"🏷 Reklamlı (ücretli iş birliği): {ads} / {len(shown)}"]
     if kws:
         summary.append("🔑 Kullandıkları yorum kelimeleri: " + ", ".join(kws))
-    summary.append("\n👇 Her kartta kapak, tam açıklama ve link var. Beğendiğinin altındaki ✍️ Rotalink için üret'e bas.")
+    summary.append("\n👇 Her kartta tam açıklama ve link var. Beğendiğinin altındaki ✍️ Rotalink için üret'e bas.")
     send("\n".join(summary))
     for i, p in enumerate(shown, 1):
         send_card(p, rank=i, st=st)

@@ -1,4 +1,4 @@
-"""Rakip gönderisi kartı: kapak görseli + tam açıklama + reklam/anahtar kelime etiketleri."""
+"""Rakip gönderisi kartı: tam açıklama + reklam/anahtar kelime etiketleri + üret butonu."""
 import json
 import re
 
@@ -58,21 +58,13 @@ def register(st, p):
 
 
 def send_card(p, rank=None, prefix="", st=None):
-    """Kapak görseli + başlık + tam açıklama (Telegram 1024 karakter sınırına sığdırır)."""
+    """Kart: başlık + tam açıklama + link (kapak görseli yok, link önizlemesi kapalı)."""
     head = (prefix + "\n" if prefix else "") + _header(p, rank)
     link = f"\n🔗 {p['permalink']}"
     cap = (p.get("caption") or "").strip()
-    room = 1024 - len(head) - len(link) - 4
-    body = cap if len(cap) <= room else cap[:max(room - 1, 0)].rstrip() + "…"
-    text = f"{head}\n\n{body}{link}" if body else head + link
+    room = 4000 - len(head) - len(link) - 4
+    body = cap if len(cap) <= room else cap[:room - 1].rstrip() + "…"
     register(st, p)
     kb = json.dumps({"inline_keyboard": [[{"text": "✍️ Rotalink için üret", "callback_data": f"gen:{p['id']}"}]]})
-    img = p.get("thumbnail_url") or p.get("media_url")
-    if img:
-        r = tg("sendPhoto", {"chat_id": TG_CHAT_ID, "photo": img, "caption": text, "reply_markup": kb})
-        if r:
-            if len(cap) > room:  # açıklamanın tamamı ayrı mesajda
-                send("📝 Açıklamanın tamamı:\n\n" + cap)
-            return
-    tg("sendMessage", {"chat_id": TG_CHAT_ID, "text": f"{head}\n\n{cap}{link}"[:4000],
+    tg("sendMessage", {"chat_id": TG_CHAT_ID, "text": f"{head}\n\n{body}{link}" if body else head + link,
                        "reply_markup": kb, "disable_web_page_preview": "true"})
