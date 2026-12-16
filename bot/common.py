@@ -37,9 +37,26 @@ def save_state(st):
 
 
 # ---------------- Telegram ----------------
+def _retry(fn, tries=4):
+    """Geçici bağlantı kopmalarında (Connection reset vb.) birkaç kez yeniden dener."""
+    for i in range(tries):
+        try:
+            return fn()
+        except (requests.ConnectionError, requests.Timeout) as e:
+            if i == tries - 1:
+                raise
+            print("bağlantı hatası, tekrar deneniyor:", e)
+            time.sleep(2 * (i + 1))
+
+
 def tg(method, data=None, files=None, timeout=60):
-    r = requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/{method}",
-                      data=data, files=files, timeout=timeout)
+    def call():
+        if files:
+            for f in files.values():
+                f.seek(0)
+        return requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/{method}",
+                             data=data, files=files, timeout=timeout)
+    r = _retry(call)
     js = r.json()
     if not js.get("ok"):
         print("Telegram hata:", method, js)
@@ -68,7 +85,7 @@ def send_file(path, caption, kind="photo", buttons=None):
 # ---------------- Instagram Graph API ----------------
 def graph_get(path, params):
     params = {**params, "access_token": IG_TOKEN}
-    r = requests.get(f"{GRAPH}/{path}", params=params, timeout=60)
+    r = _retry(lambda: requests.get(f"{GRAPH}/{path}", params=params, timeout=60))
     js = r.json()
     if "error" in js:
         raise RuntimeError(js["error"].get("message", str(js["error"])))
@@ -77,7 +94,7 @@ def graph_get(path, params):
 
 def graph_post(path, params):
     params = {**params, "access_token": IG_TOKEN}
-    r = requests.post(f"{GRAPH}/{path}", data=params, timeout=120)
+    r = _retry(lambda: requests.post(f"{GRAPH}/{path}", data=params, timeout=120))
     js = r.json()
     if "error" in js:
         raise RuntimeError(js["error"].get("message", str(js["error"])))
