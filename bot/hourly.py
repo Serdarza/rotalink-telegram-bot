@@ -1,4 +1,4 @@
-"""Her saat: viral alarmı + saati gelen paylaşımlar."""
+"""Her saat: rakip verisi kaydı (alarm yok) + saati gelen paylaşımlar."""
 import traceback
 
 import insights
@@ -16,9 +16,10 @@ if __name__ == "__main__":
         queue_pub.publish_due(st)
     except Exception:
         traceback.print_exc()
-    if 7 <= now_tr().hour <= 23:  # gece rahatsız etme
-        try:
-            insights.check_viral(st, quiet=True)
+    if 7 <= now_tr().hour <= 23:
+        try:  # viral alarmı kullanıcı isteğiyle kapalı; sadece beğeni anlık görüntüsü kaydedilir (rapor/ivme için)
+            import analysis
+            analysis.record(st, insights._fetch_competitors(st)[0])
         except Exception:
             traceback.print_exc()
     try:
