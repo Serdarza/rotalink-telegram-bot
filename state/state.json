@@ -1,5 +1,5 @@
 {
- "offset": 97206323,
+ "offset": 97206324,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -451,9 +451,65 @@
    "file": "media/d8.jpg",
    "msg_id": 190,
    "status": "taslak"
+  },
+  "9": {
+   "kind": "carousel",
+   "n": 5,
+   "request": "Rakip gönderisi (@kamutesisleri, ❤️ 841):\nEskişehir’de üniversite oteli arayanlar için bir seçenek bulunuyor.\n\nESOGÜ Otel, kamu çalışanları ve sivil misafirler için ayrı tarife uyguluyor; yer durumunu ve güncel fiyatı gitmeden otele sorabilirsiniz.\n\nGüncel adres, telefon ve fiyat bilgileri kamutesisleri.com’da yer alıyor.\nEskişehir’deki kamu tesislerinin listesini DM’den almak için yoruma ESKİŞEHİR yazabilirsiniz.\nKaydedip daha sonra inceleyebilirsiniz.\n\n#kamutesisleri #misafirhane #eskişehir\n\nBu gönderinin konusunu Rotalink için ÖZGÜN bir içeriğe çevir. Rakibin metnini ve tasarımını kopyalama; aynı konuyu Rotalink verisi ve kendi kurgunla anlat. Gönderi reklam/özel işletme ise aynı il veya bölgedeki uygun KAMU tesisleriyle benzer bir içerik kur.",
+   "spec": {
+    "ust": "ESKİŞEHİR KAMU TESİSLERİ",
+    "hook": [
+     "EKONOMİK",
+     "KONAKLAMA"
+    ],
+    "alt": "SİVİL 600 TL'DEN!",
+    "kapak_not": "Eskişehir konaklama rehberi 👉",
+    "slaytlar": [
+     {
+      "emoji": "🏢",
+      "baslik": "ESOGÜ Konukevi",
+      "metin": "Eskişehir Osmangazi Üniversitesi Meşelik Yerleşkesi'nde bulunur. Kamu ve sivil misafirlere açıktır.",
+      "deger": "Eskişehir"
+     },
+     {
+      "emoji": "🎓",
+      "baslik": "Anadolu Üniv. Konuk Evi",
+      "metin": "Yunusemre Kampüsü yanında yer alan tesiste akademisyen ve misafirler için konaklama seçeneği sunulur.",
+      "deger": "Eskişehir"
+     },
+     {
+      "emoji": "🏨",
+      "baslik": "Çifteler Öğretmenevi",
+      "metin": "Çifteler ilçesindeki konukevi uygun konaklama arayan kamu personeli ve sivil vatandaşlara hizmet verir.",
+      "deger": "Çifteler"
+     }
+    ],
+    "dm_kutusu": [
+     "📲 TÜM ODA FİYATLARI İÇİN",
+     "UYGULAMA LİNKİ DM'DE!"
+    ],
+    "gonderi_metni": "🏛️ Eskişehir'de bütçe dostu kamu konaklama seçeneklerini keşfedin!\n\n1️⃣ Eskişehir Osmangazi Üniversitesi Konukevi: Meşelik Yerleşkesi'nde sivil ve kamuya açık konaklama hizmeti.\n2️⃣ Anadolu Üniversitesi Odunpazarı Konuk Evi: Yunusemre Kampüsü yanında yer alan konaklama tesisi.\n3️⃣ Çifteler Öğretmenevi: Eskişehir Çifteler ilçesinde uygun fiyatlı alternatif konaklama imkanı.\n\n👉 Takip et, yorumlara \"ROTALINK\" yaz, uygulama linkini DM'den gönderelim! 📩\n📌 Kaydet, gezmeyi seven arkadaşını etiketle!\n\n#keşfet #eskişehir #tatil #konaklama #seyahat",
+    "kaynaklar": [
+     "https://oteli.ogu.edu.tr/",
+     "https://cdn.anadolu.edu.tr/",
+     "https://ciftelerogretmenevi.meb.k12.tr/icerikler/01032026-itibariyle-konaklama-tarifemiz_17351231.html"
+    ],
+    "emin_olunmayan": [],
+    "tur": "carousel"
+   },
+   "file": "media/d9_1.jpg",
+   "files": [
+    "media/d9_1.jpg",
+    "media/d9_2.jpg",
+    "media/d9_3.jpg",
+    "media/d9_4.jpg",
+    "media/d9_5.jpg"
+   ],
+   "msg_id": 256,
+   "status": "taslak"
   }
  },
- "next_draft": 9,
+ "next_draft": 10,
  "history": {
   "2026-12-16": {
    "own": 46268,
