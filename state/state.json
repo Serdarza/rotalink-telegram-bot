@@ -1,5 +1,5 @@
 {
- "offset": 97206337,
+ "offset": 97206338,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -603,9 +603,61 @@
    "file": "media/d11.mp4",
    "msg_id": 309,
    "status": "taslak"
+  },
+  "12": {
+   "kind": "reels",
+   "request": "Sen araştır soğuksu otel termali hooklu meraklı şekilde Reels olarak üret",
+   "spec": {
+    "tur": "reels",
+    "ust": "KIZILCAHAMAM HAKİMEVİ",
+    "hook": [
+     "SOĞUKSU'DA",
+     "TERMAL TATİL"
+    ],
+    "alt": "SİVİL 1.800 TL'DEN!",
+    "hap": "♨️ DOĞANIN İÇİNDE TERMAL KAMU TESİSİ",
+    "kartlar": [
+     {
+      "baslik": "Kızılcahamam Akçay",
+      "alt": "🌲 Milli park atmosferinde",
+      "deger": "Konum"
+     },
+     {
+      "baslik": "Hakimevi Güvencesi",
+      "alt": "🏨 Temiz ve konforlu odalar",
+      "deger": "Tesis"
+     },
+     {
+      "baslik": "Sivil Misafirlere Açık",
+      "alt": "👥 Kamu dışı konaklama",
+      "deger": "Uygun"
+     },
+     {
+      "baslik": "Şifa ve Dinlenme",
+      "alt": "💆 Termal bölgede tatil",
+      "deger": "Huzur"
+     }
+    ],
+    "vurgu": "📞 BİLGİ: 0312 736 61 53",
+    "dm_kutusu": [
+     "📲 TÜM ODA FİYATLARI İÇİN",
+     "UYGULAMA LİNKİ DM'DE!"
+    ],
+    "gonderi_metni": "Ankara'da çam ormanları arasında şifalı bir termal kaçamak arayanlar buraya! 👇\n\n🌲 Kızılcahamam Soğuksu bölgesine komşu harika kamu tesisi\n♨️ Sivil vatandaşların da konaklayabildiği uygun bütçeli tatil imkanı\n🏨 Ankara Kızılcahamam Hakimevi'nde sivil fiyatlar 1.800 TL'den başlıyor\n\n👉 Takip et, yorumlara \"ROTALINK\" yaz, uygulama linkini DM'den gönderelim! 📩\n📌 Kaydet, gezmeyi seven arkadaşını etiketle!\n\n#keşfet #termal #kızılcahamam #otel #tatil",
+    "kaynaklar": [
+     "https://kahamamhakimevi.com"
+    ],
+    "emin_olunmayan": [
+     "Listede doğrudan 'Soğuksu Otel' adlı tesis yer almadığı için Kızılcahamam Soğuksu bölgesindeki 'Ankara Kızılcahamam Hakimevi' kullanıldı.",
+     "Oda içi termal su veya havuz imkanının güncel durumu listede detaylandırılmamıştır."
+    ]
+   },
+   "file": "media/d12.mp4",
+   "msg_id": 315,
+   "status": "taslak"
   }
  },
- "next_draft": 12,
+ "next_draft": 13,
  "history": {
   "2026-12-16": {
    "own": 46268,
