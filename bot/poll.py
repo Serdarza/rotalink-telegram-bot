@@ -19,7 +19,7 @@ from render import png_to_jpg, png_to_reels, render_png
 from scan import scan
 
 B = {
-    "oneri": "🔎 En çok beğenilenler", "viral": "🔥 Viral kontrol",
+    "oneri": "🔎 En çok beğenilenler", "son24": "🕐 Son 24 saat",
     "perf": "📊 Performansım",
     "rapor": "📈 Haftalık rapor", "firsat": "🎯 Konu fırsatları",
     "fiyat": "💰 Fiyat değişiklikleri", "takvim": "⏰ Özel günler",
@@ -29,9 +29,10 @@ B = {
     "yardim": "❓ Yardım",
 }
 LEGACY = {"🔎 öneri al": "oneri", "/oneri": "oneri", "/sayfalar": "liste", "/start": "yardim",
-          "/yardim": "yardim", "/help": "yardim"}
+          "/yardim": "yardim", "/help": "yardim", "🔥 viral kontrol": "son24", "/son24": "son24",
+          "/viral": "viral"}
 KEYBOARD = json.dumps({"keyboard": [
-    [{"text": B["oneri"]}, {"text": B["viral"]}],
+    [{"text": B["oneri"]}, {"text": B["son24"]}],
     [{"text": B["perf"]}, {"text": B["rapor"]}],
     [{"text": B["firsat"]}, {"text": B["iste"]}],
     [{"text": B["fiyat"]}, {"text": B["takvim"]}, {"text": B["mail"]}],
@@ -42,7 +43,7 @@ HELP = """🤖 ROTALINK BÜYÜME ASİSTANI
 
 📈 RAKİPTEN ÖĞREN
 🔎 En çok beğenilenler — rakiplerin son 30 günde normalinin en çok üstüne çıkan gönderileri
-🔥 Viral kontrol — normalinin 3 katı tutan gönderi var mı (saatlik otomatik alarm)
+🕐 Son 24 saat — takip ettiğin sayfaların son 24 saatte paylaştığı tüm gönderiler (yeniden eskiye)
 📈 Haftalık rapor — rakiplerin en iyi gün/saat/format/kelimeleri + takipçi artışı (her Pazartesi)
 🎯 Konu fırsatları — rakipte normalinin üstünde tutan, senin hiç işlemediğin konular
 
@@ -202,6 +203,9 @@ def handle_text(st, text, reply_to_id):
     if cmd == "oneri":
         send("🔎 Rakipleri tarıyorum…")
         return scan(st)
+    if cmd == "son24":
+        send("🕐 Takip ettiğin sayfaların son 24 saatteki gönderilerine bakıyorum…")
+        return insights.last_24h(st)
     if cmd == "viral":
         send("🔥 Viral kontrol yapıyorum…")
         return insights.check_viral(st, quiet=False)

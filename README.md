@@ -11,7 +11,8 @@ en çok beğeni alan gönderilerini tarayıp fikir önerir. Tamamen GitHub Actio
 | Buton | Ne yapar | Otomatik |
 | --- | --- | --- |
 | 🔎 En çok beğenilenler | Rakiplerin son 30 günde en çok beğeni alan gönderileri | Her sabah 08:37 |
-| 🔥 Viral kontrol | Normalinin 3 katı tutan rakip gönderisi | Saatlik alarm (07-23) |
+| 🕐 Son 24 saat | Takip edilen sayfaların son 24 saatteki tüm gönderileri (yeniden eskiye, ✍️ butonlu) | — |
+| (otomatik) Viral alarm | Normalinin 3 katı tutan rakip gönderisi | Saatlik (07-23) |
 | 📈 Haftalık rapor | Rakiplerin en iyi gün/saat/format/kelimeleri, takipçi artışı | Her Pazartesi |
 | 📊 Performansım | rotalink_tr gönderilerinin izlenme/erişim/kaydetme/paylaşım + en iyi saatler | Her sabah |
 | 💰 Fiyat değişiklikleri | rotalink-data'da tarifesi değişen tesisler | Her sabah |

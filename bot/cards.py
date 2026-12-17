@@ -38,7 +38,7 @@ def _header(p, rank=None):
         tags.append(f"🔑 Yorum kelimesi: {kw}")
     head = (f"{'#' + str(rank) + ' · ' if rank else ''}@{p['sayfa']} · "
             f"{FORMAT.get(p.get('media_product_type') or p.get('media_type'), '📌')} · {t.day} {AYLAR[t.month - 1]}\n"
-            f"❤️ {fmt_n(p.get('like_count'))}   💬 {fmt_n(p.get('comments_count'))}"
+            f"❤️ {fmt_n(p.get('like_count')) if p.get('like_count') is not None else 'gizli'}   💬 {fmt_n(p.get('comments_count'))}"
             + (" (yorum kampanyası)" if kw else ""))
     stats = []
     if p.get("kat"):

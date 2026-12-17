@@ -102,6 +102,35 @@ def check_viral(st, quiet=True):
     return comp
 
 
+# ---------------- son 24 saat ----------------
+def last_24h(st, hours=24):
+    """Takip edilen sayfaların son 24 saatte paylaştığı gönderiler, yeniden eskiye; her biri ✍️ butonlu kart."""
+    import analysis
+    from cards import send_card
+    comp, errors = _fetch_competitors(st)
+    analysis.record(st, comp)
+    posts, counts = [], {}
+    for u, d in comp.items():
+        enriched = {m["id"]: m for m in analysis.enrich(st, u, d)}  # beğeni gizliyse kat/oran olmadan
+        recent = [m for m in d["media"] if _age_h(m) <= hours]
+        counts[u] = len(recent)
+        posts += [{**m, **enriched.get(m["id"], {}), "sayfa": u} for m in recent]
+    posts.sort(key=lambda m: m["timestamp"], reverse=True)
+    summary = [f"🕐 SON {hours} SAATTE {len(posts)} YENİ GÖNDERİ"]
+    summary += [f"• @{u}: {n} gönderi" for u, n in counts.items()]
+    if posts:
+        summary.append("\n👇 Yeniden eskiye. Beğendiğinin altındaki ✍️ Rotalink için üret'e bas.")
+    send("\n".join(summary))
+    for p in posts[:20]:
+        age = _age_h(p)
+        send_card(p, prefix=f"🕐 {int(age * 60)} dk önce" if age < 1 else f"🕐 {int(age)} saat önce", st=st)
+    if len(posts) > 20:
+        send(f"…ve {len(posts) - 20} gönderi daha (en yeni 20'si gösterildi).")
+    if errors:
+        send("⚠️ Okunamayan: " + "; ".join(errors))
+    return comp
+
+
 # ---------------- en iyi saat ----------------
 def best_hours(st, comp=None, own=None):
     """Kendi erişim + rakip beğeni verisinden en iyi 3 paylaşım saati (TR)."""

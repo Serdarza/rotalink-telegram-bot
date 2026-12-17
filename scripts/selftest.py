@@ -72,7 +72,7 @@ def run(label, fn):
 
 
 B = poll.B
-for key in ["oneri", "viral", "perf", "rapor", "firsat", "iste", "fiyat", "takvim", "liste", "ekle", "sil"]:
+for key in ["oneri", "son24", "perf", "rapor", "firsat", "iste", "fiyat", "takvim", "liste", "ekle", "sil"]:
     run(B[key], lambda st, k=key: poll.handle_text(st, B[k], None))
 run("/start (menü)", lambda st: poll.handle_text(st, "/start", None))
 
