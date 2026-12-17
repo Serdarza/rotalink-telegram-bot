@@ -1,5 +1,5 @@
 {
- "offset": 97206335,
+ "offset": 97206336,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -508,9 +508,53 @@
    "msg_id": 256,
    "status": "paylasildi",
    "link": "https://www.instagram.com/p/DhCgw6vDcOm/"
+  },
+  "10": {
+   "kind": "reels",
+   "request": "Rakip gönderisi (@kamutesisleri, ❤️ 1459):\nAnkara’da kaplıcalı konaklama arayanlar için bir seçenek bulunuyor.\n\nKızılcahamam’daki Soğuksu Otel için belediyenin fiyat listesinde tek tarife var; kahvaltıyı, kaplıca kullanımını ve yer durumunu gitmeden tesise sorabilirsiniz.\nGüncel adres, telefon ve fiyat bilgileri kamutesisleri.com’da yer alıyor.\n\nAnkara’daki kamu tesislerinin listesini DM’den almak için yoruma ANKARA yazabilirsiniz.\nKaydedip daha sonra inceleyebilirsiniz.\n\n#kamutesisleri #kızılcahamam #termal\n\nBu gönderinin konusunu Rotalink için ÖZGÜN bir içeriğe çevir. Rakibin metnini ve tasarımını kopyalama; aynı konuyu Rotalink verisi ve kendi kurgunla anlat. Gönderi reklam/özel işletme ise aynı il veya bölgedeki uygun KAMU tesisleriyle benzer bir içerik kur.",
+   "spec": {
+    "tur": "reels",
+    "ust": "ANKARA KIZILCAHAMAM'DA",
+    "hook": [
+     "KAMU İLE",
+     "KONAKLAYIN"
+    ],
+    "alt": "SİVİL 1.600 TL'DEN!",
+    "hap": "🏛️ ANKARA KAMU MISAFİRHANELERİ",
+    "kartlar": [
+     {
+      "baslik": "Kızılcahamam Hakimevi",
+      "alt": "📍 Akçay Mah., Kızılcahamam",
+      "deger": ""
+     },
+     {
+      "baslik": "Kızılcahamam Ö.Evi",
+      "alt": "📍 Akçay Mah., Ankara Cad.",
+      "deger": ""
+     },
+     {
+      "baslik": "Ankara Polisevi",
+      "alt": "📍 Karşıyaka Mah., Gölbaşı",
+      "deger": ""
+     }
+    ],
+    "vurgu": "📞 REZERVASYON: 0312 736 32 06",
+    "dm_kutusu": [
+     "📲 TÜM ODA FİYATLARI İÇİN",
+     "UYGULAMA LİNKİ DM'DE!"
+    ],
+    "gonderi_metni": "Ankara'da bütçe dostu kamu konaklama seçeneklerini keşfedin!\n\n🌲 Kızılcahamam'da doğa ile iç içe konaklama imkanı.\n🏨 Öğretmenevi, polisevi ve hakimevi alternatifleri.\n📱 Tüm kamu misafirhanelerinin güncel fiyat ve iletişim bilgileri Rotalink'te!\n\n👉 Takip et, yorumlara \"ROTALINK\" yaz, uygulama linkini DM'den gönderelim! 📩\n\n📌 Kaydet, gezmeyi seven arkadaşını etiketle!\n\n#keşfet #ankara #kızılcahamam #misafirhane #konaklama",
+    "kaynaklar": [
+     "https://khamamogretmenevi.meb.k12.tr/meb_iys_dosyalar/06/18/971023/dosyalar/2026_06/6a4254f5e897a924138699_15_TEMMUZ_2026_F%C4%B0YAT_%C3%87%C4%B0ZELGES%C4%B0.pdf"
+    ],
+    "emin_olunmayan": []
+   },
+   "file": "media/d10.mp4",
+   "msg_id": 304,
+   "status": "taslak"
   }
  },
- "next_draft": 10,
+ "next_draft": 11,
  "history": {
   "2026-12-16": {
    "own": 46268,
