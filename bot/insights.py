@@ -114,10 +114,13 @@ def last_24h(st, hours=24):
         enriched = {m["id"]: m for m in analysis.enrich(st, u, d)}  # beğeni gizliyse kat/oran olmadan
         recent = [m for m in d["media"] if _age_h(m) <= hours]
         counts[u] = len(recent)
+        if not recent and d["media"]:
+            last = min(_age_h(m) for m in d["media"])
+            counts[u] = f"0 gönderi (sonuncusu {int(last)} saat önce)"
         posts += [{**m, **enriched.get(m["id"], {}), "sayfa": u} for m in recent]
     posts.sort(key=lambda m: m["timestamp"], reverse=True)
     summary = [f"🕐 SON {hours} SAATTE {len(posts)} YENİ GÖNDERİ"]
-    summary += [f"• @{u}: {n} gönderi" for u, n in counts.items()]
+    summary += [f"• @{u}: {n}" + (" gönderi" if isinstance(n, int) else "") for u, n in counts.items()]
     if posts:
         summary.append("\n👇 Yeniden eskiye. Beğendiğinin altındaki ✍️ Rotalink için üret'e bas.")
     send("\n".join(summary))
