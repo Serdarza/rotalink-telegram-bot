@@ -1,5 +1,5 @@
 {
- "offset": 97206336,
+ "offset": 97206337,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -551,10 +551,61 @@
    },
    "file": "media/d10.mp4",
    "msg_id": 304,
+   "status": "yenilendi"
+  },
+  "11": {
+   "kind": "reels",
+   "request": "Rakip gönderisi (@kamutesisleri, ❤️ 1459):\nAnkara’da kaplıcalı konaklama arayanlar için bir seçenek bulunuyor.\n\nKızılcahamam’daki Soğuksu Otel için belediyenin fiyat listesinde tek tarife var; kahvaltıyı, kaplıca kullanımını ve yer durumunu gitmeden tesise sorabilirsiniz.\nGüncel adres, telefon ve fiyat bilgileri kamutesisleri.com’da yer alıyor.\n\nAnkara’daki kamu tesislerinin listesini DM’den almak için yoruma ANKARA yazabilirsiniz.\nKaydedip daha sonra inceleyebilirsiniz.\n\n#kamutesisleri #kızılcahamam #termal\n\nBu gönderinin konusunu Rotalink için ÖZGÜN bir içeriğe çevir. Rakibin metnini ve tasarımını kopyalama; aynı konuyu Rotalink verisi ve kendi kurgunla anlat. Gönderi reklam/özel işletme ise aynı il veya bölgedeki uygun KAMU tesisleriyle benzer bir içerik kur.\nDÜZELTME: Misafirhaneler değil Kızılcahamam termal tesis gönderideki haberi resim Reels yapılacak",
+   "spec": {
+    "tur": "reels",
+    "ust": "ANKARA KIZILCAHAMAM'DA",
+    "hook": [
+     "KAPLICALI",
+     "KONAKLAMA"
+    ],
+    "alt": "TEK TARİFE AVANTAJIYLA!",
+    "hap": "♨️ TERMAL KONAKLAMA DETAYLARI",
+    "kartlar": [
+     {
+      "baslik": "Termal Kaplıca Keyfi",
+      "alt": "💧 Şifalı sular ve dinlenme",
+      "deger": ""
+     },
+     {
+      "baslik": "Belediye Tesisinde",
+      "alt": "📋 Tek tarife fiyat listesi",
+      "deger": ""
+     },
+     {
+      "baslik": "Kahvaltı ve Kaplıca",
+      "alt": "ℹ️ Girişte teyit ediniz",
+      "deger": ""
+     },
+     {
+      "baslik": "Tüm Kamu Tesisleri",
+      "alt": "📲 Güncel liste Rotalink'te",
+      "deger": ""
+     }
+    ],
+    "vurgu": "",
+    "dm_kutusu": [
+     "📲 TÜM ODA FİYATLARI İÇİN",
+     "UYGULAMA LİNKİ DM'DE!"
+    ],
+    "gonderi_metni": "Ankara'da şifalı sularla bütçe dostu bir termal tatil arayanlara müjde!\n\n♨️ Kızılcahamam'da kaplıca ve doğanın buluştuğu dinlenme fırsatı.\n📋 Belediye fiyat tarifesine göre tek liste avantajı sunuluyor.\n💧 Kahvaltı, kaplıca kullanımı ve oda durumu için gitmeden tesise danışabilirsiniz.\n📱 Ankara ve tüm illerdeki kamu tesislerinin güncel iletişim ve konum bilgileri Rotalink'te!\n\n👉 Takip et, yorumlara \"ROTALINK\" yaz, uygulama linkini DM'den gönderelim! 📩\n\n📌 Kaydet, gezmeyi seven arkadaşını etiketle!\n\n#keşfet #kızılcahamam #termal #kaplıca #ankara",
+    "kaynaklar": [
+     "https://kamutesisleri.com"
+    ],
+    "emin_olunmayan": [
+     "Soğuksu Otel güncel telefon numarası ve oda fiyatı Rotalink teyitli listesinde yer almadığından gitmeden önce belediye/tesis kanallarından doğrulanmalıdır."
+    ]
+   },
+   "file": "media/d11.mp4",
+   "msg_id": 309,
    "status": "taslak"
   }
  },
- "next_draft": 11,
+ "next_draft": 12,
  "history": {
   "2026-12-16": {
    "own": 46268,
