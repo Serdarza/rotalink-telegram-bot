@@ -255,10 +255,24 @@ def prices_in(text):
     return out
 
 
-def problems(spec, allowed, headline=None):
+NUM_RE = re.compile(r"\d+(?:[.,]\d+)*")
+
+
+def borrowed_numbers(vis, rakip, dosya):
+    """Görselde geçen ama yalnızca rakibin metninde olan (bizim verimizde olmayan) rakamlar."""
+    ours = set(NUM_RE.findall(dosya or ""))
+    theirs = set(NUM_RE.findall(rakip or ""))
+    return sorted({n for n in NUM_RE.findall(vis) if n in theirs and n not in ours and len(n.strip("0")) > 0})
+
+
+def problems(spec, allowed, headline=None, rakip="", dosya=""):
     """Üretilen tasarımdaki somut hatalar (yapay zekâya düzeltmesi için geri bildirilir)."""
     errs = []
     vis = visible_text(spec)
+    borrowed = borrowed_numbers(vis, rakip, dosya) if rakip else []
+    if borrowed:
+        errs.append("Şu rakamlar rakibin gönderisinden alınmış, bizim tesis verimizde yok (rakibin tesisi için "
+                    "geçerli, bizimki için değil): " + ", ".join(borrowed) + ". Kaldır ya da dosyadaki bir bilgiyle değiştir.")
     ps = set(prices_in(vis))
     if len(ps) > 1:
         errs.append(f"Görselde {len(ps)} farklı fiyat var; EN FAZLA 1 fiyat olmalı.")

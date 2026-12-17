@@ -204,7 +204,9 @@ RESEARCH_RULES = """ARAŞTIRMA DOSYASI KURALLARI (çok önemli):
 - Görseldeki tek fiyat için tesis dosyasındaki "MANŞET FİYAT"ı kullan ve kime/hangi odaya ait olduğunu belli et
   (ör. "SİVİL 1.600 TL'DEN"). Çocuk, ek yatak, paylaşımlı oda fiyatını manşet yapma. Hesaplama yapma.
 - Resmi sayfa/PDF/ansiklopedi bilgisini kullanabilirsin; kullandığın her kaynağın URL'sini "kaynaklar"a yaz.
-- Rakibin başlığını, cümlelerini, kart düzenini kopyalama; rakibin görselde neyi neden öne çıkardığından ilham al."""
+- Rakibin başlığını, cümlelerini, kart düzenini kopyalama; rakibin görselde neyi neden öne çıkardığından ilham al.
+- Rakibin gönderisindeki rakamlar (mesafe, süre, fiyat, kapasite) RAKİBİN tesisine aittir; bizim tesisler için kullanma.
+- Başlıkta "termal/kaplıca/kayak" gibi bir özellik vaat ediyorsan manşet fiyat da o özelliği taşıyan tesise ait olsun."""
 
 
 def _public(spec):
@@ -234,6 +236,8 @@ def generate_with_facilities(system, request_text, user, previous, max_tokens, c
     except Exception as e:
         print("araştırma/tesis verisi alınamadı:", e)
         res, ctx, iller = {"metin": "", "ekler": [], "kaynaklar": [], "fiyatlar": set(), "odak": []}, "", []
+    rakip = ((card or {}).get("caption") or "") + " " + " ".join(str(x) for x in (brief or {}).get("rakamlar") or []) \
+        + " " + " ".join(str(x) for x in (brief or {}).get("gorsel_yazilar") or [])
     system += "\n" + tesisler.RULE + "\n" + RESEARCH_RULES
     if brief:
         user += ("\nRAKİP GÖNDERİSİNİN ANALİZİ (görseller okunarak çıkarıldı; bilgi kaynağı DEĞİL, sadece konu/ilham):\n"
@@ -262,7 +266,8 @@ def generate_with_facilities(system, request_text, user, previous, max_tokens, c
                                 + ". Bunları hiçbir yerde kullanma; yalnızca listedeki tesisleri kullan.")
         except Exception as e:
             print("tesis kontrolü yapılamadı:", e)
-        feedback += research.problems(spec, res.get("fiyatlar") or set(), res.get("manset_fiyatlar"))
+        feedback += research.problems(spec, res.get("fiyatlar") or set(), res.get("manset_fiyatlar"),
+                                      rakip=rakip, dosya=(res.get("metin") or "") + ctx)
         if not feedback:
             break
         print("Düzeltme isteniyor:", feedback)

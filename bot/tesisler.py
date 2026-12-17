@@ -334,8 +334,10 @@ def focus(text, iller, ilceler=(), isimler=(), konu="", limit=4):
             score += 3 if manset(r) else 0
             scored.append((score, r))
     scored.sort(key=lambda x: -x[0])
-    if not scored:
-        return []
+    if not scored:  # özel bir eşleşme yok → ildeki fiyatı doğrulanmış, en uygun tesisler
+        pr = [(manset(r), r) for r in db["rows"] if r["il"] in (iller or [])]
+        pr = sorted([x for x in pr if x[0]], key=lambda x: x[0]["deger"])
+        return [r for _, r in pr[:min(limit, 3)]]
     top = scored[0][0]
     return [r for sc, r in scored[:limit] if sc >= max(10, top * 0.4)]
 
