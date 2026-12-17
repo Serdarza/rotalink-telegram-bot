@@ -93,10 +93,11 @@ def card_request(card):
             "bölgedeki uygun KAMU tesisleriyle benzer bir içerik kur.")
 
 
-def produce(st, request_text, kind, previous=None, prev_id=None):
-    send(f"⏳ Hazırlıyorum ({'Reels' if kind == 'reels' else 'görsel'})… 1-3 dk.")
+def produce(st, request_text, kind, previous=None, prev_id=None, card=None):
+    send(f"⏳ Hazırlıyorum ({'Reels' if kind == 'reels' else 'görsel'})… "
+         + ("rakip görselini okuyup tesisleri araştırıyorum, " if card else "tesisleri araştırıyorum, ") + "2-4 dk.")
     ensure_render_tools()
-    spec = make_spec(request_text, kind, previous)
+    spec = make_spec(request_text, kind, previous, card)
     did = str(st.get("next_draft", 1))
     st["next_draft"] = int(did) + 1
     MEDIA_DIR.mkdir(exist_ok=True)
@@ -122,11 +123,12 @@ def produce(st, request_text, kind, previous=None, prev_id=None):
         st["drafts"][prev_id]["status"] = "yenilendi"
 
 
-def produce_carousel(st, request_text, n, previous=None, prev_id=None):
-    send(f"⏳ {n} görsellik kaydırmalı gönderi hazırlanıyor… 1-3 dk.")
+def produce_carousel(st, request_text, n, previous=None, prev_id=None, card=None):
+    send(f"⏳ {n} görsellik kaydırmalı gönderi hazırlanıyor… "
+         + ("rakip görselini okuyup tesisleri araştırıyorum, " if card else "tesisleri araştırıyorum, ") + "2-4 dk.")
     ensure_render_tools()
     from carousel import render_carousel
-    spec = make_carousel_spec(request_text, n, previous)
+    spec = make_carousel_spec(request_text, n, previous, card)
     did = str(st.get("next_draft", 1))
     st["next_draft"] = int(did) + 1
     paths = render_carousel(spec, MEDIA_DIR, f"d{did}")
@@ -303,14 +305,14 @@ def handle_callback(st, cb):
             return send("Bu kartın bilgisi bulunamadı (çok eski olabilir). 🔎 ile listeyi yenile.")
         if not AI_KEY:
             return send("Kaydırmalı gönderi için Gemini anahtarı gerekli (GEMINI_API_KEY).")
-        return produce_carousel(st, card_request(card), int(action[2:]))
+        return produce_carousel(st, card_request(card), int(action[2:]), card=card)
     if action in ("gi", "gr"):
         kind = "reels" if action == "gr" else "gorsel"
         if AI_KEY:
             card = (st.get("cards") or {}).get(did)
             if not card:
                 return send("Bu kartın bilgisi bulunamadı (çok eski olabilir). 🔎 ile listeyi yenile.")
-            return produce(st, card_request(card), kind)
+            return produce(st, card_request(card), kind, card=card)
         return studio.create(st, kind, mid=did)
     if action == "rq":
         return studio.cancel(st, did)

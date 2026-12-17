@@ -15,9 +15,21 @@ bilgilerini verir. Detaylı fiyatlar uygulamadadır. Dil: Türkçe. Kitle: tatil
 personeli ve sivil vatandaşlar."""
 
 
-def claude(system, user, web=False, max_tokens=4000):
+def _b64(data):
+    import base64
+    return base64.b64encode(data).decode()
+
+
+def claude(system, user, web=False, max_tokens=4000, attachments=None):
+    content = user
+    if attachments:
+        content = []
+        for mime, data in attachments:
+            typ = "document" if mime == "application/pdf" else "image"
+            content.append({"type": typ, "source": {"type": "base64", "media_type": mime, "data": _b64(data)}})
+        content.append({"type": "text", "text": user})
     body = {"model": ANTHROPIC_MODEL, "max_tokens": max_tokens, "system": system,
-            "messages": [{"role": "user", "content": user}]}
+            "messages": [{"role": "user", "content": content}]}
     if web:
         body["tools"] = [{"type": "web_search_20250305", "name": "web_search", "max_uses": 6}]
     r = requests.post("https://api.anthropic.com/v1/messages", json=body, timeout=600,
@@ -52,13 +64,17 @@ def _pick_gemini_model():
     raise RuntimeError("Gemini anahtarıyla kullanılabilen model bulunamadı: " + str(r.get("error", ""))[:200])
 
 
-def gemini(system, user, web=False, max_tokens=8000, _sources=None, model=None):
+def gemini(system, user, web=False, max_tokens=8000, _sources=None, model=None, attachments=None, json_mode=False):
     global _gemini_model, _no_search
     model = model or _gemini_model or GEMINI_MODEL
     web = web and not _no_search
+    parts = [{"inline_data": {"mime_type": mime, "data": _b64(data)}} for mime, data in attachments or []]
+    parts.append({"text": user})
     body = {"systemInstruction": {"parts": [{"text": system}]},
-            "contents": [{"role": "user", "parts": [{"text": user}]}],
+            "contents": [{"role": "user", "parts": parts}],
             "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.7}}
+    if json_mode and not web:  # arama aracıyla JSON modu birlikte kullanılamıyor
+        body["generationConfig"]["responseMimeType"] = "application/json"
     if web:
         body["tools"] = [{"google_search": {}}]
     # Ücretsiz katman: her Flash modeli günde ~20 istek, Flash Lite günde ~500 → sırayla dene, en son Lite
@@ -118,11 +134,12 @@ def gemini(system, user, web=False, max_tokens=8000, _sources=None, model=None):
     return text
 
 
-def llm(system, user, web=False, max_tokens=6000, sources=None, light=False):
+def llm(system, user, web=False, max_tokens=6000, sources=None, light=False, attachments=None, json_mode=False):
     if GEMINI_KEY:  # light: küçük işler ayrı kotası olan hafif modelle
         return gemini(system, user, web=web, max_tokens=max_tokens, _sources=sources,
-                      model="gemini-flash-lite-latest" if light else None)
-    return claude(system, user, web=web, max_tokens=max_tokens)
+                      model="gemini-flash-lite-latest" if light else None, attachments=attachments,
+                      json_mode=json_mode)
+    return claude(system, user, web=web, max_tokens=max_tokens, attachments=attachments)
 
 
 def parse_json(text):
@@ -137,7 +154,8 @@ def parse_json(text):
 def ideas_from_posts(posts):
     system = BRAND + "\nSen bir Instagram içerik stratejistisin. Kısa ve net yaz."
     user = ("Takip ettiğim sayfaların son 30 günde en çok beğeni alan gönderileri (JSON):\n"
-            + json.dumps(posts, ensure_ascii=False)[:15000]
+            + json.dumps([{k: v for k, v in p.items() if k not in ("children", "media_url", "thumbnail_url", "images")}
+                          for p in posts], ensure_ascii=False)[:15000]
             + "\n\nBunlardan Rotalink'e uyarlanabilecek 5 içerik fikri çıkar. Kopyalama yok, formatı/konuyu uyarla. "
               "Sadece JSON dizi döndür: [{\"baslik\": \"..\", \"neden\": \"hangi gönderi neden tuttu, 1 cümle\", "
               "\"tur\": \"gorsel\" veya \"reels\", \"uret_metni\": \"bu fikri üretmek için bota yazılacak tek cümle\"}]")
@@ -175,54 +193,98 @@ Kurallar:
   "📌 Kaydet, gezmeyi seven arkadaşını etiketle!", son satırda TAM 5 kısa tek kelimelik popüler hashtag, #keşfet dahil."""
 
 
-def generate_with_facilities(system, request_text, user, previous, max_tokens):
-    """Rotalink tesis listesini ekler, cevabı üretir; listede olmayan/kapalı tesis yazılırsa reddedip yeniden ister."""
+RESEARCH_RULES = """ARAŞTIRMA DOSYASI KURALLARI (çok önemli):
+- İçeriği "ODAK TESİSLER" üzerine kur. Kartların/slaytların her biri o tesislere ait SOMUT bir bilgi taşısın:
+  tarife başlığı (ör. "Termal Oteli"), oda tipi ve fiyat satırı, giriş-çıkış saati, fiyata dahil olanlar, kurallar,
+  indirimler, telefon, ilçe/adres, yakındaki gezi yeri ve özelliği. "Konforlu oda", "huzur", "keyif",
+  "bütçe dostu" gibi genel laflar YASAK.
+- Rakip gönderisindeki tesis Rotalink verisinde yoksa (özel/belediye oteli) onun adını yazma; aynı ilçe/bölgedeki
+  ODAK kamu tesisleriyle aynı ihtiyaca (termal, kayak, deniz, kahvaltı…) cevap veren özgün bir içerik kur.
+- Başlıkta bir ilçe yazıyorsan kartlarda yalnızca o ilçedeki tesisleri kullan.
+- Görseldeki tek fiyat için tesis dosyasındaki "MANŞET FİYAT"ı kullan ve kime/hangi odaya ait olduğunu belli et
+  (ör. "SİVİL 1.600 TL'DEN"). Çocuk, ek yatak, paylaşımlı oda fiyatını manşet yapma. Hesaplama yapma.
+- Resmi sayfa/PDF/ansiklopedi bilgisini kullanabilirsin; kullandığın her kaynağın URL'sini "kaynaklar"a yaz.
+- Rakibin başlığını, cümlelerini, kart düzenini kopyalama; rakibin görselde neyi neden öne çıkardığından ilham al."""
+
+
+def _public(spec):
+    return {k: v for k, v in (spec or {}).items() if not k.startswith("_")}
+
+
+def generate_with_facilities(system, request_text, user, previous, max_tokens, card=None):
+    """Araştırma dosyası (rakip görsel analizi + odak tesisler + resmi kaynak + gezi yerleri) ile üretir,
+    sonra tesis adı / fiyat / genel laf kontrolü yapıp gerekirse düzelttirir."""
+    import research
     import tesisler
-    probe = request_text + " " + json.dumps(previous or {}, ensure_ascii=False)
+    meta = dict((previous or {}).get("_arastirma") or {})
+    brief = meta.get("brief")
+    if card and brief is None:
+        brief = research.analyze_post(card, llm, parse_json)
+    probe = request_text + " " + json.dumps(_public(previous), ensure_ascii=False)
     try:
-        ctx, iller = tesisler.context(probe)
-        if not iller:  # istekte il adı yok → hangi illerle ilgili olduğunu yapay zekâya sor
+        iller = tesisler.iller_in(probe + " " + json.dumps(brief or {}, ensure_ascii=False))
+        if not iller and not (brief or {}).get("il"):
+            iller = sorted({g["il"] for g in research.yer_eslesme(probe, [])})[:1]  # «Soğuksu» → Ankara
+        if not iller and not (brief or {}).get("il"):  # istekte il adı yok → hangi illerle ilgili olduğunu sor
             raw = llm("Sadece JSON dizi döndür: isteğin ilgili olduğu Türkiye il adları (en fazla 6), ör. [\"Erzurum\"]. "
                       "Genel bir istekse en uygun 3-6 ili seç.", request_text, max_tokens=300, light=True)
             iller = [i for i in json.loads(re.search(r"\[.*\]", raw, re.S).group(0)) if isinstance(i, str)][:6]
-            ctx, iller = tesisler.context(probe, iller)
+        res = research.gather(probe, brief, iller)
+        ctx, iller = tesisler.context(probe, res["iller"]) if res["iller"] else ("", [])
     except Exception as e:
-        print("tesis verisi alınamadı:", e)
-        ctx, iller = "", []
-    system += "\n" + tesisler.RULE
+        print("araştırma/tesis verisi alınamadı:", e)
+        res, ctx, iller = {"metin": "", "ekler": [], "kaynaklar": [], "fiyatlar": set(), "odak": []}, "", []
+    system += "\n" + tesisler.RULE + "\n" + RESEARCH_RULES
+    if brief:
+        user += ("\nRAKİP GÖNDERİSİNİN ANALİZİ (görseller okunarak çıkarıldı; bilgi kaynağı DEĞİL, sadece konu/ilham):\n"
+                 + json.dumps({k: v for k, v in brief.items() if not k.startswith("_")}, ensure_ascii=False) + "\n")
+    if res.get("metin"):
+        user += "\n=== ARAŞTIRMA DOSYASI ===\n" + res["metin"] + "\n=== DOSYA SONU ===\n"
     if ctx:
         user += (f"\nRotalink tesis listesi ({', '.join(iller)}; yalnızca AÇIK tesisler; fiyatlar resmi 2026 tarifesi). "
-                 f"Tesis adı, adres, telefon ve fiyatı SADECE buradan al:\n{ctx}\n")
+                 f"Tesis adı, adres, telefon ve fiyatı SADECE buradan ya da araştırma dosyasından al:\n{ctx}\n")
     else:
         user += "\nRotalink tesis listesi: BOŞ. Bu yüzden hiçbir tesis adı yazma.\n"
-    found, bad = [], []
-    for attempt in range(2):
+    found, feedback = [], []
+    spec = None
+    for attempt in range(3):
         extra = ""
-        if bad:
-            extra = ("\n\nÖNCEKİ CEVABIN REDDEDİLDİ: şu tesisler Rotalink listesinde yok ya da kapalı/yıkık: "
-                     + ", ".join(bad) + ". Bunları hiçbir yerde kullanma; yalnızca listedeki tesisleri kullan.")
-        spec = parse_json(llm(system, user + extra, web=True, max_tokens=max_tokens, sources=found))
+        if feedback:
+            extra = ("\n\nÖNCEKİ CEVABIN REDDEDİLDİ, şunları düzelt:\n- " + "\n- ".join(feedback)
+                     + "\nÖnceki cevabın:\n" + json.dumps(_public(spec), ensure_ascii=False)[:6000])
+        spec = parse_json(llm(system, user + extra, web=True, max_tokens=max_tokens, sources=found,
+                              attachments=res.get("ekler") or None))
+        feedback = []
         try:
             bad = tesisler.invalid(spec)
+            if bad:
+                feedback.append("Şu tesisler Rotalink listesinde yok ya da kapalı/yıkık: " + ", ".join(bad)
+                                + ". Bunları hiçbir yerde kullanma; yalnızca listedeki tesisleri kullan.")
         except Exception as e:
             print("tesis kontrolü yapılamadı:", e)
-            bad = []
-        if not bad:
+        feedback += research.problems(spec, res.get("fiyatlar") or set(), res.get("manset_fiyatlar"))
+        if not feedback:
             break
-        print("Listede olmayan tesis:", bad)
-    else:
-        raise RuntimeError("Yapay zekâ Rotalink verisinde olmayan ya da kapalı tesis yazmakta ısrar etti ("
-                           + ", ".join(bad) + "). İsteği il adıyla tekrar yaz.")
+        print("Düzeltme isteniyor:", feedback)
+    if feedback and any("Rotalink listesinde yok" in f for f in feedback):
+        raise RuntimeError("Yapay zekâ Rotalink verisinde olmayan ya da kapalı tesis yazmakta ısrar etti. "
+                           "İsteği il/ilçe adıyla tekrar yaz.")
+    if feedback:  # küçük kusurlar: taslağı yine gönder ama kullanıcıyı uyar
+        spec.setdefault("emin_olunmayan", []).extend("Otomatik kontrol: " + f for f in feedback)
+    src = list(dict.fromkeys((spec.get("kaynaklar") or []) + res.get("kaynaklar", []) +
+                             [r["fiyat_kaynak"] for r in res.get("odak", []) if r.get("fiyat_kaynak")]))
+    spec["kaynaklar"] = [s for s in src if isinstance(s, str) and s.startswith("http")][:8] or spec.get("kaynaklar")
+    spec["_arastirma"] = {"brief": brief or {}, "odak": [r["isim"] for r in res.get("odak", [])]}
     return spec, found
 
 
-def make_spec(request_text, kind, previous=None):
+def make_spec(request_text, kind, previous=None, card=None):
     system = BRAND + "\nSen Rotalink'in sosyal medya tasarımcısı ve araştırmacısısın.\n" + SPEC_RULES
     user = f"İstek: {request_text}\nİstenen tür: {kind}\n"
     if previous:
         user += ("\nBu önceki tasarımı isteğe göre düzelt, istenmeyen yerleri aynen koru:\n"
-                 + json.dumps(previous, ensure_ascii=False))
-    spec, found = generate_with_facilities(system, request_text, user, previous, 8000)
+                 + json.dumps(_public(previous), ensure_ascii=False))
+    spec, found = generate_with_facilities(system, request_text, user, previous, 8000, card)
     spec["tur"] = kind
     spec["gonderi_metni"] = fix_hashtags(spec.get("gonderi_metni", ""))
     if found and not spec.get("kaynaklar"):
@@ -280,13 +342,13 @@ Kurallar:
   (konuya uygun kısa bir il etiketi kullanabilirsin, ör. #ankara). Uzun/birleşik etiket yok."""
 
 
-def make_carousel_spec(request_text, n, previous=None):
+def make_carousel_spec(request_text, n, previous=None, card=None):
     system = BRAND + "\nSen Rotalink'in sosyal medya tasarımcısı ve araştırmacısısın.\n" + carousel_rules(n)
     user = f"İstek: {request_text}\nKaydırmalı gönderi, toplam {n} görsel.\n"
     if previous:
         user += ("\nBu önceki tasarımı isteğe göre düzelt, istenmeyen yerleri aynen koru:\n"
-                 + json.dumps(previous, ensure_ascii=False))
-    spec, found = generate_with_facilities(system, request_text, user, previous, 9000)
+                 + json.dumps(_public(previous), ensure_ascii=False))
+    spec, found = generate_with_facilities(system, request_text, user, previous, 9000, card)
     k = max(n - 2, 1)
     spec["slaytlar"] = (spec.get("slaytlar") or [])[:k]
     if not spec["slaytlar"]:

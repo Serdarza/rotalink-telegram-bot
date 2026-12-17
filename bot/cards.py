@@ -60,7 +60,12 @@ def register(st, p):
         return
     cards = st.setdefault("cards", {})
     cards[p["id"]] = {k: p.get(k) for k in ("sayfa", "caption", "permalink", "like_count", "comments_count",
-                                             "timestamp", "media_product_type", "thumbnail_url")}
+                                             "timestamp", "media_product_type", "media_type", "thumbnail_url",
+                                             "media_url")}
+    imgs = [c.get("media_url") for c in (p.get("children") or {}).get("data", [])
+            if c.get("media_url") and c.get("media_type") != "VIDEO"]
+    if imgs:  # kaydırmalı gönderinin görselleri (içerik üretilirken okunur)
+        cards[p["id"]]["images"] = imgs[:6]
     for k in list(cards)[:-80]:
         cards.pop(k)
 

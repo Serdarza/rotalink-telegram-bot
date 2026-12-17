@@ -59,6 +59,12 @@ Telegram'da bekleyen mesaj varsa `poll.yml` hemen, 10 dakikada bir `poll.yml`, h
 - `poll.yml` (~5 dk'da bir): yeni mesaj yoksa saniyeler içinde biter. Varsa kurulum yapıp işler.
 - `scan.yml` (her gün 08:37): sayfaları tarar, fikirleri gönderir.
 - Fiyatlar önce **Serdarza/rotalink-data** veritabanından, yoksa web aramasından alınır; görselde en fazla 1 fiyat olur.
+- Üretim öncesi araştırma (`bot/research.py`): rakip gönderisinin görselleri (kaydırmalıların tüm kareleri) yapay
+  zekâya okutulur; içerik **odak tesisler** üzerine kurulur (adı geçen tesis, yoksa aynı ilçedeki ve aynı ihtiyaca —
+  termal, kayak… — uyan kamu tesisleri). Her odak tesisin tam tarifesi, dahil olanlar, kurallar, telefonları, resmi
+  kaynak sayfası/PDF'i, yakındaki gezi yerleri ve Vikipedi özeti eklenir. Çıktı kontrol edilir: veride olmayan fiyat,
+  görselde 1'den fazla fiyat, çocuk/ek yatak fiyatını manşet yapma ve "konforlu, huzur" gibi boş kartlar reddedilip
+  düzelttirilir.
 - Medya `media/` klasörüne yazılır (Instagram buradan okur), paylaşım/iptal sonrası silinir. Repo bu yüzden
   **public** olmalı; şifreler yalnızca GitHub Secrets'tadır.
 - Müzik API ile eklenemez; Reels sessiz yüklenir, istersen paylaşımdan sonra uygulamadan müzik ekleyebilirsin.

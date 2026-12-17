@@ -106,10 +106,15 @@ def graph_post(path, params):
 
 def discover(username, limit=50):
     """Herkese açık işletme/içerik üretici hesabının son gönderileri (Business Discovery)."""
-    fields = (f"business_discovery.username({username})"
-              f"{{username,followers_count,media.limit({limit})"
-              "{caption,like_count,comments_count,timestamp,permalink,media_type,media_product_type,thumbnail_url,media_url}}")
-    js = graph_get(IG_USER_ID, {"fields": fields})
+    base = "caption,like_count,comments_count,timestamp,permalink,media_type,media_product_type,thumbnail_url,media_url"
+    def q(extra):
+        return graph_get(IG_USER_ID, {"fields": f"business_discovery.username({username})"
+                                                f"{{username,followers_count,media.limit({limit}){{{base}{extra}}}}}"})
+    try:  # kaydırmalı gönderilerin tüm görselleri (desteklenmezse eski alanlarla devam)
+        js = q(",children{media_url,media_type}")
+    except RuntimeError as e:
+        print("children alınamadı:", e)
+        js = q("")
     bd = js["business_discovery"]
     return bd.get("followers_count"), bd.get("media", {}).get("data", [])
 
