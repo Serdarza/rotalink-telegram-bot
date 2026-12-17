@@ -23,7 +23,17 @@ jobs:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           OFFSET=$(python3 -c "import json;print(json.load(open('state/state.json')).get('offset',0))")
-          N=$(curl -s "https://api.telegram.org/bot${TOKEN}/getUpdates?offset=${OFFSET}&timeout=0" | python3 -c "import sys,json;print(len(json.load(sys.stdin).get('result',[])))")
+          # Telegram anlık boş/HTML cevap dönerse adım çökmesin: 3 kez dene, yine olmazsa
+          # N=1 say ki bot/poll.py çalışıp kendi hata toleransıyla mesajları çeksin.
+          RESP=$(curl -s --retry 3 --retry-all-errors --retry-delay 2 --max-time 20 \
+            "https://api.telegram.org/bot${TOKEN}/getUpdates?offset=${OFFSET}&timeout=0" || true)
+          N=$(printf '%s' "$RESP" | python3 -c "
+          import sys,json
+          try:
+              d=json.load(sys.stdin); print(len(d.get('result',[])) if d.get('ok') else 1)
+          except Exception:
+              print(1)")
+          [ "$N" = "1" ] && [ -z "$RESP" ] && echo "::warning::Telegram getUpdates boş cevap döndü; bot yine de çalıştırılıyor."
           DUE=$(python3 -c "
           import json,datetime as d
           q=json.load(open('state/state.json')).get('queue',[])
