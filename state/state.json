@@ -1,5 +1,5 @@
 {
- "offset": 97206344,
+ "offset": 97206345,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -7533,12 +7533,22 @@
    "olur@olur.bel.tr": "2026-12-17 15:20",
    "192245@meb.k12.tr": "2026-12-17 16:19",
    "aksaraykonukevi@anadolu.edu.tr": "2026-12-17 16:19",
-   "ankaravilayetlerevi@vilayetler.gov.tr": "2026-12-17 16:20"
+   "ankaravilayetlerevi@vilayetler.gov.tr": "2026-12-17 16:20",
+   "bilgi@eyuder.org": "2026-12-18 09:15",
+   "pdr@pdr.org.tr": "2026-12-18 09:15",
+   "iletisim@ogretmenagi.org": "2026-12-18 09:15",
+   "orav@orav.org.tr": "2026-12-18 09:15",
+   "erg@sabanciuniv.edu": "2026-12-18 09:16",
+   "tegv@tegv.org": "2026-12-18 09:16",
+   "bilgi@matder.org.tr": "2026-12-18 09:16",
+   "iletisim@bte.org.tr": "2026-12-18 09:16",
+   "info@inged.org.tr": "2026-12-18 09:16",
+   "bilgi@tck.org.tr": "2026-12-18 09:17"
   },
   "istemeyen": [],
   "hatali": {},
-  "gun": "2026-12-17",
-  "bugun": 30,
+  "gun": "2026-12-18",
+  "bugun": 10,
   "gunluk": 30,
   "ekstra": [
    {
