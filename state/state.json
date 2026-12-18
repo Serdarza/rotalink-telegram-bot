@@ -1,5 +1,5 @@
 {
- "offset": 97206343,
+ "offset": 97206344,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -7540,7 +7540,57 @@
   "gun": "2026-12-17",
   "bugun": 30,
   "gunluk": 30,
-  "ekstra": []
- },
- "await": "mailekle"
+  "ekstra": [
+   {
+    "eposta": "bilgi@eyuder.org",
+    "isim": "EYUDER",
+    "eklendi": "2026-12-18"
+   },
+   {
+    "eposta": "pdr@pdr.org.tr",
+    "isim": "Türk PDR Derneği",
+    "eklendi": "2026-12-18"
+   },
+   {
+    "eposta": "iletisim@ogretmenagi.org",
+    "isim": "Öğretmen Ağı",
+    "eklendi": "2026-12-18"
+   },
+   {
+    "eposta": "orav@orav.org.tr",
+    "isim": "ÖRAV",
+    "eklendi": "2026-12-18"
+   },
+   {
+    "eposta": "erg@sabanciuniv.edu",
+    "isim": "ERG",
+    "eklendi": "2026-12-18"
+   },
+   {
+    "eposta": "tegv@tegv.org",
+    "isim": "TEGV",
+    "eklendi": "2026-12-18"
+   },
+   {
+    "eposta": "bilgi@matder.org.tr",
+    "isim": "MATDER",
+    "eklendi": "2026-12-18"
+   },
+   {
+    "eposta": "iletisim@bte.org.tr",
+    "isim": "BTE Derneği",
+    "eklendi": "2026-12-18"
+   },
+   {
+    "eposta": "info@inged.org.tr",
+    "isim": "İNGED",
+    "eklendi": "2026-12-18"
+   },
+   {
+    "eposta": "bilgi@tck.org.tr",
+    "isim": "Türk Coğrafya Kurumu",
+    "eklendi": "2026-12-18"
+   }
+  ]
+ }
 }
