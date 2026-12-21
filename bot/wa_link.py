@@ -12,31 +12,32 @@ from urllib.parse import quote
 
 from common import now_tr, send
 
-DEFAULT_TEMPLATE = """Merhaba {tesis} yetkilisi,
+DEFAULT_TEMPLATE = """Merhaba *{tesis}* yetkilisi,
 
-Türkiye genelinde tatil, konaklama ve tesis rehberi sunan Rotalink mobil uygulaması ile aylık 8 milyon+ izlenmeye ulaşan Instagram ve Facebook sayfalarımız adına yazıyorum.
+Türkiye genelinde konaklama ve tesis rehberi sunan *Rotalink* mobil uygulaması ile *aylık 8 milyon+ izlenmeye* ulaşan Instagram ve Facebook sayfalarımız adına yazıyorum.
 
-Bölgenize termal tatil ve konaklama planlayan ailelere ve gezginlere yönelik uygulamamızın Kampanya & Fırsatlar bölümünde seçkin termal tesislere yer veriyoruz.
+Bölgenize termal tatil planlayan aileler ve gezginler için uygulamamızın *Kampanya & Fırsatlar* bölümünde seçkin tesislere yer veriyoruz.
 
-Tesisinizi; web siteniz/rezervasyon linkiniz, doğrudan WhatsApp, telefon ve yol tarifi butonlarıyla aylık 1.000 TL karşılığında Rotalink Kampanya bölümünde yayınlayabilir, sosyal medya kitlemizle de buluşturabiliriz.
+*Aylık sadece 1.000 TL* karşılığında tesisinizi:
+✅ *Doğrudan WhatsApp, telefon ve rezervasyon/web linkinizle*
+✅ *Tek dokunuşla yol tarifi butonuyla*
+✅ *Rotalink Kampanya & Fırsatlar* bölümünde ve sosyal medya kitlemizle buluşturabiliriz.
 
-Uygulamamızı ve hesaplarımızı incelemek isterseniz:
-
-🌐 Web: https://rotalink.tr/
-📸 Instagram: https://www.instagram.com/rotalink_tr/
-📱 Android: https://play.google.com/store/apps/details?id=com.serdarza.rotalink&hl=tr
-🍎 iOS: https://apps.apple.com/us/app/rotalink-kamu-misafirhaneleri/id6764678799
+Uygulamamız ve hesaplarımız:
+🌐 *Web:* https://rotalink.tr/
+📸 *Instagram:* https://www.instagram.com/rotalink_tr/
+📱 *Android:* https://play.google.com/store/apps/details?id=com.serdarza.rotalink&hl=tr
+🍎 *iOS:* https://apps.apple.com/us/app/rotalink-kamu-misafirhaneleri/id6764678799
 
 İş birliği düşünürseniz buradan dönüş yapabilirsiniz. İyi çalışmalar dilerim.
 
-Rotalink Ekibi"""
+*Rotalink Ekibi*"""
 
 PHONE_RE = re.compile(r"(\+?\s*(?:00)?\s*(?:90)?\s*0?\s*[1-9]\d[\d\s().-]{7,16}\d)")
 
 
 def _cfg(st):
     c = st.setdefault("wa", {})
-    c.setdefault("template", DEFAULT_TEMPLATE)
     c.setdefault("history", {})  # "905xxxxxxxxx" -> {"name": ..., "date": ...}
     return c
 
@@ -174,7 +175,7 @@ def handle(st, action):
             "Tesis adının otomatik geleceği yere {tesis} yaz (ör. «Merhaba {tesis} yetkilisi,»):"
         )
     if action == "reset":
-        c["template"] = DEFAULT_TEMPLATE
+        c.pop("template", None)
         return send("✅ Şablon varsayılan Rotalink termal iş birliği metnine sıfırlandı.")
     if action == "hist":
         hist = c.get("history") or {}
