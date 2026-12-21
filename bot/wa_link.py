@@ -19,9 +19,9 @@ Türkiye genelinde tatil, gezi, yeme-içme ve tesis rehberi sunan *Rotalink* mob
 Bölgenize seyahat ve ziyaret planlayan aileler ile gezginler için uygulamamızın *Kampanya & Fırsatlar* bölümünde seçkin işletmelere ve tesislere yer veriyoruz.
 
 *Aylık sadece 1.000 TL* karşılığında işletmenizi:
-✅ *Doğrudan WhatsApp, telefon ve web/rezervasyon linkinizle*
-✅ *Tek dokunuşla yol tarifi butonuyla*
-✅ *Rotalink Kampanya & Fırsatlar* bölümünde ve sosyal medya kitlemizle buluşturabiliriz.
+✅ *Rotalink Kampanya & Fırsatlar* bölümünde yayınlıyoruz
+✅ *Doğrudan WhatsApp, telefon, web/rezervasyon linki ve yol tarifi* butonlarıyla ekliyoruz
+✅ *Instagram ve Facebook sayfalarımızdan paylaşım yaparak* aylık 8 milyon+ izlenen kitlemizle buluşturuyoruz
 
 Uygulamamız ve hesaplarımız:
 🌐 *Web:* https://rotalink.tr/
