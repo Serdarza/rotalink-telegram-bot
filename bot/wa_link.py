@@ -14,12 +14,12 @@ from common import now_tr, send
 
 DEFAULT_TEMPLATE = """Merhaba *{tesis}* yetkilisi,
 
-Türkiye genelinde konaklama ve tesis rehberi sunan *Rotalink* mobil uygulaması ile *aylık 8 milyon+ izlenmeye* ulaşan Instagram ve Facebook sayfalarımız adına yazıyorum.
+Türkiye genelinde tatil, gezi, yeme-içme ve tesis rehberi sunan *Rotalink* mobil uygulaması ile *aylık 8 milyon+ izlenmeye* ulaşan Instagram ve Facebook sayfalarımız adına yazıyorum.
 
-Bölgenize termal tatil planlayan aileler ve gezginler için uygulamamızın *Kampanya & Fırsatlar* bölümünde seçkin tesislere yer veriyoruz.
+Bölgenize seyahat ve ziyaret planlayan aileler ile gezginler için uygulamamızın *Kampanya & Fırsatlar* bölümünde seçkin işletmelere ve tesislere yer veriyoruz.
 
-*Aylık sadece 1.000 TL* karşılığında tesisinizi:
-✅ *Doğrudan WhatsApp, telefon ve rezervasyon/web linkinizle*
+*Aylık sadece 1.000 TL* karşılığında işletmenizi:
+✅ *Doğrudan WhatsApp, telefon ve web/rezervasyon linkinizle*
 ✅ *Tek dokunuşla yol tarifi butonuyla*
 ✅ *Rotalink Kampanya & Fırsatlar* bölümünde ve sosyal medya kitlemizle buluşturabiliriz.
 
