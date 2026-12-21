@@ -31,4 +31,11 @@ if __name__ == "__main__":
         traceback.print_exc()
         from common import send
         send(f"⚠️ Tanıtım maili hatası: {e}")
+    try:
+        import ig_dm
+        dm_n = ig_dm.check_inbox(st, quiet=True)
+        if dm_n:
+            print(f"{dm_n} Instagram DM işlendi")
+    except Exception:
+        traceback.print_exc()
     save_state(st)

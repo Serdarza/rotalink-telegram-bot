@@ -26,16 +26,18 @@ B = {
     "iste": "✍️ İçerik iste",
     "liste": "📋 Takip listesi", "ekle": "➕ Sayfa ekle", "sil": "➖ Sayfa sil",
     "mail": "📧 Kurumlara mail",
+    "dm": "💬 Instagram DM",
     "yardim": "❓ Yardım",
 }
 LEGACY = {"🔎 öneri al": "oneri", "/oneri": "oneri", "/sayfalar": "liste", "/start": "yardim",
           "/yardim": "yardim", "/help": "yardim", "🔥 viral kontrol": "son24", "/son24": "son24",
-          "/viral": "viral"}
+          "/viral": "viral", "/dm": "dm"}
 KEYBOARD = json.dumps({"keyboard": [
     [{"text": B["oneri"]}, {"text": B["son24"]}],
     [{"text": B["perf"]}, {"text": B["rapor"]}],
     [{"text": B["firsat"]}, {"text": B["iste"]}],
-    [{"text": B["fiyat"]}, {"text": B["takvim"]}, {"text": B["mail"]}],
+    [{"text": B["fiyat"]}, {"text": B["takvim"]}],
+    [{"text": B["mail"]}, {"text": B["dm"]}],
     [{"text": B["liste"]}, {"text": B["ekle"]}, {"text": B["sil"]}]],
     "resize_keyboard": True, "is_persistent": True})
 
@@ -57,6 +59,7 @@ HELP = """🤖 ROTALINK BÜYÜME ASİSTANI
 ⏰ Özel günler — tatil/bayram öncesi 30-14-5 gün kala hatırlatma
 
 📧 Kurumlara mail — rotalinkinfo@gmail.com'dan kurumlara tanıtım maili (önizleme, başlat/durdur, durum)
+💬 Instagram DM — gelen DM'lere yapay zekâ cevabı, Telegram'dan botu eğitme ve canlı test
 
 📋 ➕ ➖ Takip listesini yönet
 ⏱ İlk mesaja cevap ~1 dk sürer; sonraki 5 dakika butonlar anında çalışır."""
@@ -190,6 +193,9 @@ def handle_text(st, text, reply_to_id):
     if cmd == "mail":
         import mailer
         return mailer.handle(st, "stat")
+    if cmd == "dm":
+        import ig_dm
+        return ig_dm.show_panel(st)
     if cmd == "liste":
         return menu("📋 Takip edilenler:\n" + ("\n".join("@" + p for p in st["pages"]) or "boş"))
     if cmd == "ekle":
@@ -238,6 +244,12 @@ def handle_text(st, text, reply_to_id):
     if waiting == "mailekle":
         import mailer
         return mailer.on_text(st, t)
+    if waiting == "dm_egit":
+        import ig_dm
+        return ig_dm.on_train_text(st, t)
+    if waiting == "dm_test":
+        import ig_dm
+        return ig_dm.on_test_text(st, t)
     if not waiting and "@" in t:
         import mailer
         if mailer.looks_like_list(t):  # sadece adres yapıştırıldıysa doğrudan ekle
@@ -299,6 +311,9 @@ def handle_callback(st, cb):
     if action == "mail":
         import mailer
         return mailer.handle(st, did)
+    if action == "dm":
+        import ig_dm
+        return ig_dm.handle(st, did)
     if action == "gen":
         return studio.ask_kind(st, did)
     if action == "gc":
@@ -409,6 +424,11 @@ def main():
     except Exception as e:
         traceback.print_exc()
         send(f"⚠️ Taslak önizleme hatası: {e}")
+    try:
+        import ig_dm
+        ig_dm.check_inbox(st, quiet=True)
+    except Exception as e:
+        traceback.print_exc()
     save_state(st)
 
     started = last = time.time()

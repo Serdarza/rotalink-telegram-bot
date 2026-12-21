@@ -40,7 +40,11 @@ jobs:
           now=d.datetime.now(d.timezone.utc)
           print(sum(1 for x in q if x.get('status')=='bekliyor' and x.get('due') and d.datetime.fromisoformat(x['due'])<=now))")
           OUT=$(ls outbox/r*.json 2>/dev/null | wc -l)
-          echo "count=$((N + DUE + OUT))" >> "$GITHUB_OUTPUT"
+          DM=$(python3 -c "
+          import json
+          m=json.load(open('state/state.json')).get('ig_dm',{}).get('mode','onay')
+          print(1 if m in ('oto','onay') else 0)")
+          echo "count=$((N + DUE + OUT + DM))" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@v5
         if: steps.check.outputs.count != '0'
