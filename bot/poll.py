@@ -26,16 +26,18 @@ B = {
     "iste": "✍️ İçerik iste",
     "liste": "📋 Takip listesi", "ekle": "➕ Sayfa ekle", "sil": "➖ Sayfa sil",
     "mail": "📧 Kurumlara mail",
+    "wa": "📲 WhatsApp",
     "yardim": "❓ Yardım",
 }
 LEGACY = {"🔎 öneri al": "oneri", "/oneri": "oneri", "/sayfalar": "liste", "/start": "yardim",
           "/yardim": "yardim", "/help": "yardim", "🔥 viral kontrol": "son24", "/son24": "son24",
-          "/viral": "viral"}
+          "/viral": "viral", "/wa": "wa", "/whatsapp": "wa"}
 KEYBOARD = json.dumps({"keyboard": [
     [{"text": B["oneri"]}, {"text": B["son24"]}],
     [{"text": B["perf"]}, {"text": B["rapor"]}],
     [{"text": B["firsat"]}, {"text": B["iste"]}],
-    [{"text": B["fiyat"]}, {"text": B["takvim"]}, {"text": B["mail"]}],
+    [{"text": B["fiyat"]}, {"text": B["takvim"]}],
+    [{"text": B["mail"]}, {"text": B["wa"]}],
     [{"text": B["liste"]}, {"text": B["ekle"]}, {"text": B["sil"]}]],
     "resize_keyboard": True, "is_persistent": True})
 
@@ -57,6 +59,7 @@ HELP = """🤖 ROTALINK BÜYÜME ASİSTANI
 ⏰ Özel günler — tatil/bayram öncesi 30-14-5 gün kala hatırlatma
 
 📧 Kurumlara mail — rotalinkinfo@gmail.com'dan kurumlara tanıtım maili (önizleme, başlat/durdur, durum)
+📲 WhatsApp — tesis adı ve numara yaz → tek tıkla hazır iş birliği WhatsApp mesajı açılır
 
 📋 ➕ ➖ Takip listesini yönet
 ⏱ İlk mesaja cevap ~1 dk sürer; sonraki 5 dakika butonlar anında çalışır."""
@@ -190,6 +193,9 @@ def handle_text(st, text, reply_to_id):
     if cmd == "mail":
         import mailer
         return mailer.handle(st, "stat")
+    if cmd == "wa":
+        import wa_link
+        return wa_link.show_panel(st)
     if cmd == "liste":
         return menu("📋 Takip edilenler:\n" + ("\n".join("@" + p for p in st["pages"]) or "boş"))
     if cmd == "ekle":
@@ -238,6 +244,12 @@ def handle_text(st, text, reply_to_id):
     if waiting == "mailekle":
         import mailer
         return mailer.on_text(st, t)
+    if waiting == "wa_send":
+        import wa_link
+        return wa_link.on_entries_text(st, t)
+    if waiting == "wa_tpl":
+        import wa_link
+        return wa_link.on_template_text(st, t)
     if not waiting and "@" in t:
         import mailer
         if mailer.looks_like_list(t):  # sadece adres yapıştırıldıysa doğrudan ekle
@@ -299,6 +311,9 @@ def handle_callback(st, cb):
     if action == "mail":
         import mailer
         return mailer.handle(st, did)
+    if action == "wa":
+        import wa_link
+        return wa_link.handle(st, did)
     if action == "gen":
         return studio.ask_kind(st, did)
     if action == "gc":
