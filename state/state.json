@@ -1,5 +1,5 @@
 {
- "offset": 97206356,
+ "offset": 97206357,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -714,9 +714,62 @@
    "file": "media/d13.jpg",
    "msg_id": 403,
    "status": "taslak"
+  },
+  "14": {
+   "kind": "gorsel",
+   "request": "doğu eksperesi",
+   "spec": {
+    "tur": "gorsel",
+    "ust": "DOĞU EKSPRESİ ROTASI",
+    "hook": [
+     "DOĞU ROTASI",
+     "TESİSLERİ"
+    ],
+    "alt": "SİVİL 490 TL'DEN!",
+    "hap": "🚂 GÜZERGAHTAKİ KAMU TESİSLERİ",
+    "kartlar": [
+     {
+      "baslik": "DHMİ Esenboğa Tesisi",
+      "alt": "📍 Ankara Çubuk",
+      "deger": ""
+     },
+     {
+      "baslik": "Kayseri Havalimanı",
+      "alt": "📍 Kayseri Kocasinan",
+      "deger": ""
+     },
+     {
+      "baslik": "DHMİ Erzincan Tesisi",
+      "alt": "📍 Erzincan Havalimanı",
+      "deger": ""
+     }
+    ],
+    "vurgu": "📞 ESENBOĞA İLETİŞİM: 0312 398 00 00",
+    "dm_kutusu": [
+     "📲 TÜM ODA FİYATLARI İÇİN",
+     "UYGULAMA LİNKİ DM'DE!"
+    ],
+    "gonderi_metni": "Doğu Ekspresi yolculuğunda rota üzerindeki kamu misafirhanelerinde konaklayabileceğinizi biliyor muydunuz?\n\n🚂 Ankara, Kayseri ve Erzincan duraklarında kamu tesisleri\n🏢 DHMİ eğitim ve misafirhane tesislerinde konaklama imkânı\n📋 Güncel tarife ve oda detayları Rotalink uygulamasında\n\n👉 Takip et, yorumlara \"ROTALINK\" yaz, uygulama linkini DM'den gönderelim! 📩\n📌 Kaydet, gezmeyi seven arkadaşını etiketle!\n\n#keşfet #doğuekspresi #seyahat #konaklama #tatil",
+    "kaynaklar": [
+     "DHMİ Havacılık Akademisi Misafirhane Tarifesi",
+     "Rotalink Veri Tabanı"
+    ],
+    "emin_olunmayan": [],
+    "_arastirma": {
+     "brief": {},
+     "odak": [
+      "DHMİ Havacılık Akademisi Ankara Esenboğa Eğitim Tesisi",
+      "DHMİ Havacılık Akademisi Erzincan Eğitim Tesisi",
+      "Kayseri Havalimanı Misafirhanesi"
+     ]
+    }
+   },
+   "file": "media/d14.jpg",
+   "msg_id": 433,
+   "status": "taslak"
   }
  },
- "next_draft": 14,
+ "next_draft": 15,
  "history": {
   "2026-12-16": {
    "own": 46268,
