@@ -32,7 +32,7 @@ def fake_file(path, caption, kind="photo", buttons=None):  # noqa: E302
     return {"message_id": 1}
 
 
-import analysis, cards, extras, ig_dm, insights, poll, queue_pub, scan, studio  # noqa: E402,E401
+import analysis, cards, extras, insights, poll, queue_pub, scan, studio  # noqa: E402,E401
 import ai  # noqa: E402
 
 for _n in ("make_spec", "make_carousel_spec"):
@@ -45,7 +45,7 @@ for _n in ("make_spec", "make_carousel_spec"):
         return g
     setattr(poll, _n, _wrap(getattr(ai, _n)))
 
-for m in (common, analysis, cards, extras, ig_dm, insights, poll, queue_pub, scan, studio):
+for m in (common, analysis, cards, extras, insights, poll, queue_pub, scan, studio):
     for name, fn in (("send", fake_send), ("tg", fake_tg), ("send_file", fake_file)):
         if hasattr(m, name):
             setattr(m, name, fn)
