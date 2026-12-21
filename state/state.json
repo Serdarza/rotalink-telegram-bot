@@ -1,5 +1,5 @@
 {
- "offset": 97206346,
+ "offset": 97206347,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -655,9 +655,68 @@
    "file": "media/d12.mp4",
    "msg_id": 315,
    "status": "taslak"
+  },
+  "13": {
+   "kind": "gorsel",
+   "request": "1. Madde nedir",
+   "spec": {
+    "tur": "gorsel",
+    "ust": "ANKARA NALLIHAN'DA",
+    "hook": [
+     "2026 GÜNCEL",
+     "FİYATLARI!"
+    ],
+    "alt": "SİVİL 800 TL'DEN!",
+    "hap": "📌 Nallıhan Öğretmenevi Bilgileri",
+    "kartlar": [
+     {
+      "baslik": "Konaklama Tipleri",
+      "alt": "🏢 Standart, Suit ve Paylaşımlı",
+      "deger": ""
+     },
+     {
+      "baslik": "Öğrenci Avantajı",
+      "alt": "🎓 Kamu Çalışanı Statüsü",
+      "deger": "İndirim"
+     },
+     {
+      "baslik": "Şehit Yakını ve Gazi",
+      "alt": "🎖️ MEB Personeli Statüsü",
+      "deger": "Özel Hak"
+     },
+     {
+      "baslik": "Ek Gösterge Cetveli",
+      "alt": "📋 H Cetveline Göre Kadro",
+      "deger": "Mevcut"
+     }
+    ],
+    "vurgu": "📞 REZERVASYON: 0312 837 27 88",
+    "dm_kutusu": [
+     "📲 TÜM ODA FİYATLARI İÇİN",
+     "UYGULAMA LİNKİ DM'DE!"
+    ],
+    "gonderi_metni": "Ankara Nallıhan'da bütçe dostu kamu konaklaması rehberi! 🛎️\n\n✅ Sivil misafirler için uygun oda alternatifleri\n✅ Lisans ve altı öğrencilere kamu çalışanı tarifesi\n✅ Gazi ve şehit yakınlarına MEB personeli hakkı\n✅ 1 Eylül 2026 sonrası geçerli güncel resmi liste\n\n👉 Takip et, yorumlara \"ROTALINK\" yaz, uygulama linkini DM'den gönderelim! 📩\n\n📌 Kaydet, gezmeyi seven arkadaşını etiketle!\n\n#keşfet #nallıhan #ankara #öğretmenevi #konaklama",
+    "kaynaklar": [
+     "https://nallihanogretmenevi.meb.k12.tr/meb_iys_dosyalar/06/20/217367/dosyalar/2026_09/6a9db474dfe75718674898_01092026_Fiyat_Listesi.pdf"
+    ],
+    "emin_olunmayan": [
+     "Araştırma dosyasında yer alan Karagöl Tabiat Parkı ve Çubuklu Barajı Nallıhan'a coğrafi olarak oldukça uzaktır."
+    ],
+    "_arastirma": {
+     "brief": {},
+     "odak": [
+      "DHMİ Havacılık Akademisi Ankara Esenboğa Eğitim Tesisi",
+      "DHMİ Havacılık Akademisi İstanbul Eğitim Tesisi",
+      "Ankara Nallıhan Öğretmenevi"
+     ]
+    }
+   },
+   "file": "media/d13.jpg",
+   "msg_id": 403,
+   "status": "taslak"
   }
  },
- "next_draft": 13,
+ "next_draft": 14,
  "history": {
   "2026-12-16": {
    "own": 46268,
