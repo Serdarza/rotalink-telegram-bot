@@ -10,6 +10,8 @@ import json
 import re
 from pathlib import Path
 
+import requests
+
 from ai import claude, gemini
 from common import (
     AI_KEY,
@@ -25,9 +27,11 @@ from common import (
 )
 
 KB_FILE = ROOT / "bot" / "dm_bilgi.md"
+KAMPANYA_URL = "https://raw.githubusercontent.com/Serdarza/kampanya/main/kampanya.json"
 MAX_IG_CHARS = 950
 MAX_REPLIED_KEEP = 500
 WINDOW_HOURS = 24  # Instagram API 24 saatlik standart yanıt penceresi
+_kampanya_cache = None
 
 
 def _cfg(st):
@@ -68,17 +72,77 @@ def _ask_ai(system, user_text):
     raise RuntimeError("GEMINI_API_KEY veya ANTHROPIC_API_KEY tanımlı değil.")
 
 
+def _norm_tr(text):
+    t = str(text or "").translate(str.maketrans("İIĞÜŞÖÇığüşöç", "iigusocigusoc")).lower()
+    return re.sub(r"[^a-z0-9\s]", " ", t)
+
+
+def _load_campaigns():
+    """Serdarza/kampanya/kampanya.json verisini çalışma boyunca bir kez çeker."""
+    global _kampanya_cache
+    if _kampanya_cache is not None:
+        return _kampanya_cache
+    try:
+        r = requests.get(KAMPANYA_URL, timeout=15)
+        r.raise_for_status()
+        data = r.json()
+        items = data.get("kampanyalar", []) if isinstance(data, dict) else (data if isinstance(data, list) else [])
+        _kampanya_cache = items
+    except Exception:
+        _kampanya_cache = []
+    return _kampanya_cache
+
+
+def _match_campaigns(user_text, limit=5):
+    """Kullanıcının DM sorusuna en alakalı canlı Keşfet kampanyalarını (yoksa en yenileri) döndürür."""
+    items = _load_campaigns()
+    if not items:
+        return ""
+    stop = {"merhaba", "selam", "var", "mi", "mu", "nasil", "nerede", "nedir", "icin", "ile", "bir", "bu", "ve", "de", "da", "link", "detay", "bilgi", "rotalink"}
+    tokens = [w for w in _norm_tr(user_text).split() if len(w) >= 3 and w not in stop]
+
+    scored = []
+    for it in items:
+        hay_title = _norm_tr(f"{it.get('baslik', '')} {it.get('kurum', '')} {' '.join(it.get('etiketler') or [])}")
+        hay_desc = _norm_tr(it.get("aciklama", ""))
+        score = 0
+        for tok in tokens:
+            if tok in hay_title:
+                score += 4
+            elif tok in hay_desc:
+                score += 1
+        if score > 0:
+            scored.append((score, it))
+
+    scored.sort(key=lambda x: x[0], reverse=True)
+    picked = [x[1] for x in scored[:limit]] if scored else items[:limit]
+    header = "Eşleşen Canlı Keşfet Kampanyaları" if scored else "En Güncel Keşfet Kampanyalarından Örnekler"
+
+    lines = [f"## {header} (Kaynak: Keşfet > Kampanyalar)"]
+    for it in picked:
+        baslik = (it.get("baslik") or "").strip()
+        kurum = (it.get("kurum") or "").strip()
+        etiket = ", ".join(it.get("etiketler") or [])
+        ozet = re.sub(r"\s+", " ", (it.get("aciklama") or "")).strip()[:180]
+        meta = f" ({kurum}" + (f" · {etiket}" if etiket else "") + ")" if kurum else ""
+        lines.append(f"- {baslik}{meta}: {ozet}")
+    return "\n".join(lines)
+
+
 def generate_dm_reply(st, user_text, history_lines=None):
-    """Bilgi bankası + Telegram eğitim notlarıyla Instagram DM cevabı üretir."""
+    """Bilgi bankası + canlı Keşfet kampanyaları + Telegram eğitim notlarıyla Instagram DM cevabı üretir."""
     c = _cfg(st)
     kb = _load_kb(c)
+    live_campaigns = _match_campaigns(user_text, limit=5)
     system = (
-        "Aşağıdaki Rotalink bilgi bankasını kullanarak Instagram DM üzerinden gelen mesajı Türkçe yanıtla.\n"
+        "Aşağıdaki Rotalink bilgi bankasını ve canlı Keşfet kampanyalarını kullanarak Instagram DM üzerinden gelen mesajı Türkçe yanıtla.\n"
         "Kurallar:\n"
-        "- Kısa, samimi, net ve Instagram DM sohbetine uygun yaz (en fazla 900 karakter).\n"
+        "- Kısa, samimi, net ve Instagram DM sohbetine uygun yaz (2-4 cümle, en fazla 900 karakter).\n"
         "- Markdown işaretleri (**, #, `) kullanma, düz metin yaz.\n"
-        "- Sadece bilgi bankasındaki doğrulanmış bilgileri kullan; fiyat veya boş oda uydurma.\n\n"
-        f"{kb}"
+        "- Kullanıcıyı öncelikle https://rotalink.tr/ adresinden uygulamayı indirmeye ve uygulamadaki ilgili bölüme (Sosyal Tesisler veya Keşfet > Kampanyalar) yönlendir.\n"
+        "- Sadece bilgi bankasındaki ve canlı listedeki doğrulanmış bilgileri kullan; fiyat veya kampanya uydurma.\n\n"
+        f"{kb}\n\n"
+        f"{live_campaigns}"
     )
     if history_lines:
         prompt = "Önceki kısa sohbet:\n" + "\n".join(history_lines[-4:]) + f"\n\nSon kullanıcı mesajı:\n{user_text}"
