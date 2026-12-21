@@ -1,5 +1,5 @@
 {
- "offset": 97206377,
+ "offset": 97206378,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -15687,6 +15687,5 @@
     "date": "21.12.2026"
    }
   }
- },
- "await": "wa_send"
+ }
 }
