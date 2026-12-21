@@ -1,5 +1,5 @@
 {
- "offset": 97206359,
+ "offset": 97206360,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -15628,6 +15628,5 @@
    "last_check": "21.12 23:04"
   },
   "perm_warned": true
- },
- "await": "dm_test"
+ }
 }
