@@ -1,5 +1,5 @@
 {
- "offset": 97206360,
+ "offset": 97206361,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -767,9 +767,60 @@
    "file": "media/d14.jpg",
    "msg_id": 433,
    "status": "taslak"
+  },
+  "15": {
+   "kind": "gorsel",
+   "request": "neyse otomatik bot cevabını şimdilik kaldır",
+   "spec": {
+    "tur": "gorsel",
+    "ust": "TÜM TÜRKİYE'DE GEÇERLİ",
+    "hook": [
+     "OTELLERE",
+     "SERVET ÖDEME"
+    ],
+    "alt": "KAMU TESİSLERİNİ KEŞFET!",
+    "hap": "🏛️ 81 İLDE KAMU KONAKLAMASI",
+    "kartlar": [
+     {
+      "baslik": "Öğretmenevleri",
+      "alt": "📍 Şehir merkezinde konaklama",
+      "deger": ""
+     },
+     {
+      "baslik": "Polisevleri",
+      "alt": "🛡️ Güvenli ve uygun seçenekler",
+      "deger": ""
+     },
+     {
+      "baslik": "Uygulama Otelleri",
+      "alt": "🛎️ Otel standartlarında hizmet",
+      "deger": ""
+     },
+     {
+      "baslik": "Kamu Sosyal Tesisleri",
+      "alt": "🌊 Doğa ve sahil tesisleri",
+      "deger": ""
+     }
+    ],
+    "vurgu": "",
+    "dm_kutusu": [
+     "📲 TÜM ODA FİYATLARI İÇİN",
+     "UYGULAMA LİNKİ DM'DE!"
+    ],
+    "gonderi_metni": "Yüksek otel masrafları olmadan tatil ve seyahat planlamak mümkün!\n\n🏛️ 81 il ve KKTC'deki kamu misafirhaneleri sivil vatandaşlara da hizmet veriyor.\n📍 Öğretmenevleri, polisevleri ve uygulama otellerinde uygun konaklama fırsatları bulunuyor.\n📱 Güncel oda bilgileri, konum ve iletişim detayları Rotalink uygulamasında.\n\n👉 Takip et, yorumlara \"ROTALINK\" yaz, uygulama linkini DM'den gönderelim! 📩\n📌 Kaydet, gezmeyi seven arkadaşını etiketle!\n\n#keşfet #konaklama #seyahat #tatil #otel",
+    "kaynaklar": [],
+    "emin_olunmayan": [],
+    "_arastirma": {
+     "brief": {},
+     "odak": []
+    }
+   },
+   "file": "media/d15.jpg",
+   "msg_id": 443,
+   "status": "taslak"
   }
  },
- "next_draft": 15,
+ "next_draft": 16,
  "history": {
   "2026-12-16": {
    "own": 46268,
