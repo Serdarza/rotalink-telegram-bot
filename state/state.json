@@ -1,5 +1,5 @@
 {
- "offset": 97206379,
+ "offset": 97206380,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -15803,6 +15803,10 @@
     "name": "Serdar",
     "date": "21.12.2026"
    }
-  }
- }
+  },
+  "mail_history": {},
+  "mail_queue": {},
+  "next_mq": 1
+ },
+ "await": "wa_send"
 }
