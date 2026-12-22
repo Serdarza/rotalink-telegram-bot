@@ -6,34 +6,34 @@
  ],
  "ideas": [
   {
-   "baslik": "SGK Desteği ve Belediye İndirimiyle Ücretsiz/Ucuz Termal Tesis Rehberi",
-   "neden": "SGK kaplıca desteği ve kamu/belediye tesislerinin sağladığı özel imkanlar en yüksek yorum ve kaydetme oranına sahip.",
+   "baslik": "SGK Desteğiyle Gidilebilecek Termal Kamu Tesisleri ve Şartlar",
+   "neden": "Kullanıcılar devlet desteği, kaplıca hakları ve ücretsiz imkanları yüksek oranda kaydedip paylaşıyor.",
    "tur": "reels",
-   "uret_metni": "SGK desteğiyle kaplıca tesislerinden faydalanma şartlarını ve Rotalink uygulamasındaki termal kamu tesislerini anlatan detaylı bir Reels metni yaz."
+   "uret_metni": "SGK desteğiyle kaplıca ve termal kamu misafirhanelerinden nasıl yararlanılabileceğini adım adım anlatan, detaylı tesis listesi için Rotalink uygulamasını işaret eden bir Reels senaryosu yaz."
   },
   {
-   "baslik": "Otel Fiyatına Hafta Sonu: İstanbul'da Geceliği En Uygun 5 Öğretmenevi ve Fiyatları",
-   "neden": "Büyükşehirlerde konaklama alternatifi arayan kitleye net menü/gecelik fiyatı sunan listeler yüksek paylaşım alıyor.",
-   "tur": "reels",
-   "uret_metni": "İstanbul'daki 5 merkezi öğretmenevinin fiyat avantajlarını ve Rotalink uygulamasından güncel iletişim bilgilerine nasıl ulaşılacağını anlatan bir Reels kurgusu oluştur."
-  },
-  {
-   "baslik": "'Otel Sanırsınız': Türkiye'nin En Lüks ve Tarihi 4 Kamu Konukevi",
-   "neden": "Tarihi ve yenilenmiş konukevi tanıtımları kaliteli kamu tesisi arayan kullanıcıların ilgisini çekiyor ve paylaşımı tetikliyor.",
-   "tur": "reels",
-   "uret_metni": "Butik otel konseptindeki tarihi kamu konukevlerini tanıtan ve Rotalink uygulaması vurgusu içeren merak uyandırıcı bir Reels metni yaz."
-  },
-  {
-   "baslik": "Büyükşehirlere 2 Saat Mesafedeki En Ucuz Doğa İçindeki Kamu Tesisleri",
-   "neden": "Hafta sonu kaçamağı için mesafe, aktivite ve uygun fiyat içeren doğa tesisleri yüksek etkileşim yakalıyor.",
-   "tur": "reels",
-   "uret_metni": "İstanbul ve Ankara'ya yakın, doğa içindeki uygun fiyatlı kamu tesislerini listeleyen ve Rotalink'teki detaylara yönlendiren bir Reels metni hazırla."
-  },
-  {
-   "baslik": "Sivil Vatandaşların da Konaklayabileceği 5 Deniz Kenarı Kamu Misafirhanesi",
-   "neden": "'Siviller kalabilir mi?' sorusu kamu tesisleriyle ilgili en çok aratılan ve kaydetme alan konudur.",
+   "baslik": "İstanbul’da Boğaz Manzaralı ve Sivillere Açık 4 Sosyal Tesis",
+   "neden": "Pembe Köşk örneğindeki gibi sivil girişi net olan uygun fiyatlı yeme-içme ve konaklama mekanları yoğun ilgi görüyor.",
    "tur": "gorsel",
-   "uret_metni": "Sivil erişimine açık deniz kenarı kamu tesislerini listeleyen, detaylı fiyat ve konum verileri için Rotalink uygulamasını işaret eden kaydırmalı (carousel) görsel metni yaz."
+   "uret_metni": "İstanbul'da sivil vatandaşların da girebildiği, manzaralı 4 kamu sosyal tesisini güncel menü/fiyat avantajları ve Rotalink uygulama çağrısıyla listeleyen bir carousel post hazırla."
+  },
+  {
+   "baslik": "Kişi Başı Uygun Fiyatlı Orman İçi 3 Kamu Bungalov Tesisi",
+   "neden": "Hafta sonu kaçış rotası ve kişi başı net fiyat içeren doğa tesisleri yüksek DM/yorum etkileşimi alıyor.",
+   "tur": "reels",
+   "uret_metni": "Doğa içinde çocuklu ailelere uygun 3 farklı kamu bungalov/kamp tesisini fiyat ve olanaklarıyla tanıtan, güncel iletişim bilgileri için Rotalink'e yönlendiren bir video metni yaz."
+  },
+  {
+   "baslik": "Emekliler ve Engelli Vatandaşlar İçin İndirimli ve Ücretsiz Kamu Kampları",
+   "neden": "Akçakoca belediye kampı örneğinde görüldüğü gibi sosyal haklar ve özel kontenjanlı konaklamalar viral oluyor.",
+   "tur": "reels",
+   "uret_metni": "Emekli, engelli ve gazi yakınlarına özel indirim veya ücretsiz kontenjan sunan kamu tesislerini ve başvuru mantığını özetleyen, tüm listeyi Rotalink uygulamasında gösteren bir Reels metni oluştur."
+  },
+  {
+   "baslik": "Otellere Servet Ödemeyin: Büyükşehirlerde Konaklayabileceğiniz En İyi 5 Öğretmenevi",
+   "neden": "Büyükşehirlerdeki alternatif uygun konaklama listeleri doğrudan seyahat planlayan kitleyi yakalıyor.",
+   "tur": "gorsel",
+   "uret_metni": "Ankara, İstanbul ve İzmir'de merkezi konuma sahip, sivil girişi olan 5 öğretmenevini ve oda fiyat avantajlarını öne çıkaran, rezervasyon detayları için Rotalink'i öneren bir infografik post hazırla."
   }
  ],
  "drafts": {
@@ -863,11 +863,18 @@
     "kamutesisleri": 511373,
     "kamusosyaltesislerirehberi": 139685
    }
+  },
+  "2026-12-22": {
+   "own": 49131,
+   "comp": {
+    "kamutesisleri": 512602,
+    "kamusosyaltesislerirehberi": 139673
+   }
   }
  },
  "best_hours": [
+  11,
   14,
-  16,
   22
  ],
  "reminders_sent": [
@@ -879,12 +886,12 @@
    "sayfa": "kamutesisleri",
    "caption": "#Reklam | Ankara’ya iki buçuk saat uzaklıkta, kahvaltı dahil kişi başı 1.500 TL’den başlayan bungalov konaklaması 🌲\n\n32 bungalovun yanında hayvan müzesi, dev salıncak, ATV turu ve çocuklar için oyun ablası eşliğinde oyun salonu var. Pide ve ekmekler tesisin kendi fırınından çıkıyor.\n\nFiyat, bungalovun tipine ve hafta içi ya da hafta sonu olmasına göre değişiyor. 📩 Üç bungalov tipinin fiyat listesini ve çocuk indirimlerini mesajla gönderiyoruz; yoruma YENİCE yazabilirsiniz.\n\nMesajın size ulaşması için hesabımızı takip etmeyi unutmayın.\n\nBirlikte gitmeliyiz dediğiniz kişiye gönderin ❤️\n\n#kamutesisleri #yenice #bungalov #karadeniz",
    "permalink": "https://www.instagram.com/reel/DgH59Woh_R8/",
-   "like_count": 3403,
-   "comments_count": 6315,
+   "like_count": 3432,
+   "comments_count": 6352,
    "timestamp": "2026-11-24T12:00:06+0000",
    "media_product_type": "REELS",
    "media_type": "VIDEO",
-   "thumbnail_url": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/927574111_2199636964244311_1287725970989560171_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=KrtLnCAtw-AQ7kNvwEgtNn0&_nc_oc=Adpgzf0jGzPIFB0ZPTJ8ROZM-gTOjS5MBfNDb9kc3fisNRAOfiYDomntHxIcpnbzhSM&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=t8Xl9JQMM4ESvbnaHivqUw&_nc_tpa=Q5bMBQLlfywIcUq54S_LHnZdTw1K39WGe8xLx6L7TcCm3n7n97CMtmwJ1y3AYhZ-u1l5LSsYl-qGhCuYbQ&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQUTBqXxJrQVtoj5vdRnf3IkbLh6T7MbBKENeUv5MAy2xQ&oe=6B2E9AA0",
+   "thumbnail_url": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/927574111_2199636964244311_1287725970989560171_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=eRZhzRtFp-IQ7kNvwFvTnr_&_nc_oc=AdrXiWDRkegpKorpRwS4cfryXMVBX4Yumi1qfU82ncQ8yWC2sk8q5myH9WYKfJuGTvc&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=R9GvEojWn2rG9g_kPEUFkg&_nc_tpa=Q5bMBQIpLKCyUdwKqIIu6wY0aKGe899ALaPFK4iMt1qGo-rHjPqFo7xVct0x9VBNEhr13PsP16unvxdOog&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQXFpDUST5Y0xHF6WN9xdujfUkFDDwpyJWJF5VgQkUwZgQ&oe=6B2FEC20",
    "media_url": null
   },
   "18361963036221535": {
@@ -903,24 +910,24 @@
    "sayfa": "kamutesisleri",
    "caption": "Ankara’da ücretsiz termal tatil arayanlar için bir seçenek bulunuyor.\n\nAnkara Büyükşehir Belediyesinin Kızılcahamam’daki Şifa Termal Sosyal Tesisinde 2027 ilk dönem kayıtları tatilkamplari.ankara.bel.tr adresinden alınıyor. 65 ile 80 yaş arası başvuru sahipleri kişi başı başvuruyor, engelli başvurusuna ise engelli raporu ya da engelli belgesi ekleniyor.\nGüncel adres, telefon ve tesis bilgileri kamutesisleri.com’da yer alıyor.\n\nBaşvuru bağlantısını DM’den almak için yoruma ANKARA yazabilirsiniz.\nKaydedip daha sonra inceleyebilirsiniz.\n\n#kamutesisleri #kızılcahamam #termal",
    "permalink": "https://www.instagram.com/reel/Dge3PS8MnOy/",
-   "like_count": 2807,
-   "comments_count": 3585,
+   "like_count": 2924,
+   "comments_count": 3738,
    "timestamp": "2026-12-03T10:00:39+0000",
    "media_product_type": "REELS",
    "media_type": "VIDEO",
-   "thumbnail_url": "https://scontent-sea5-1.cdninstagram.com/v/t51.71878-15/941508956_2262346791373336_4233234574010868283_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=rxpYQRdfNMMQ7kNvwG1rLHt&_nc_oc=AdodruGbqKgF8O7iz5J3HxS-x3cPkidB0Iekyx-b7au4utjcL-uCpzR1lUgm42PZRng&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=t8Xl9JQMM4ESvbnaHivqUw&_nc_tpa=Q5bMBQLnr7mG9jFs8IV79JI0tzdNie98Q16GvWx7XdUNSuXodgQFE_XhR39KNNQv3TAaqKD93PwVcWYl0A&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQXhOYu-3FPrgLJ0ixvpD-fdRJ_kJYlMYTjUuPj996axew&oe=6B2E93E6",
+   "thumbnail_url": "https://scontent-iad3-2.cdninstagram.com/v/t51.71878-15/941508956_2262346791373336_4233234574010868283_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=rxpYQRdfNMMQ7kNvwHKldlE&_nc_oc=AdqJo7vPS8Ah8ILPBumR2AUxLB5okHW-fxN3RMbuvO28pjQoUBiFZPPrhD-xK8enCbw&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=R9GvEojWn2rG9g_kPEUFkg&_nc_tpa=Q5bMBQJj2sEYBWHWbN0P985ds1jNvY2cKiN3izRUr8zqgdkZv1fa6CARIwEeVihsznp_1lAjAt1ll9xEYQ&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQXa6vaQYJzoH7XF8OadNr_KHdBQHvjCMhqXnlyJFtyb8Q&oe=6B2FE566",
    "media_url": null
   },
   "18114936431522898": {
    "sayfa": "kamutesisleri",
    "caption": "Emirgan Korusu’ndaki İBB Pembe Köşk Sosyal Tesisi’nin kahvaltı ve çay fiyatları bu videoda.\n\n1 Temmuz 2026 tarihli resmî menüye göre tek kişilik kahvaltı tabağı 300, çay 20, Türk kahvesi 70, salep 120 lira; ödeme yalnız İstanbulkart ya da banka kartıyla, tesis pazartesi günleri kapalı.\n\nEmirgan Pembe Köşk’e kimler girebilir diye soranlar için: İBB’nin tesis sayfasında pazartesi kapalı notu dışında bir kısıt yazmıyor.\n\nAdres ve iletişim bilgileri ile İstanbul’daki sosyal tesislerin listesi kamutesisleri.com’da yer alıyor; DM’den almak için yoruma İSTANBUL yazabilirsiniz.\nKaydedip daha sonra inceleyebilirsiniz.",
    "permalink": "https://www.instagram.com/reel/DgwuBJoMbRT/",
-   "like_count": 2232,
-   "comments_count": 770,
+   "like_count": 2290,
+   "comments_count": 811,
    "timestamp": "2026-12-10T08:25:42+0000",
    "media_product_type": "REELS",
    "media_type": "VIDEO",
-   "thumbnail_url": "https://scontent-sea5-1.cdninstagram.com/v/t15.5256-10/950440080_1152883477724232_5514369648966914218_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=EUawGvidpAwQ7kNvwG-wDSy&_nc_oc=AdrxVzxKmO5240wzvZOtB-zpcfFMfOOGf_o0KPE0f5Mr3hsBOdukYeBzmm-482uZfKI&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=t8Xl9JQMM4ESvbnaHivqUw&_nc_tpa=Q5bMBQKUCCtvTaSkhFpQzM4AIKAyzqqSep8g_fWD6A_-wYAjotUzwgPqxVgsSazWGphyO8Fzc7miq21Xcw&_nc_ct=FQQlBhUKLDwVChUKAAAA&oh=00_AQVzL6qmpvXIvakqUkWA0gKnH7cfKZcF5AxtYDT7bGZGAw&oe=6B2E9CDA",
+   "thumbnail_url": "https://scontent-iad3-1.cdninstagram.com/v/t15.5256-10/950440080_1152883477724232_5514369648966914218_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=EUawGvidpAwQ7kNvwH166ei&_nc_oc=AdoUvCjuULB25XvkyuovxDKvjLhZL4xa4I0jN_Sae4yydU2p3UmiGkEVTI0FVYKNWJ4&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=R9GvEojWn2rG9g_kPEUFkg&_nc_tpa=Q5bMBQK2iuLfLKHT7aw3Jqk94Oc2m7CJK0-1sMT7svikLQva9Ev0qTTVBV2HSFDK-qSZ67beH5qHFKPfqA&_nc_ct=FQQlBhUKLDwVChUKAAAA&oh=00_AQUUKSvbWzaB6WNDKtHVws0eFgMEXC7zsvizC8qNwjbPLQ&oe=6B2FEE5A",
    "media_url": null
   },
   "18121210265077366": {
@@ -954,7 +961,7 @@
    "timestamp": "2026-11-27T08:54:07+0000",
    "media_product_type": "REELS",
    "media_type": "VIDEO",
-   "thumbnail_url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/933209961_17921665614533672_2838983027652870154_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=UUIm86-Li70Q7kNvwH5N1cr&_nc_oc=AdrVT5vV87H5TrPElzfi2xSC6CFkgaUsYluaeuAzMLJ6U8bJY7V_tqQEizaGI_iRXcc&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=jd9TtOayk2TN1z1_S-vJQA&_nc_tpa=Q5bMBQKljEJtTLiuPgr5Q5hCpgAqhUSjZyHCoS6YOo_KWrQ61pm8_4Yk7bTLVLkgXO90JUEuo0sdecy-wA&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQX_DFjaCmOdfScJxaQn7cMw5qXwZIGD_NOx6hgwTQ2XYg&oe=6B2E8942",
+   "thumbnail_url": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/933209961_17921665614533672_2838983027652870154_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=UUIm86-Li70Q7kNvwFsp_yV&_nc_oc=AdpZl_C6hXzLbpbhfd0bZOcD2gjmOtJ_sPAYBDKtqpqg2KjJ9tBJN1xyX2Jeo-eHj3A&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=jXD9uGzU4mcP7SuIfXytkQ&_nc_tpa=Q5bMBQLkH8f5Kc6bt8r7rKTYISowTTNGF2Zff1f3qY11NoJ3mlw__EWQPYv9L9rr-nge5k0IsCz3xBMHLA&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQULNJAg0y5wgU_LUf82V4zQwCMS4VU1CIlfAbcwwUb5XA&oe=6B2FDAC2",
    "media_url": null
   },
   "18139506592679154": {
@@ -966,7 +973,7 @@
    "timestamp": "2026-12-02T08:22:17+0000",
    "media_product_type": "REELS",
    "media_type": "VIDEO",
-   "thumbnail_url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/940129339_17922944679533672_5744034507231536825_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=kuJtVxrso70Q7kNvwEAg0rv&_nc_oc=AdoQRifxUisqLE0Ht3ZSkeCQOPI5PLb2BSghivM-bcIrBFdZuHAhxBXGi6QLSlkLJq0&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=jd9TtOayk2TN1z1_S-vJQA&_nc_tpa=Q5bMBQIQQtzJ3glw2efD1fIoqmKy-Gh1wXV-CKzL7AEkLRfw61WeDyHr67GvZ_bn2yo8Sx6BX82U7VXLJg&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQV4rqwAbwww6LkhWPk3vKWNNuWCW8ID_1RRvoLALq_Glg&oe=6B2E9331",
+   "thumbnail_url": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/940129339_17922944679533672_5744034507231536825_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=Cykkdm0WT1sQ7kNvwGChSMY&_nc_oc=AdoMX1QmPcRiLoy_hAbCuhJWnduIor7_fWxxGrwfFHPhPHiaZ4emy0eLR65wj7zxdoc&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=jXD9uGzU4mcP7SuIfXytkQ&_nc_tpa=Q5bMBQJz9pFeT1JHbDGKCZvtjZmwMyskQ4DeXHV4LIDBvwDALELU4wdO0Qh6QkVYNFTZiPJP4h2cFF2jEQ&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQUBv9byJqAIymwOtFZsANNBszhF_MQcUpHCL9MIlwzEWg&oe=6B2FE4B1",
    "media_url": null
   },
   "18383455087246540": {
@@ -978,19 +985,19 @@
    "timestamp": "2026-11-23T05:05:06+0000",
    "media_product_type": "REELS",
    "media_type": "VIDEO",
-   "thumbnail_url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/914480293_17921031945533672_8711536664980499900_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=ZiCUokglImkQ7kNvwGxY2Zf&_nc_oc=Adpfd0mNKy_atwwrmfmyRRQ37nH5nfAu9Kxq57u_dzZTYN4K0t4vRoBJzs4WCuWygc0&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=jd9TtOayk2TN1z1_S-vJQA&_nc_tpa=Q5bMBQLHTRFTmPioX77tzmGFD_fVCe2Zzn53tzpYieriLiudyrWw_DEXET6uwnGWahIIkcoHfHNB2wYSZQ&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQV2FJhPuVIxoOitYeOh3Qwgcz6zQz9T9HE0PpihbOvK-w&oe=6B2EA591",
+   "thumbnail_url": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/914480293_17921031945533672_8711536664980499900_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=CS9AY9uSlewQ7kNvwELhfXc&_nc_oc=AdppjJa8NGI6JG6a8UnSddvYlz5aN5OoVdzOtIutCCsiU_-y2e7gql7PpQ7wUL104cg&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=jXD9uGzU4mcP7SuIfXytkQ&_nc_tpa=Q5bMBQICrXFzMIuvSZhK5jDTo237C0TrgbBJHmHx0tz2iD0gGHp7kf96PjIH51EeBnW4G3V6s5QS9hTrZQ&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQW2FlKqsWRPw0mql6d90uz625XYCj8XxsuPYwowGBzsWQ&oe=6B2FF711",
    "media_url": null
   },
   "18346588141260144": {
    "sayfa": "kamusosyaltesislerirehberi",
    "caption": "\"Dört mevsim eviniz olsun\" sloganıyla misafirlerini ağırlayan, yenilenen yüzüyle Kars Kağızman Öğretmenevi’ni Anadolu’nun Öğretmenevleri serisinin ilk bölümünde sanal turla keşfediyoruz! 🏨✨\n\nGüncel konaklama fiyatlarını videonun sonunda bulabilirsiniz. 👇\n\nKars’a yolu düşecek arkadaşlarınıza göndermeyi, videoyu paylaşmayı ve seyahat planlarınız için kaydetmeyi unutmayın! 📌✈️\n\n📱 Türkiye’nin 81 ilindeki tüm kamu sosyal tesislerini, öğretmenevlerini ve misafirhaneleri incelemek için mobil uygulamamızı profilimizde bulunan linklerden indirebilirsiniz.\n\nNot: Reklam değildir. Bilgilendirme maksadıyla paylaşılmıştır.\n#kars #kamusosyaltesislerirehberi #keşfetbeniöneçıkar #öğretmen",
    "permalink": "https://www.instagram.com/reel/DgtyZ9egyjc/",
-   "like_count": 85,
+   "like_count": 86,
    "comments_count": 8,
    "timestamp": "2026-12-09T05:05:06+0000",
    "media_product_type": "REELS",
    "media_type": "VIDEO",
-   "thumbnail_url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/945584834_17923958349533672_3955914040479532818_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=KueE_GJJBIQQ7kNvwH06o-_&_nc_oc=AdqSdIcM5XDz3eldXpJIeOzN8qpozvjcsn1b2pm5qZTmI1W40VtXiKUnoXRPzYKV7aQ&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=jd9TtOayk2TN1z1_S-vJQA&_nc_tpa=Q5bMBQIY9zjGs0pLZm4gm5v8ODwONPXSvL3FPMEQDoK_ZB7CWc3iaQfumluZo6Rf_FT-hMwPIfY_6fb28A&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQWCeuPeshzKY_eWCqLDWJAXqDHblwX7QALXhfEvbkstrw&oe=6B2E9385",
+   "thumbnail_url": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/945584834_17923958349533672_3955914040479532818_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=xbd_1D1C6QgQ7kNvwFS0fbH&_nc_oc=AdqS-G8JDec3v19m4gTQIN676RVLsHfLkCK8r2hLS7VVFx7VyMyEkAy3D-43XlMob0I&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=jXD9uGzU4mcP7SuIfXytkQ&_nc_tpa=Q5bMBQJAMBq4bjFl8PUyADY3vc7w6z9iaa4Pl5Z6QVY5n72zkZzHapFbrxcTcnCctWwxjb1FOYLR7bW2Qg&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQXxcJSZmqoMpq64oV3O6sfNtjeWiHeFTZsX6bQgb6ldzg&oe=6B2FE505",
    "media_url": null
   },
   "18130593289874503": {
@@ -1029,24 +1036,24 @@
    "sayfa": "kamutesisleri",
    "caption": "SGK desteğiyle kaplıca tedavisi arayanlar için bir seçenek bulunuyor.\nSağlık Uygulama Tebliği’ne göre sağlık kurulu raporu ve işletme izinli bir kaplıca tesisi şartı aranıyor.\nTermal tesislerin güncel bilgileri ve başvuru adımları kamutesisleri.com’da yer alıyor.\n\nBaşvuru adımlarını DM’den almak için yoruma KAPLICA yazabilirsiniz.\nKaydedip daha sonra inceleyebilirsiniz.\n\n#kamutesisleri #kaplıca #sgk",
    "permalink": "https://www.instagram.com/reel/DghcmGtMKmu/",
-   "like_count": 1657,
-   "comments_count": 1856,
+   "like_count": 1685,
+   "comments_count": 1887,
    "timestamp": "2026-12-04T10:05:58+0000",
    "media_product_type": "REELS",
    "media_type": "VIDEO",
-   "thumbnail_url": "https://scontent-sea5-1.cdninstagram.com/v/t51.71878-15/945415156_1499455982137626_5079315525596878692_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=5CyXtOcDgEcQ7kNvwGMD6RP&_nc_oc=AdrRB0oRccuGCU2N8bGPGlqegtPyDvGGpYNRH0i3chCnEeCihkoXQigrna7Zm81ZezU&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=t8Xl9JQMM4ESvbnaHivqUw&_nc_tpa=Q5bMBQLPayccgObs_1H39gpxKA79Gl-bpHqYy0G_on1gkYn2RgCkrIGPd_7OWHt5koI2F6vxTwHa-tC_0Q&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQVGL7NiOE6dAPZ4oXzUh6De2EMWFMT89Po7fufWSXXaZg&oe=6B2E8782",
+   "thumbnail_url": "https://scontent-iad3-2.cdninstagram.com/v/t51.71878-15/945415156_1499455982137626_5079315525596878692_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=5CyXtOcDgEcQ7kNvwHPQwyk&_nc_oc=Adp9-3JOWDTgEtP2qy1tYPr-c5b3KqRCDLy_-Z5LLgh1g-7ym-whLvkm_wlOrhgqGMw&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=R9GvEojWn2rG9g_kPEUFkg&_nc_tpa=Q5bMBQLeayt2EBvVVlsPKBiVSwsdidmwAimAuwAwMW_8keYZBJBrAThMAMPaU-r0MZ8orDqtZ_vyyT65Ig&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQURWp63nA0nAqndN3NoIXQgpEKEb37eZhMBX1d7IxssWg&oe=6B2FD902",
    "media_url": null
   },
   "17941319745127001": {
    "sayfa": "kamutesisleri",
    "caption": "Ankara’da kaplıcalı konaklama arayanlar için bir seçenek bulunuyor.\n\nKızılcahamam’daki Soğuksu Otel için belediyenin fiyat listesinde tek tarife var; kahvaltıyı, kaplıca kullanımını ve yer durumunu gitmeden tesise sorabilirsiniz.\nGüncel adres, telefon ve fiyat bilgileri kamutesisleri.com’da yer alıyor.\n\nAnkara’daki kamu tesislerinin listesini DM’den almak için yoruma ANKARA yazabilirsiniz.\nKaydedip daha sonra inceleyebilirsiniz.\n\n#kamutesisleri #kızılcahamam #termal",
    "permalink": "https://www.instagram.com/reel/DgUnBNbMaMj/",
-   "like_count": 1532,
-   "comments_count": 1031,
+   "like_count": 1549,
+   "comments_count": 1033,
    "timestamp": "2026-11-29T10:26:10+0000",
    "media_product_type": "REELS",
    "media_type": "VIDEO",
-   "thumbnail_url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/936733834_18101429969446797_8891502155004714762_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=uXZB-OQ6PGIQ7kNvwEQEZGv&_nc_oc=Adpk-S544rOiySDWFWz75MyWO-Aso0uXpzZVhcgZVfKRnFh2v4320KHfd_bbgy9llQU&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=t8Xl9JQMM4ESvbnaHivqUw&_nc_tpa=Q5bMBQITIbboozJK7AhxqD731xjURC5iXc8-2gyISiYHfbsWuaGBF21qBM8Gz249Pd69OyEtsLkYpIcTKg&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQXkQbdBHGaxx3y_xhLHq-qwWFj9LLRfZvswf3jXgqsNaQ&oe=6B2EA408",
+   "thumbnail_url": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/936733834_18101429969446797_8891502155004714762_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=uXZB-OQ6PGIQ7kNvwHvtoqK&_nc_oc=AdqkI2W4_qKm4usLALBJHCJLIlSyujYvdBB1m544KxfBzVmt-ia1VpCgejpdXOVbhag&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=R9GvEojWn2rG9g_kPEUFkg&_nc_tpa=Q5bMBQKbQsXWKqDp3W1naTTBalORYR6biBo_5INbt79MP5VxvpEFZlFkW1eFHzsCdGAbnsBcIo_1-z23pA&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQVA4HwrtUiwgeSOiNYGXi5MA2QJBKT9HIgHom0y2Pt8cA&oe=6B2FF588",
    "media_url": null
   },
   "17907044376373735": {
@@ -1077,12 +1084,12 @@
    "sayfa": "kamutesisleri",
    "caption": "Engelli raporunuz varsa Ankara Büyükşehir Belediyesinin Akçakoca tesisinde 7 gece konaklama ve üç öğün yemek desteğine başvurabilirsiniz.\n\nTesis Düzce’nin Akçakoca ilçesinde, konaklama cumartesiden cumartesiye sürüyor ve yaşlılar, şehit yakınları, gaziler için ayrı kafileler var.\n\nBelediyenin sayfasında ücret değil “konaklama ve üç öğün yemek desteği” yazıyor, kafile tarihleri ve başvuru şartları aynı sayfada.\n\nListeyi DM’den almak için yoruma AKÇAKOCA yazabilirsiniz.\nKaydedip daha sonra inceleyebilirsiniz.",
    "permalink": "https://www.instagram.com/reel/DhIO-zfANYC/",
-   "like_count": 13718,
-   "comments_count": 16503,
+   "like_count": 14564,
+   "comments_count": 17554,
    "timestamp": "2026-12-19T11:36:23+0000",
    "media_product_type": "REELS",
    "media_type": "VIDEO",
-   "thumbnail_url": "https://scontent-sea5-2.cdninstagram.com/v/t15.5256-10/964068246_1201524785713008_1736973596116283496_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=ONz22sKJd8wQ7kNvwHMAPMt&_nc_oc=AdrjN2i4Mxuzy5ZQ41_xyWJFoNWeZwp22VTUODwlFF14IvynlJEdJDH79VdDvGrG83k&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=0aKhkuqz8KC6R-VbQKz6dQ&_nc_tpa=Q5bMBQJxpsmVDAtNABNwfNGrd3FJfQ79sEUzVlpkLfSXsAgAA6ssqdfB80n24zbHiuvH8B19sTqctNuDUw&_nc_ct=FQQlBhUKLDwVChUKAAAA&oh=00_AQXh6ZQPteBm9goyt4MJLjwQN1MEZ-fPuTMF_IlDJhUalQ&oe=6B2E8898",
+   "thumbnail_url": "https://scontent-iad3-2.cdninstagram.com/v/t15.5256-10/964068246_1201524785713008_1736973596116283496_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=ONz22sKJd8wQ7kNvwFr0Zga&_nc_oc=Adp2_vccAvHeR72CT_aaYkGDcDs491BNgP-9zz93mq4CIL8wTM53tHQO29QWep_ZkAY&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=R9GvEojWn2rG9g_kPEUFkg&_nc_tpa=Q5bMBQIU1vOR-t5XV20xg8mP63425QpA-lL6NH2BFTC2MTWDIfHKtQHJQSUxxbORUZaMwFh1NxFqGoVs3g&_nc_ct=FQQlBhUKLDwVChUKAAAA&oh=00_AQV66gqiujkRpN3w20voRvDWnAGlcN8AK222JxUlVNFHfA&oe=6B2FDA18",
    "media_url": null
   },
   "18144850891556005": {
@@ -1328,7 +1335,7 @@
      425
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      429,
      425
     ]
@@ -1537,7 +1544,7 @@
      930
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      588,
      930
     ]
@@ -1746,7 +1753,7 @@
      24
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      434,
      24
     ]
@@ -1955,7 +1962,7 @@
      299
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      311,
      299
     ]
@@ -2164,7 +2171,7 @@
      127
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      558,
      127
     ]
@@ -2373,7 +2380,7 @@
      0
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      83,
      0
     ]
@@ -2582,7 +2589,7 @@
      3
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      259,
      3
     ]
@@ -2791,9 +2798,9 @@
      809
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      2290,
-     809
+     811
     ]
    ]
   },
@@ -3000,7 +3007,7 @@
      19
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      249,
      19
     ]
@@ -3209,7 +3216,7 @@
      141
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      504,
      141
     ]
@@ -3418,7 +3425,7 @@
      17
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      362,
      17
     ]
@@ -3627,8 +3634,8 @@
      1887
     ],
     [
-     "2026-12-22T05:19",
-     1684,
+     "2026-12-22T05:39",
+     1685,
      1887
     ]
    ]
@@ -3836,7 +3843,7 @@
      35
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      234,
      35
     ]
@@ -4045,8 +4052,8 @@
      3738
     ],
     [
-     "2026-12-22T05:19",
-     2923,
+     "2026-12-22T05:39",
+     2924,
      3738
     ]
    ]
@@ -4254,7 +4261,7 @@
      142
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      659,
      142
     ]
@@ -4463,7 +4470,7 @@
      283
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      897,
      283
     ]
@@ -4672,7 +4679,7 @@
      1033
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      1549,
      1033
     ]
@@ -4881,7 +4888,7 @@
      42
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      189,
      42
     ]
@@ -5090,7 +5097,7 @@
      5
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      153,
      5
     ]
@@ -5299,9 +5306,9 @@
      6348
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      3432,
-     6350
+     6352
     ]
    ]
   },
@@ -5508,7 +5515,7 @@
      81
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      1339,
      81
     ]
@@ -5717,7 +5724,7 @@
      108
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      632,
      108
     ]
@@ -5926,7 +5933,7 @@
      111
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      510,
      111
     ]
@@ -6135,7 +6142,7 @@
      44
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      436,
      44
     ]
@@ -6344,7 +6351,7 @@
      874
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      2617,
      874
     ]
@@ -6553,7 +6560,7 @@
      3
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      38,
      3
     ]
@@ -6762,7 +6769,7 @@
      267
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      325,
      267
     ]
@@ -6971,7 +6978,7 @@
      0
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      7,
      0
     ]
@@ -7180,7 +7187,7 @@
      79
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      226,
      79
     ]
@@ -7389,7 +7396,7 @@
      11
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      463,
      11
     ]
@@ -7598,7 +7605,7 @@
      119
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      1531,
      119
     ]
@@ -7807,7 +7814,7 @@
      10
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      1,
      10
     ]
@@ -8016,7 +8023,7 @@
      183
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      284,
      183
     ]
@@ -8225,7 +8232,7 @@
      2178
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      2743,
      2178
     ]
@@ -8434,7 +8441,7 @@
      6
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      4,
      6
     ]
@@ -8643,7 +8650,7 @@
      1748
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      2053,
      1748
     ]
@@ -8852,7 +8859,7 @@
      449
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      516,
      449
     ]
@@ -9061,7 +9068,7 @@
      0
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      0,
      0
     ]
@@ -9270,7 +9277,7 @@
      1150
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      835,
      1150
     ]
@@ -9479,7 +9486,7 @@
      4
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      3,
      4
     ]
@@ -9688,7 +9695,7 @@
      126
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      352,
      126
     ]
@@ -9897,7 +9904,7 @@
      31
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      1381,
      31
     ]
@@ -10106,7 +10113,7 @@
      147
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      633,
      147
     ]
@@ -10315,7 +10322,7 @@
      37
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      1856,
      37
     ]
@@ -10524,7 +10531,7 @@
      19
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      720,
      19
     ]
@@ -10733,7 +10740,7 @@
      6
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      455,
      6
     ]
@@ -11360,7 +11367,7 @@
      2
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      22,
      2
     ]
@@ -11569,7 +11576,7 @@
      1
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      20,
      1
     ]
@@ -11778,7 +11785,7 @@
      1
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      51,
      1
     ]
@@ -11987,7 +11994,7 @@
      8
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      86,
      8
     ]
@@ -12196,7 +12203,7 @@
      5
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      65,
      5
     ]
@@ -12405,7 +12412,7 @@
      4
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      21,
      4
     ]
@@ -12614,7 +12621,7 @@
      4
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      111,
      4
     ]
@@ -12823,7 +12830,7 @@
      1
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      10,
      1
     ]
@@ -13032,7 +13039,7 @@
      0
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      110,
      0
     ]
@@ -13241,7 +13248,7 @@
      0
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      17,
      0
     ]
@@ -13450,7 +13457,7 @@
      3
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      90,
      3
     ]
@@ -13659,7 +13666,7 @@
      2
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      43,
      2
     ]
@@ -13868,7 +13875,7 @@
      2
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      181,
      2
     ]
@@ -14077,7 +14084,7 @@
      6
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      123,
      6
     ]
@@ -14286,7 +14293,7 @@
      0
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      40,
      0
     ]
@@ -14495,7 +14502,7 @@
      2
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      110,
      2
     ]
@@ -14704,7 +14711,7 @@
      1
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      30,
      1
     ]
@@ -14913,7 +14920,7 @@
      0
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      47,
      0
     ]
@@ -15122,7 +15129,7 @@
      29
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      346,
      29
     ]
@@ -15331,9 +15338,9 @@
      17538
     ],
     [
-     "2026-12-22T05:19",
-     14557,
-     17546
+     "2026-12-22T05:39",
+     14564,
+     17554
     ]
    ]
   },
@@ -15410,7 +15417,7 @@
      0
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      1,
      0
     ]
@@ -15479,7 +15486,7 @@
      3
     ],
     [
-     "2026-12-22T05:19",
+     "2026-12-22T05:39",
      8,
      3
     ]
@@ -15538,9 +15545,9 @@
      399
     ],
     [
-     "2026-12-22T05:19",
-     767,
-     412
+     "2026-12-22T05:39",
+     772,
+     414
     ]
    ]
   }
