@@ -1,5 +1,5 @@
 {
- "offset": 97206398,
+ "offset": 97206399,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -15641,7 +15641,20 @@
    "karabuk@ktb.gov.tr": "2026-12-22 16:36",
    "bartin@ktb.gov.tr": "2026-12-22 16:36",
    "amasya@ktb.gov.tr": "2026-12-22 16:36",
-   "edirne@ktb.gov.tr": "2026-12-22 16:37"
+   "edirne@ktb.gov.tr": "2026-12-22 16:37",
+   "sakarya@ktb.gov.tr": "2026-12-22 16:41",
+   "kocaeli@ktb.gov.tr": "2026-12-22 16:42",
+   "yalova@ktb.gov.tr": "2026-12-22 16:42",
+   "duzce@ktb.gov.tr": "2026-12-22 16:42",
+   "afyonkarahisar@ktb.gov.tr": "2026-12-22 16:42",
+   "isparta@ktb.gov.tr": "2026-12-22 16:42",
+   "burdur@ktb.gov.tr": "2026-12-22 16:43",
+   "kars@ktb.gov.tr": "2026-12-22 16:43",
+   "erzurum@ktb.gov.tr": "2026-12-22 16:43",
+   "van@ktb.gov.tr": "2026-12-22 16:43",
+   "adiyaman@ktb.gov.tr": "2026-12-22 16:43",
+   "sivas@ktb.gov.tr": "2026-12-22 16:44",
+   "tokat@ktb.gov.tr": "2026-12-22 16:44"
   },
   "istemeyen": [
    "info@artvinogretmenevi.com.tr"
@@ -15664,7 +15677,7 @@
    "caykur@caykur.gov.tr": "Posta kutusu dolu / geri döndü"
   },
   "gun": "2026-12-22",
-  "bugun": 64,
+  "bugun": 77,
   "gunluk": 30,
   "ekstra": [
    {
