@@ -20,7 +20,7 @@ from urllib.parse import quote
 from common import ROOT, now_tr, raw_url, send
 
 VITRIN_IMG = ROOT / "assets" / "isbirligi" / "vitrin.jpg"
-VITRIN_URL = raw_url("assets/isbirligi/vitrin.jpg")
+VITRIN_URL = "https://rotalink.tr/vitrin.jpg"
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 PHONE_RE = re.compile(r"(\+?\s*(?:00)?\s*(?:90)?\s*0?\s*[1-9]\d[\d\s().-]{7,16}\d)")
