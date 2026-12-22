@@ -10,6 +10,7 @@ Kullanım:
   onaylı iş birliği maili gönderir.
 """
 import html
+import json
 import random
 import re
 import time
@@ -255,23 +256,38 @@ def on_entries_text(st, text):
     today = now_tr().strftime("%d.%m.%Y")
 
     # 1) Telefon numaraları -> tek tıkla WhatsApp butonları
+    # Telegram inline_keyboard 10 KB sınırına takılmaması için 7.5 KB / en fazla 3 butonluk gruplara böl
     if phones:
         hist = c.setdefault("history", {})
         tpl = c.get("template") or DEFAULT_TEMPLATE
-        chunk_size = 8
-        for i in range(0, len(phones), chunk_size):
-            chunk = phones[i : i + chunk_size]
-            lines = ["📲 WhatsApp linkleri hazır (dokun → Gönder'e bas):"]
-            buttons = []
-            for name, phone in chunk:
-                prev = hist.get(phone)
-                msg = build_message(tpl, name)
-                url = build_wa_url(phone, msg)
-                warn = f" (⚠️ daha önce: {prev.get('date')})" if prev else ""
-                lines.append(f"• {name} (+{phone}){warn}")
-                buttons.append([{"text": f"📲 {name[:32]} — WhatsApp'ta Aç", "url": url}])
-                hist[phone] = {"name": name, "date": today}
-            send("\n".join(lines), buttons=buttons)
+        chunks = []
+        cur_lines, cur_btns, cur_bytes = [], [], 0
+        for name, phone in phones:
+            prev = hist.get(phone)
+            msg = build_message(tpl, name)
+            url = build_wa_url(phone, msg)
+            warn = f" (⚠️ daha önce: {prev.get('date')})" if prev else ""
+            line = f"• {name} (+{phone}){warn}"
+            btn_row = [{"text": f"📲 {name[:32]} — WhatsApp'ta Aç", "url": url}]
+            row_bytes = len(json.dumps(btn_row, ensure_ascii=False).encode("utf-8"))
+            if cur_btns and (len(cur_btns) >= 3 or cur_bytes + row_bytes > 7500):
+                chunks.append((cur_lines, cur_btns))
+                cur_lines, cur_btns, cur_bytes = [], [], 0
+            cur_lines.append(line)
+            cur_btns.append(btn_row)
+            cur_bytes += row_bytes
+            hist[phone] = {"name": name, "date": today}
+        if cur_btns:
+            chunks.append((cur_lines, cur_btns))
+
+        total_parts = len(chunks)
+        for idx, (clines, cbtns) in enumerate(chunks, 1):
+            hdr = (
+                f"📲 WhatsApp linkleri ({idx}/{total_parts} · dokun → Gönder'e bas):"
+                if total_parts > 1
+                else "📲 WhatsApp linkleri hazır (dokun → Gönder'e bas):"
+            )
+            send("\n".join([hdr] + clines), buttons=cbtns)
 
     # 2) E-posta adresleri -> vitrin görselli iş birliği maili onayı
     if emails:
