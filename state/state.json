@@ -1,5 +1,5 @@
 {
- "offset": 97206395,
+ "offset": 97206396,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -15621,7 +15621,27 @@
    "canakkale@ktb.gov.tr": "2026-12-22 16:30",
    "gaziantep@ktb.gov.tr": "2026-12-22 16:30",
    "rize@ktb.gov.tr": "2026-12-22 16:31",
-   "bolu@ktb.gov.tr": "2026-12-22 16:31"
+   "bolu@ktb.gov.tr": "2026-12-22 16:31",
+   "aydin@ktb.gov.tr": "2026-12-22 16:33",
+   "balikesir@ktb.gov.tr": "2026-12-22 16:33",
+   "denizli@ktb.gov.tr": "2026-12-22 16:33",
+   "konya@ktb.gov.tr": "2026-12-22 16:34",
+   "sanliurfa@ktb.gov.tr": "2026-12-22 16:34",
+   "mardin@ktb.gov.tr": "2026-12-22 16:34",
+   "diyarbakir@ktb.gov.tr": "2026-12-22 16:34",
+   "adana@ktb.gov.tr": "2026-12-22 16:34",
+   "mersin@ktb.gov.tr": "2026-12-22 16:34",
+   "hatay@ktb.gov.tr": "2026-12-22 16:35",
+   "samsun@ktb.gov.tr": "2026-12-22 16:35",
+   "ordu@ktb.gov.tr": "2026-12-22 16:35",
+   "giresun@ktb.gov.tr": "2026-12-22 16:35",
+   "artvin@ktb.gov.tr": "2026-12-22 16:35",
+   "sinop@ktb.gov.tr": "2026-12-22 16:36",
+   "kastamonu@ktb.gov.tr": "2026-12-22 16:36",
+   "karabuk@ktb.gov.tr": "2026-12-22 16:36",
+   "bartin@ktb.gov.tr": "2026-12-22 16:36",
+   "amasya@ktb.gov.tr": "2026-12-22 16:36",
+   "edirne@ktb.gov.tr": "2026-12-22 16:37"
   },
   "istemeyen": [
    "info@artvinogretmenevi.com.tr"
@@ -15644,7 +15664,7 @@
    "caykur@caykur.gov.tr": "Posta kutusu dolu / geri döndü"
   },
   "gun": "2026-12-22",
-  "bugun": 44,
+  "bugun": 64,
   "gunluk": 30,
   "ekstra": [
    {
