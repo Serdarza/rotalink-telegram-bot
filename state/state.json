@@ -1,5 +1,5 @@
 {
- "offset": 97206380,
+ "offset": 97206381,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -15802,11 +15802,46 @@
    "905425050118": {
     "name": "Serdar",
     "date": "21.12.2026"
+   },
+   "905375872290": {
+    "name": "Erzurum Kayak Evi",
+    "date": "22.12.2026"
+   },
+   "905456930692": {
+    "name": "Palandöken Kayak Kiralama",
+    "date": "22.12.2026"
+   },
+   "905301280225": {
+    "name": "ERZ Ski Rental",
+    "date": "22.12.2026"
+   },
+   "905332846273": {
+    "name": "Zirve Palandöken Kayak Kiralama",
+    "date": "22.12.2026"
+   },
+   "905456328825": {
+    "name": "Atalay Kayak Evi",
+    "date": "22.12.2026"
+   },
+   "905340881526": {
+    "name": "Dağ Kayak Kiralama",
+    "date": "22.12.2026"
+   },
+   "905306606440": {
+    "name": "Snowpark Palandöken Kayak Kiralama",
+    "date": "22.12.2026"
+   },
+   "905433978825": {
+    "name": "Skipoint Outdoor Kayak Evi",
+    "date": "22.12.2026"
+   },
+   "905433846233": {
+    "name": "Elit Kayak Evi",
+    "date": "22.12.2026"
    }
   },
   "mail_history": {},
   "mail_queue": {},
   "next_mq": 1
- },
- "await": "wa_send"
+ }
 }
