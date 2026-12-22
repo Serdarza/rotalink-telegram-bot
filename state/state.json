@@ -15727,24 +15727,30 @@
   "istemeyen": [
    "info@artvinogretmenevi.com.tr"
   ],
-  "hatali": {},
+  "hatali": {
+   "bilgi@eyuder.org": "NO_MX / geri döndü",
+   "iletisim@ogretmenagi.org": "550 NoSuchUser / geri döndü",
+   "iletisim@bte.org.tr": "550 No Such User Here / geri döndü",
+   "info@inged.org.tr": "NO_MX / geri döndü",
+   "bilgi@tck.org.tr": "550 NoSuchUser / geri döndü",
+   "info@diyarbakirogretmenevi.com.tr": "550 mailbox unavailable / geri döndü",
+   "hekimevi@saglik.gov.tr": "550 User unknown / geri döndü",
+   "s.eyyubioteli@hotmail.com": "550 mailbox unavailable / geri döndü",
+   "bol05@kgm.gov.tr": "554 Access denied / geri döndü",
+   "pnbogrtevi@gmail.com": "550 NoSuchUser / geri döndü",
+   "info@takav.org.tr": "DNS/MX bozuk / geri döndü",
+   "iletisim@golbasihakimevi.com": "550 No such recipient / geri döndü",
+   "sosyaltesis@ibu.edu.tr": "554 Rejecting mail content / geri döndü",
+   "artvinobm@ogm.gov.tr": "550 User unknown / geri döndü",
+   "caykur@caykur.gov.tr": "Posta kutusu dolu / geri döndü"
+  },
   "gun": "2026-12-22",
   "bugun": 16,
   "gunluk": 30,
   "ekstra": [
    {
-    "eposta": "bilgi@eyuder.org",
-    "isim": "EYUDER",
-    "eklendi": "2026-12-18"
-   },
-   {
     "eposta": "pdr@pdr.org.tr",
     "isim": "Türk PDR Derneği",
-    "eklendi": "2026-12-18"
-   },
-   {
-    "eposta": "iletisim@ogretmenagi.org",
-    "isim": "Öğretmen Ağı",
     "eklendi": "2026-12-18"
    },
    {
@@ -15765,21 +15771,6 @@
    {
     "eposta": "bilgi@matder.org.tr",
     "isim": "MATDER",
-    "eklendi": "2026-12-18"
-   },
-   {
-    "eposta": "iletisim@bte.org.tr",
-    "isim": "BTE Derneği",
-    "eklendi": "2026-12-18"
-   },
-   {
-    "eposta": "info@inged.org.tr",
-    "isim": "İNGED",
-    "eklendi": "2026-12-18"
-   },
-   {
-    "eposta": "bilgi@tck.org.tr",
-    "isim": "Türk Coğrafya Kurumu",
     "eklendi": "2026-12-18"
    }
   ]
