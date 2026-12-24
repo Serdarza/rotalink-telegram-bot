@@ -1,5 +1,5 @@
 {
- "offset": 97206411,
+ "offset": 97206412,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -869,9 +869,67 @@
    "file": "media/d16.jpg",
    "msg_id": 576,
    "status": "taslak"
+  },
+  "17": {
+   "kind": "gorsel",
+   "request": "Kütahya termaller",
+   "spec": {
+    "tur": "gorsel",
+    "ust": "KÜTAHYA KAMU TESİSLERİ",
+    "hook": [
+     "TERMAL",
+     "BÖLGESİNDE"
+    ],
+    "alt": "SİVİL 360 TL'DEN!",
+    "hap": "♨️ KÜTAHYA KAMU MİSAFİRHANELERİ",
+    "kartlar": [
+     {
+      "baslik": "Pazarlar Öğretmenevi",
+      "alt": "📍 Hamam Cad. No:2 Pazarlar",
+      "deger": ""
+     },
+     {
+      "baslik": "Şaphane Öğretmenevi",
+      "alt": "🕒 Giriş 14:00 - Çıkış 11:00",
+      "deger": ""
+     },
+     {
+      "baslik": "Emet Öğretmenevi",
+      "alt": "📍 Kapaklıca Mah. No:6 Emet",
+      "deger": ""
+     },
+     {
+      "baslik": "Simav Öğretmenevi",
+      "alt": "📍 Hisarardı Mah. Simav",
+      "deger": ""
+     }
+    ],
+    "vurgu": "",
+    "dm_kutusu": [
+     "📲 TÜM ODA FİYATLARI İÇİN",
+     "UYGULAMA LİNKİ DM'DE!"
+    ],
+    "gonderi_metni": "Kütahya termal bölgesinde bütçe dostu kamu misafirhaneleri konaklama fırsatları sunuyor!\n\n🛏️ Pazarlar Öğretmenevi'nde tek kişilik oda sivil ücreti 360 TL\n🕒 Şaphane Öğretmenevi'nde giriş 14:00, çıkış 11:00 olarak uygulanıyor\n☕ Emet Öğretmenevi lokalinde çay 10 TL, konaklama sivil 800 TL\n\n👉 Takip et, yorumlara \"ROTALINK\" yaz, uygulama linkini DM'den gönderelim! 📩\n📌 Kaydet, gezmeyi seven arkadaşını etiketle!\n\n#keşfet #kütahya #öğretmenevi #termal #tatil",
+    "kaynaklar": [
+     "https://pazarlaraso.meb.k12.tr/meb_iys_dosyalar/43/13/749911/resimler/2026_07/c8b4db2a2eef8bebd0da37d017a3b80a.jpg",
+     "https://saphaneogretmenevi.meb.k12.tr/icerikler/2026-yılı-konaklama-fiyat-listesi_15804934.html"
+    ],
+    "emin_olunmayan": [],
+    "_arastirma": {
+     "brief": {},
+     "odak": [
+      "Emet Öğretmenevi ve ASO",
+      "Pazarlar Öğretmenevi",
+      "Şaphane Öğretmenevi"
+     ]
+    }
+   },
+   "file": "media/d17.jpg",
+   "msg_id": 601,
+   "status": "taslak"
   }
  },
- "next_draft": 17,
+ "next_draft": 18,
  "history": {
   "2026-12-16": {
    "own": 46268,
