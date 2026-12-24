@@ -1,5 +1,5 @@
 {
- "offset": 97206417,
+ "offset": 97206418,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -16793,11 +16793,54 @@
    "902667865003": {
     "name": "Gönen Ekşidere Dağ Ilıcası Tesisleri",
     "date": "24.12.2026"
+   },
+   "905327742539": {
+    "name": "Sarıkamış Dedo Ski Center",
+    "date": "24.12.2026"
+   },
+   "905422581879": {
+    "name": "Kar Kaplanları Kayak Odası",
+    "date": "24.12.2026"
+   },
+   "905375091777": {
+    "name": "Kıyas Hoca Kayak Okulu & Kiralama",
+    "date": "24.12.2026"
+   },
+   "905326792536": {
+    "name": "EmdSnowSports Kayak Kiralama",
+    "date": "24.12.2026"
+   },
+   "905357458960": {
+    "name": "Güven Kayak Evi",
+    "date": "24.12.2026"
+   },
+   "905449229828": {
+    "name": "Kartepe Kardan Adam Kayak Kiralama",
+    "date": "24.12.2026"
+   },
+   "905434919096": {
+    "name": "Davraz Zirve Kayak Odası",
+    "date": "24.12.2026"
+   },
+   "905312985288": {
+    "name": "Davraz Alfa Kayak Odası",
+    "date": "24.12.2026"
+   },
+   "905314590551": {
+    "name": "Davraz Sudem Kayak Obası",
+    "date": "24.12.2026"
+   },
+   "905365504443": {
+    "name": "Mutlu Kayak Odası",
+    "date": "24.12.2026"
+   },
+   "905374234033": {
+    "name": "Ilgaz Yurduntepe Kayak Merkezi",
+    "date": "24.12.2026"
    }
   },
   "mail_history": {},
   "mail_queue": {},
   "next_mq": 1
- },
- "await": "wa_send"
+ }
 }
