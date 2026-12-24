@@ -1,5 +1,5 @@
 {
- "offset": 97206402,
+ "offset": 97206403,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -818,9 +818,60 @@
    "file": "media/d15.jpg",
    "msg_id": 443,
    "status": "taslak"
+  },
+  "16": {
+   "kind": "gorsel",
+   "request": "Diğerlerinin mailleri var mı",
+   "spec": {
+    "tur": "gorsel",
+    "ust": "KAMU MİSAFİRHANELERİ",
+    "hook": [
+     "İLETİŞİM",
+     "BİLGİLERİ"
+    ],
+    "alt": "HEPSİ TEK UYGULAMADA!",
+    "hap": "📲 RESMİ İLETİŞİM KANALLARI",
+    "kartlar": [
+     {
+      "baslik": "Kurumsal E-Posta",
+      "alt": "✉️ Resmi yazışma adresleri",
+      "deger": ""
+     },
+     {
+      "baslik": "Doğrudan Telefon",
+      "alt": "📞 Santral ve rezervasyon",
+      "deger": ""
+     },
+     {
+      "baslik": "Harita & Yol Tarifi",
+      "alt": "📍 Tek tıkla navigasyon",
+      "deger": ""
+     },
+     {
+      "baslik": "81 İl Tesis Ağı",
+      "alt": "🇹🇷 Yüzlerce kamu tesisi",
+      "deger": ""
+     }
+    ],
+    "vurgu": "",
+    "dm_kutusu": [
+     "📲 TÜM TESİS BİLGİLERİ",
+     "UYGULAMA LİNKİ DM'DE!"
+    ],
+    "gonderi_metni": "Kamu misafirhanelerine ulaşırken doğru iletişim bilgisini bulmak zor mu geliyor?\n\n✉️ Tesislerin kurumsal e-posta ve santral numaraları\n📍 Harita üzerinde doğrudan yol tarifi ve konum\n📋 Güncel konaklama şartları ve detaylar\n🇹🇷 81 il ve KKTC'deki kamu tesisleri cebinizde!\n\n👉 Takip et, yorumlara \"ROTALINK\" yaz, uygulama linkini DM'den gönderelim! 📩\n📌 Kaydet, gezmeyi seven arkadaşını etiketle!\n\n#keşfet #konaklama #tatil #otel #seyahat",
+    "kaynaklar": [],
+    "emin_olunmayan": [],
+    "_arastirma": {
+     "brief": {},
+     "odak": []
+    }
+   },
+   "file": "media/d16.jpg",
+   "msg_id": 576,
+   "status": "taslak"
   }
  },
- "next_draft": 16,
+ "next_draft": 17,
  "history": {
   "2026-12-16": {
    "own": 46268,
