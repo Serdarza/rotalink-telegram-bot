@@ -1,5 +1,5 @@
 {
- "offset": 97206410,
+ "offset": 97206411,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -16615,11 +16615,26 @@
    "905369519888": {
     "name": "Şifa Kaplıca Evleri Kuzuluk",
     "date": "24.12.2026"
+   },
+   "905438818146": {
+    "name": "Çam Thermal Resort & Spa",
+    "date": "24.12.2026"
+   },
+   "905492200220": {
+    "name": "Kaplıca Termal Otel Kızılcahamam",
+    "date": "24.12.2026"
+   },
+   "905345247300": {
+    "name": "Kızılcahamam Büyük Kaplıca",
+    "date": "24.12.2026"
+   },
+   "905417183106": {
+    "name": "Ayaş İçmece ve Kaplıcaları",
+    "date": "24.12.2026"
    }
   },
   "mail_history": {},
   "mail_queue": {},
   "next_mq": 1
- },
- "await": "wa_send"
+ }
 }
