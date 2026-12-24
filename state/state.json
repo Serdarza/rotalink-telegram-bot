@@ -1,5 +1,5 @@
 {
- "offset": 97206404,
+ "offset": 97206405,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -16559,11 +16559,38 @@
    "905545876158": {
     "name": "Sarot Termal Park Resort & Spa",
     "date": "24.12.2026"
+   },
+   "905366122693": {
+    "name": "Seçme Kayak Evi",
+    "date": "24.12.2026"
+   },
+   "905345064754": {
+    "name": "Zirve Kayak Evi",
+    "date": "24.12.2026"
+   },
+   "905344382414": {
+    "name": "Yıldız Kayak Evi",
+    "date": "24.12.2026"
+   },
+   "905314572900": {
+    "name": "Güç Kayak Evi",
+    "date": "24.12.2026"
+   },
+   "905322330799": {
+    "name": "Yavuz Kayak Kiralama",
+    "date": "24.12.2026"
+   },
+   "905553920717": {
+    "name": "Öztürkler Kayak Kiralama",
+    "date": "24.12.2026"
+   },
+   "905422143477": {
+    "name": "Kayakçı Kayak Kiralama",
+    "date": "24.12.2026"
    }
   },
   "mail_history": {},
   "mail_queue": {},
   "next_mq": 1
- },
- "await": "wa_send"
+ }
 }
