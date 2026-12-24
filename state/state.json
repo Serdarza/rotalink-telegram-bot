@@ -1,5 +1,5 @@
 {
- "offset": 97206419,
+ "offset": 97206420,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -16837,11 +16837,54 @@
    "905374234033": {
     "name": "Ilgaz Yurduntepe Kayak Merkezi",
     "date": "24.12.2026"
+   },
+   "905357886824": {
+    "name": "Nebi Usta Cağ Kebap Salonu",
+    "date": "24.12.2026"
+   },
+   "905358365607": {
+    "name": "Koç Mehmet Usta Cağ Kebap",
+    "date": "24.12.2026"
+   },
+   "905323303927": {
+    "name": "Güler Cağ Kebap Efrail Usta",
+    "date": "24.12.2026"
+   },
+   "905321582425": {
+    "name": "Erzurum Yöresel Ürünler",
+    "date": "24.12.2026"
+   },
+   "905308562500": {
+    "name": "Kars Bakkaliyesi Erzurum",
+    "date": "24.12.2026"
+   },
+   "905308293953": {
+    "name": "Dadaş Yöresel Çarşı",
+    "date": "24.12.2026"
+   },
+   "905468901710": {
+    "name": "Erzurum Bakkaliyesi",
+    "date": "24.12.2026"
+   },
+   "905322769095": {
+    "name": "Sacitoğlu Gıda",
+    "date": "24.12.2026"
+   },
+   "905362713150": {
+    "name": "Yöresel Erzurum Ürünleri Akalın Ticaret",
+    "date": "24.12.2026"
+   },
+   "905366706776": {
+    "name": "Yayla Gıda: / 0533 592 76 25",
+    "date": "24.12.2026"
+   },
+   "905385689910": {
+    "name": "Yöresel Erzurum Ürünleri (İspir): / 0532 240 85 35",
+    "date": "24.12.2026"
    }
   },
   "mail_history": {},
   "mail_queue": {},
   "next_mq": 1
- },
- "await": "wa_send"
+ }
 }
