@@ -1,5 +1,5 @@
 {
- "offset": 97206406,
+ "offset": 97206407,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -16591,11 +16591,30 @@
    "905422143477": {
     "name": "Kayakçı Kayak Kiralama",
     "date": "24.12.2026"
+   },
+   "905363231133": {
+    "name": "Selim Hoca Kayak Snowboard Kiralama",
+    "date": "24.12.2026"
+   },
+   "905013740808": {
+    "name": "Snowexpress - Beceren Kayak Odası",
+    "date": "24.12.2026"
+   },
+   "905325803159": {
+    "name": "Şampiyon Kayak Kiralama: / 0536 066 10 50",
+    "date": "24.12.2026"
+   },
+   "905366882513": {
+    "name": "H&H Snow World (Grand Yazıcı",
+    "date": "24.12.2026"
+   },
+   "905308873072": {
+    "name": "Royal Termal Hotel Bursa",
+    "date": "24.12.2026"
    }
   },
   "mail_history": {},
   "mail_queue": {},
   "next_mq": 1
- },
- "await": "wa_send"
+ }
 }
