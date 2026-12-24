@@ -1,5 +1,5 @@
 {
- "offset": 97206401,
+ "offset": 97206402,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -16496,11 +16496,22 @@
    "905433846233": {
     "name": "Elit Kayak Evi",
     "date": "22.12.2026"
+   },
+   "905322147910": {
+    "name": "Bolu Termal Otel",
+    "date": "24.12.2026"
+   },
+   "905332630043": {
+    "name": "Mekan Termal Apart",
+    "date": "24.12.2026"
+   },
+   "905545876158": {
+    "name": "Sarot Termal Park Resort & Spa",
+    "date": "24.12.2026"
    }
   },
   "mail_history": {},
   "mail_queue": {},
   "next_mq": 1
- },
- "await": "wa_send"
+ }
 }
