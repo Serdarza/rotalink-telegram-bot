@@ -1,5 +1,5 @@
 {
- "offset": 97206413,
+ "offset": 97206414,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -16689,11 +16689,34 @@
    "905417183106": {
     "name": "Ayaş İçmece ve Kaplıcaları",
     "date": "24.12.2026"
+   },
+   "905302402054": {
+    "name": "Yoncalı Termal Otel & Spa",
+    "date": "24.12.2026"
+   },
+   "905353606437": {
+    "name": "Gülümser Hatun Termal Otel",
+    "date": "24.12.2026"
+   },
+   "905528815243": {
+    "name": "Ferah Termal Apart Otel",
+    "date": "24.12.2026"
+   },
+   "905513635543": {
+    "name": "Efe Termal Otel",
+    "date": "24.12.2026"
+   },
+   "905415754381": {
+    "name": "Göbel Termal Tesisleri",
+    "date": "24.12.2026"
+   },
+   "905435130043": {
+    "name": "Simav Eynal Kaplıcaları",
+    "date": "24.12.2026"
    }
   },
   "mail_history": {},
   "mail_queue": {},
   "next_mq": 1
- },
- "await": "wa_send"
+ }
 }
