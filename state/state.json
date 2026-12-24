@@ -1,5 +1,5 @@
 {
- "offset": 97206415,
+ "offset": 97206416,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -16713,11 +16713,90 @@
    "905435130043": {
     "name": "Simav Eynal Kaplıcaları",
     "date": "24.12.2026"
+   },
+   "905330363477": {
+    "name": "Gazlıgöl Elit Apart Otel",
+    "date": "24.12.2026"
+   },
+   "902727720895": {
+    "name": "Aforia Thermal Residences",
+    "date": "24.12.2026"
+   },
+   "902724424242": {
+    "name": "Afyon Başaranlar Termal Kaplıca Otel",
+    "date": "24.12.2026"
+   },
+   "902722525121": {
+    "name": "Afyon Dündar Termal Villa Oteli",
+    "date": "24.12.2026"
+   },
+   "902724124869": {
+    "name": "Aydın Palace Termal Hotel",
+    "date": "24.12.2026"
+   },
+   "902722141212": {
+    "name": "MCG Hotels Thermal Spa",
+    "date": "24.12.2026"
+   },
+   "905461242975": {
+    "name": "Sante Termal (Armutlu",
+    "date": "24.12.2026"
+   },
+   "905353870507": {
+    "name": "İnka Termal & Aile Oteli (Armutlu",
+    "date": "24.12.2026"
+   },
+   "902268114004": {
+    "name": "Altuncu Premium Termal (Armutlu",
+    "date": "24.12.2026"
+   },
+   "902269700434": {
+    "name": "Armodies Termal Park",
+    "date": "24.12.2026"
+   },
+   "902265000051": {
+    "name": "Göral Termal Tatil Köyü",
+    "date": "24.12.2026"
+   },
+   "905339349058": {
+    "name": "Halıcı Termal Hotel",
+    "date": "24.12.2026"
+   },
+   "905358989293": {
+    "name": "Sun Rose Termal Pansiyon",
+    "date": "24.12.2026"
+   },
+   "902582714411": {
+    "name": "Pamukkale Kaya Termal Spa Hotel",
+    "date": "24.12.2026"
+   },
+   "902582714271": {
+    "name": "Pamukkale Ece Termal Otel",
+    "date": "24.12.2026"
+   },
+   "902582722020": {
+    "name": "Anya Resort Hotel & Spa",
+    "date": "24.12.2026"
+   },
+   "905051864458": {
+    "name": "Sıcak Çermik Kaplıcası",
+    "date": "24.12.2026"
+   },
+   "903464571457": {
+    "name": "Kangal Balıklı Kaplıcası",
+    "date": "24.12.2026"
+   },
+   "902667621840": {
+    "name": "Gönen Termal Yıldız Otel",
+    "date": "24.12.2026"
+   },
+   "902667865003": {
+    "name": "Gönen Ekşidere Dağ Ilıcası Tesisleri",
+    "date": "24.12.2026"
    }
   },
   "mail_history": {},
   "mail_queue": {},
   "next_mq": 1
- },
- "await": "wa_send"
+ }
 }
