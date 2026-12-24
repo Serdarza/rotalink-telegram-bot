@@ -1,5 +1,5 @@
 {
- "offset": 97206408,
+ "offset": 97206409,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -16611,11 +16611,14 @@
    "905308873072": {
     "name": "Royal Termal Hotel Bursa",
     "date": "24.12.2026"
+   },
+   "905369519888": {
+    "name": "Şifa Kaplıca Evleri Kuzuluk",
+    "date": "24.12.2026"
    }
   },
   "mail_history": {},
   "mail_queue": {},
   "next_mq": 1
- },
- "await": "wa_send"
+ }
 }
