@@ -1,5 +1,5 @@
 {
- "offset": 97206423,
+ "offset": 97206424,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -927,9 +927,60 @@
    "file": "media/d17.jpg",
    "msg_id": 601,
    "status": "taslak"
+  },
+  "18": {
+   "kind": "gorsel",
+   "request": "Yavuzlar Oto Ekspertiz 0552 465 34 34\nYavuzlar Oto Ekspertiz  0533 443 06 92",
+   "spec": {
+    "tur": "gorsel",
+    "ust": "KAMU MİSAFİRHANELERİ",
+    "hook": [
+     "TÜM KAMU",
+     "TESİSLERİ"
+    ],
+    "alt": "SİVİLE AÇIK REHBER",
+    "hap": "🏨 KAMU KONAKLAMA REHBERİ",
+    "kartlar": [
+     {
+      "baslik": "Sivil Giriş İmkanı",
+      "alt": "👥 Kamu şartı aranmıyor",
+      "deger": ""
+     },
+     {
+      "baslik": "Giriş-Çıkış Saati",
+      "alt": "⏰ 14:00 giriş, 11:00 çıkış",
+      "deger": ""
+     },
+     {
+      "baslik": "Kahvaltı Dahil",
+      "alt": "🍳 Çoğu tesiste açık büfe",
+      "deger": ""
+     },
+     {
+      "baslik": "Merkezi Konum",
+      "alt": "📍 81 il ve KKTC genelinde",
+      "deger": ""
+     }
+    ],
+    "vurgu": "",
+    "dm_kutusu": [
+     "📲 TÜM ODA FİYATLARI İÇİN",
+     "UYGULAMA LİNKİ DM'DE!"
+    ],
+    "gonderi_metni": "Kamu misafirhanelerinde sivil konaklama rehberi!\n\n🏨 81 il ve KKTC'deki öğretmenevi ve polisevleri.\n👥 Sivil vatandaşlar kamu personeli şartı olmadan konaklayabilir.\n🍳 Birçok kamu tesisinde açık büfe kahvaltı ücrete dahildir.\n📲 Tüm tesislerin güncel fiyat ve iletişim bilgileri Rotalink'te.\n\n👉 Takip et, yorumlara \"ROTALINK\" yaz, uygulama linkini DM'den gönderelim! 📩\n\n📌 Kaydet, gezmeyi seven arkadaşını etiketle!\n\n#keşfet #konaklama #tatil #gezi #otel",
+    "kaynaklar": [],
+    "emin_olunmayan": [],
+    "_arastirma": {
+     "brief": {},
+     "odak": []
+    }
+   },
+   "file": "media/d18.jpg",
+   "msg_id": 661,
+   "status": "taslak"
   }
  },
- "next_draft": 18,
+ "next_draft": 19,
  "history": {
   "2026-12-16": {
    "own": 46268,
