@@ -1,5 +1,5 @@
 {
- "offset": 97206422,
+ "offset": 97206423,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -16601,11 +16601,18 @@
    "905385689910": {
     "name": "Yöresel Erzurum Ürünleri (İspir): / 0532 240 85 35",
     "date": "24.12.2026"
+   },
+   "905524653434": {
+    "name": "Değerli İşletme",
+    "date": "25.12.2026"
+   },
+   "905334430692": {
+    "name": "Değerli İşletme",
+    "date": "25.12.2026"
    }
   },
   "mail_history": {},
   "mail_queue": {},
   "next_mq": 1
- },
- "await": "wa_send"
+ }
 }
