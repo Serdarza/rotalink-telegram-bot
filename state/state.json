@@ -1,5 +1,5 @@
 {
- "offset": 97206428,
+ "offset": 97206429,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -15800,7 +15800,27 @@
    "sirnak@saglik.gov.tr": "2026-12-25 15:20",
    "elazigbolge@mgm.gov.tr": "2026-12-25 16:19",
    "971173@meb.k12.tr": "2026-12-25 16:19",
-   "kayseri@tarimorman.gov.tr": "2026-12-25 16:20"
+   "kayseri@tarimorman.gov.tr": "2026-12-25 16:20",
+   "adanamem@meb.gov.tr": "2026-12-27 23:26",
+   "adiyamanmem@meb.gov.tr": "2026-12-27 23:27",
+   "afyonmem@meb.gov.tr": "2026-12-27 23:27",
+   "agrimem@meb.gov.tr": "2026-12-27 23:27",
+   "aksaraymem@meb.gov.tr": "2026-12-27 23:27",
+   "amasyamem@meb.gov.tr": "2026-12-27 23:28",
+   "ankaramem@meb.gov.tr": "2026-12-27 23:28",
+   "antalyamem@meb.gov.tr": "2026-12-27 23:28",
+   "ardahanmem@meb.gov.tr": "2026-12-27 23:28",
+   "artvinmem@meb.gov.tr": "2026-12-27 23:29",
+   "aydinmem@meb.gov.tr": "2026-12-27 23:29",
+   "balikesirmem@meb.gov.tr": "2026-12-27 23:29",
+   "bartinmem@meb.gov.tr": "2026-12-27 23:29",
+   "batmanmem@meb.gov.tr": "2026-12-27 23:30",
+   "bayburtmem@meb.gov.tr": "2026-12-27 23:30",
+   "bilecikmem@meb.gov.tr": "2026-12-27 23:30",
+   "bingolmem@meb.gov.tr": "2026-12-27 23:30",
+   "bitlismem@meb.gov.tr": "2026-12-27 23:30",
+   "bolumem@meb.gov.tr": "2026-12-27 23:31",
+   "burdurmem@meb.gov.tr": "2026-12-27 23:31"
   },
   "istemeyen": [
    "info@artvinogretmenevi.com.tr"
@@ -15822,8 +15842,8 @@
    "artvinobm@ogm.gov.tr": "550 User unknown / geri döndü",
    "caykur@caykur.gov.tr": "Posta kutusu dolu / geri döndü"
   },
-  "gun": "2026-12-25",
-  "bugun": 30,
+  "gun": "2026-12-27",
+  "bugun": 20,
   "gunluk": 30,
   "ekstra": [
    {
