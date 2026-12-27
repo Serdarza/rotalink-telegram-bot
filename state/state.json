@@ -1,5 +1,5 @@
 {
- "offset": 97206427,
+ "offset": 97206428,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -16085,6 +16085,111 @@
     "eposta": "tokat@ktb.gov.tr",
     "isim": "Tokat İl Kültür ve Turizm Müdürlüğü",
     "eklendi": "2026-12-22"
+   },
+   {
+    "eposta": "adanamem@meb.gov.tr",
+    "isim": "Adana İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-27"
+   },
+   {
+    "eposta": "adiyamanmem@meb.gov.tr",
+    "isim": "Adıyaman İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-27"
+   },
+   {
+    "eposta": "afyonmem@meb.gov.tr",
+    "isim": "Afyonkarahisar İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-27"
+   },
+   {
+    "eposta": "agrimem@meb.gov.tr",
+    "isim": "Ağrı İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-27"
+   },
+   {
+    "eposta": "aksaraymem@meb.gov.tr",
+    "isim": "Aksaray İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-27"
+   },
+   {
+    "eposta": "amasyamem@meb.gov.tr",
+    "isim": "Amasya İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-27"
+   },
+   {
+    "eposta": "ankaramem@meb.gov.tr",
+    "isim": "Ankara İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-27"
+   },
+   {
+    "eposta": "antalyamem@meb.gov.tr",
+    "isim": "Antalya İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-27"
+   },
+   {
+    "eposta": "ardahanmem@meb.gov.tr",
+    "isim": "Ardahan İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-27"
+   },
+   {
+    "eposta": "artvinmem@meb.gov.tr",
+    "isim": "Artvin İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-27"
+   },
+   {
+    "eposta": "aydinmem@meb.gov.tr",
+    "isim": "Aydın İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-27"
+   },
+   {
+    "eposta": "balikesirmem@meb.gov.tr",
+    "isim": "Balıkesir İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-27"
+   },
+   {
+    "eposta": "bartinmem@meb.gov.tr",
+    "isim": "Bartın İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-27"
+   },
+   {
+    "eposta": "batmanmem@meb.gov.tr",
+    "isim": "Batman İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-27"
+   },
+   {
+    "eposta": "bayburtmem@meb.gov.tr",
+    "isim": "Bayburt İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-27"
+   },
+   {
+    "eposta": "bilecikmem@meb.gov.tr",
+    "isim": "Bilecik İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-27"
+   },
+   {
+    "eposta": "bingolmem@meb.gov.tr",
+    "isim": "Bingöl İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-27"
+   },
+   {
+    "eposta": "bitlismem@meb.gov.tr",
+    "isim": "Bitlis İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-27"
+   },
+   {
+    "eposta": "bolumem@meb.gov.tr",
+    "isim": "Bolu İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-27"
+   },
+   {
+    "eposta": "burdurmem@meb.gov.tr",
+    "isim": "Burdur İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-27"
+   },
+   {
+    "eposta": "bursamem@meb.gov.tr",
+    "isim": "Bursa İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-27"
    }
   ]
  },
@@ -16427,6 +16532,5 @@
   "mail_history": {},
   "mail_queue": {},
   "next_mq": 1
- },
- "await": "mailekle"
+ }
 }
