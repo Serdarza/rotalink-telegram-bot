@@ -1,5 +1,5 @@
 {
- "offset": 97206431,
+ "offset": 97206432,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -16058,6 +16058,106 @@
     "eposta": "bursamem@meb.gov.tr",
     "isim": "Bursa İl Milli Eğitim Müdürlüğü",
     "eklendi": "2026-12-27"
+   },
+   {
+    "eposta": "canakkalemem@meb.gov.tr",
+    "isim": "Çanakkale İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-29"
+   },
+   {
+    "eposta": "cankirimem@meb.gov.tr",
+    "isim": "Çankırı İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-29"
+   },
+   {
+    "eposta": "corummem@meb.gov.tr",
+    "isim": "Çorum İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-29"
+   },
+   {
+    "eposta": "denizlimem@meb.gov.tr",
+    "isim": "Denizli İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-29"
+   },
+   {
+    "eposta": "diyarbakirmem@meb.gov.tr",
+    "isim": "Diyarbakır İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-29"
+   },
+   {
+    "eposta": "duzcemem@meb.gov.tr",
+    "isim": "Düzce İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-29"
+   },
+   {
+    "eposta": "edirnemem@meb.gov.tr",
+    "isim": "Edirne İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-29"
+   },
+   {
+    "eposta": "elazigmem@meb.gov.tr",
+    "isim": "Elazığ İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-29"
+   },
+   {
+    "eposta": "erzincanmem@meb.gov.tr",
+    "isim": "Erzincan İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-29"
+   },
+   {
+    "eposta": "erzurummem@meb.gov.tr",
+    "isim": "Erzurum İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-29"
+   },
+   {
+    "eposta": "eskisehirmem@meb.gov.tr",
+    "isim": "Eskişehir İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-29"
+   },
+   {
+    "eposta": "gaziantepmem@meb.gov.tr",
+    "isim": "Gaziantep İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-29"
+   },
+   {
+    "eposta": "giresunmem@meb.gov.tr",
+    "isim": "Giresun İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-29"
+   },
+   {
+    "eposta": "gumushanemem@meb.gov.tr",
+    "isim": "Gümüşhane İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-29"
+   },
+   {
+    "eposta": "hakkarimem@meb.gov.tr",
+    "isim": "Hakkari İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-29"
+   },
+   {
+    "eposta": "hataymem@meb.gov.tr",
+    "isim": "Hatay İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-29"
+   },
+   {
+    "eposta": "igdirmem@meb.gov.tr",
+    "isim": "Iğdır İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-29"
+   },
+   {
+    "eposta": "ispartamem@meb.gov.tr",
+    "isim": "Isparta İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-29"
+   },
+   {
+    "eposta": "istanbulmem@meb.gov.tr",
+    "isim": "İstanbul İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-29"
+   },
+   {
+    "eposta": "izmirmem@meb.gov.tr",
+    "isim": "İzmir İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-29"
    }
   ]
  },
@@ -16400,6 +16500,5 @@
   "mail_history": {},
   "mail_queue": {},
   "next_mq": 1
- },
- "await": "mailekle"
+ }
 }
