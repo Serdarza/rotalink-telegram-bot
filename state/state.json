@@ -1,5 +1,5 @@
 {
- "offset": 97206435,
+ "offset": 97206436,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -16398,6 +16398,111 @@
     "eposta": "izmirmem@meb.gov.tr",
     "isim": "İzmir İl Milli Eğitim Müdürlüğü",
     "eklendi": "2026-12-29"
+   },
+   {
+    "eposta": "kahramanmarasmem@meb.gov.tr",
+    "isim": "Kahramanmaraş İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-30"
+   },
+   {
+    "eposta": "karabukmem@meb.gov.tr",
+    "isim": "Karabük İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-30"
+   },
+   {
+    "eposta": "karamanmem@meb.gov.tr",
+    "isim": "Karaman İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-30"
+   },
+   {
+    "eposta": "karsmem@meb.gov.tr",
+    "isim": "Kars İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-30"
+   },
+   {
+    "eposta": "kastamonumem@meb.gov.tr",
+    "isim": "Kastamonu İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-30"
+   },
+   {
+    "eposta": "kayserimem@meb.gov.tr",
+    "isim": "Kayseri İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-30"
+   },
+   {
+    "eposta": "kirikkalemem@meb.gov.tr",
+    "isim": "Kırıkkale İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-30"
+   },
+   {
+    "eposta": "kirklarelimem@meb.gov.tr",
+    "isim": "Kırklareli İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-30"
+   },
+   {
+    "eposta": "kirsehirmem@meb.gov.tr",
+    "isim": "Kırşehir İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-30"
+   },
+   {
+    "eposta": "kilismem@meb.gov.tr",
+    "isim": "Kilis İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-30"
+   },
+   {
+    "eposta": "kocaelimem@meb.gov.tr",
+    "isim": "Kocaeli İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-30"
+   },
+   {
+    "eposta": "konyamem@meb.gov.tr",
+    "isim": "Konya İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-30"
+   },
+   {
+    "eposta": "kutahyamem@meb.gov.tr",
+    "isim": "Kütahya İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-30"
+   },
+   {
+    "eposta": "malatyamem@meb.gov.tr",
+    "isim": "Malatya İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-30"
+   },
+   {
+    "eposta": "manisamem@meb.gov.tr",
+    "isim": "Manisa İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-30"
+   },
+   {
+    "eposta": "mardinmem@meb.gov.tr",
+    "isim": "Mardin İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-30"
+   },
+   {
+    "eposta": "mersinmem@meb.gov.tr",
+    "isim": "Mersin İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-30"
+   },
+   {
+    "eposta": "muglamem@meb.gov.tr",
+    "isim": "Muğla İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-30"
+   },
+   {
+    "eposta": "musmem@meb.gov.tr",
+    "isim": "Muş İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-30"
+   },
+   {
+    "eposta": "nevsehirmem@meb.gov.tr",
+    "isim": "Nevşehir İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-30"
+   },
+   {
+    "eposta": "nigdemem@meb.gov.tr",
+    "isim": "Niğde İl Milli Eğitim Müdürlüğü",
+    "eklendi": "2026-12-30"
    }
   ]
  },
@@ -16740,6 +16845,5 @@
   "mail_history": {},
   "mail_queue": {},
   "next_mq": 1
- },
- "await": "mailekle"
+ }
 }
