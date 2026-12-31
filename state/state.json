@@ -1,5 +1,5 @@
 {
- "offset": 97206439,
+ "offset": 97206440,
  "pages": [
   "kamutesisleri",
   "kamusosyaltesislerirehberi"
@@ -16712,5 +16712,5 @@
   "mail_queue": {},
   "next_mq": 1
  },
- "await": "istek"
+ "await": "wa_send"
 }
